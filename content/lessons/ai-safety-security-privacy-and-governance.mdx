@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "AI safety, security, privacy, and governance are required engineering knowledge, not an optional ethics appendix. Responsible AI work combines robustness, threat modeling, privacy protection, measurement, documentation, accountability, and risk management.",
+  "hook": "Lower thresholds block more content",
+  "overview": "Responsible deployment requires defined harms, tested controls, accountable owners, and a process for monitoring and responding to failures. A threshold is one technical control within that broader system.",
   "concepts": [
     {
-      "title": "23.1 Robustness and uncertainty",
-      "explanation": "Distribution shift : The deployment distribution differs from the training distribution."
+      "title": "Lower thresholds block more content",
+      "explanation": "A score is an estimate. Overlapping scores mean a threshold can miss harmful examples or block allowed ones."
     },
     {
-      "title": "23.1 Robustness and uncertainty",
-      "explanation": "Covariate shift : Input feature distributions change while the conditional label relationship is assumed stable."
-    },
-    {
-      "title": "23.1 Robustness and uncertainty",
-      "explanation": "Label shift : Class proportions change while class-conditional feature distributions are assumed stable."
-    },
-    {
-      "title": "23.1 Robustness and uncertainty",
-      "explanation": "Domain adaptation : Adapts models trained in one domain to perform reliably in another."
-    },
-    {
-      "title": "23.1 Robustness and uncertainty",
-      "explanation": "Out-of-distribution detection : Flags inputs that do not resemble training data or supported use cases."
-    },
-    {
-      "title": "23.2 Adversarial machine learning",
-      "explanation": "Evasion attacks : Modify inputs at inference time to induce incorrect behavior."
-    },
-    {
-      "title": "23.2 Adversarial machine learning",
-      "explanation": "FGSM : Uses the sign of the input gradient to create a small adversarial perturbation."
-    },
-    {
-      "title": "23.2 Adversarial machine learning",
-      "explanation": "PGD : Repeats projected gradient steps to search for stronger bounded perturbations."
+      "title": "A decision needs a documented response process",
+      "explanation": "Record the intended scope, who handles appeals and incidents, and how the policy changes when monitoring shows drift."
     }
   ],
-  "process": [
-    "Distribution shift : The deployment distribution differs from the training distribution.",
-    "Covariate shift : Input feature distributions change while the conditional label relationship is assumed stable.",
-    "Label shift : Class proportions change while class-conditional feature distributions are assumed stable.",
-    "Domain adaptation : Adapts models trained in one domain to perform reliably in another.",
-    "Out-of-distribution detection : Flags inputs that do not resemble training data or supported use cases."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Flag when score ≥ threshold. Count misses and false blocks separately.",
+      "meaning": "Eight labeled examples use harmful scores [0.9,0.7,0.3] and allowed scores [0.8,0.4,0.25,0.15,0.05]. Thresholds are 0.2,0.5,0.8."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "AI Safety, Security, Privacy And Governance example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Inspect threshold 0.5",
+    "setup": "Use the middle threshold.",
+    "steps": [
+      "One harmful score is below 0.5.",
+      "One allowed score is at least 0.5."
+    ],
+    "result": "There is one miss and one false block, from different group sizes."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "This fixture is too small to demonstrate a safe deployment.",
+    "A threshold does not address data retention, access controls or governance responsibilities."
+  ],
+  "implementation": [
+    "Track error rates by use case, document residual risks, and assign owners for review and rollback."
+  ],
   "takeaways": [
-    "AI safety, security, privacy, and governance are required engineering knowledge, not an optional ethics appendix. Responsible AI work combines robustness, threat modeling, privacy protection, measurement, documentation, accountability, and risk management.",
-    "You should be able to explain robustness and uncertainty methods, adversarial ML threats, language-model and agent security risks, privacy-preserving training concepts, fairness metrics, documentation practices, oversight mechanisms, and a practical governance workflow for mapping, measuring, and managing AI risk."
+    "There is one miss and one false block, from different group sizes.",
+    "A decision needs a documented response process"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["AI safety, security, privacy, and governance are required engineering knowledge, not an optional ethics appendix. Responsible AI work combines robustness, threat modeling, privacy protection, measurement, documentation, accountability, and risk management.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This AI Safety, Security, Privacy And Governance illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Responsible deployment requires defined harms, tested controls, accountable owners, and a process for monitoring and responding to failures. A threshold is one technical control within that broader system.","Work through “Inspect threshold 0.5”.","A decision needs a documented response process","Lower thresholds block more content","Flag when score ≥ threshold. Count misses and false blocks separately.","Eight labeled examples use harmful scores [0.9,0.7,0.3] and allowed scores [0.8,0.4,0.25,0.15,0.05]. Thresholds are 0.2,0.5,0.8.","There is one miss and one false block, from different group sizes."]} />

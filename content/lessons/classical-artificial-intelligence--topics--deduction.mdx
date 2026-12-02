@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Deduction derives a conclusion that must be true if its premises and inference rules are true.",
+  "hook": "A countermodel must satisfy the premises",
+  "overview": "Deduction establishes conclusions that hold in every model of the premises. A single countermodel is enough to disprove entailment. Truth-table checking gives a direct decision procedure for the tiny propositional examples in this lab.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on observations or facts, a candidate rule or model, and a question."
+      "title": "A countermodel must satisfy the premises",
+      "explanation": "A false conclusion outside the premise set says nothing about validity. Follow the Refutes column to see exactly which rows matter."
     },
     {
-      "title": "Core rule",
-      "explanation": "Apply truth-preserving rules from general statements and facts to a specific conclusion."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It offers necessity, not discovery beyond the premises, and an invalid premise can yield a soundly derived but false real-world conclusion."
+      "title": "Logical consequence differs from premise truth",
+      "explanation": "An inference can be valid even when its premises fail in an actual situation. The lab checks the premise-conclusion relationship under each valuation."
     }
   ],
   "process": [
-    "Represent the task using observations or facts, a candidate rule or model, and a question.",
-    "Apply the central rule: Apply truth-preserving rules from general statements and facts to a specific conclusion.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It offers necessity, not discovery beyond the premises, and an invalid premise can yield a soundly derived but false real-world conclusion."
+    "List truth assignments.",
+    "Filter assignments by all premises.",
+    "Check the target in every remaining assignment."
   ],
   "formulas": [
     {
-      "label": "Deduction rule",
-      "expression": "P, P=>Q |- Q",
-      "meaning": "It offers necessity, not discovery beyond the premises, and an invalid premise can yield a soundly derived but false real-world conclusion."
+      "label": "Definition and assumptions",
+      "expression": "Γ ⊨ φ iff no valuation satisfies Γ and falsifies φ.",
+      "meaning": "Every case includes P→Q. Case one adds P and asks for Q. The other cases add Q and ask for P or ¬P. Enumerate the four classical assignments to P,Q."
     }
   ],
   "example": {
-    "title": "Deduction in a small case",
-    "setup": "All registered devices have owners; device D is registered.",
+    "title": "A true consequent leaves two choices",
+    "setup": "Set premises to P→Q and Q.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Apply truth-preserving rules from general statements and facts to a specific conclusion.",
-      "Check the outcome against the goal and stated assumptions."
+      "The assignments (0,1) and (1,1) satisfy both premises.",
+      "(0,1) falsifies P.",
+      "(1,1) falsifies ¬P."
     ],
-    "result": "Deduce that D has an owner."
+    "result": "Neither P nor ¬P is entailed."
   },
   "pitfalls": [
-    "Validity and truth are different: a valid argument can start from a false premise.",
-    "Do not present a plausible or statistical conclusion as a deductive certainty.",
-    "Correlation, analogy, and counterfactual causation require different evidence."
+    "Affirming the consequent is invalid.",
+    "An inconsistent premise set entails every formula in classical semantics."
   ],
-  "implementation": [],
+  "implementation": [
+    "Return a countermodel or checkable proof together with an entailment status."
+  ],
   "takeaways": [
-    "Deduction derives a conclusion that must be true if its premises and inference rules are true.",
-    "Apply truth-preserving rules from general statements and facts to a specific conclusion.",
-    "It offers necessity, not discovery beyond the premises, and an invalid premise can yield a soundly derived but false real-world conclusion.",
-    "Deduce that D has an owner."
+    "P and P→Q entail Q. With Q and P→Q alone, both P and ¬P remain possible.",
+    "Distinguish validity from the truth of supplied premises."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Deduction derives a conclusion that must be true if its premises and inference rules are true.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Deduction illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Deduction establishes conclusions that hold in every model of the premises. A single countermodel is enough to disprove entailment. Truth-table checking gives a direct decision procedure for the tiny propositional examples in this lab.","Find a countermodel from a truth table.","Distinguish validity from the truth of supplied premises.","A countermodel must satisfy the premises","Γ ⊨ φ iff no valuation satisfies Γ and falsifies φ.","Every case includes P→Q. Case one adds P and asks for Q. The other cases add Q and ask for P or ¬P. Enumerate the four classical assignments to P,Q.","P and P→Q entail Q. With Q and P→Q alone, both P and ¬P remain possible."]} />

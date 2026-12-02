@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Multi-agent planning coordinates actions among agents with shared, separate, or competing objectives.",
+  "hook": "Coordination happens in space and time",
+  "overview": "Multi-agent planning chooses compatible behavior for agents with interacting actions or responsibilities. In discrete pathfinding, individually legal paths can still collide when agents occupy one vertex or traverse an edge in opposite directions at the same time.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time."
+      "title": "Coordination happens in space and time",
+      "explanation": "A reroute and a wait are both possible repairs in this fixture. Choosing between them requires a cost convention."
     },
     {
-      "title": "Core rule",
-      "explanation": "Model joint actions, communication, resource conflicts, and each agent's information, then find coordinated policies or schedules."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "Parallelism can improve capability, but joint action spaces and strategic incentives greatly increase complexity."
+      "title": "A crossing on the chart is only a visual connection",
+      "explanation": "Read coincident vertex IDs at integer times. Opposite edge swaps require checking both endpoints of the same step."
     }
   ],
-  "process": [
-    "Represent the task using an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-    "Apply the central rule: Model joint actions, communication, resource conflicts, and each agent's information, then find coordinated policies or schedules.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: Parallelism can improve capability, but joint action spaces and strategic incentives greatly increase complexity."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Multi-agent planning rule",
-      "expression": "joint_action a=(a_1,...,a_n); s'=T(s,a)",
-      "meaning": "Parallelism can improve capability, but joint action spaces and strategic incentives greatly increase complexity."
+      "label": "Definition and assumptions",
+      "expression": "Vertex conflict if aₜ=bₜ. Swap if aₜ₋₁=bₜ and bₜ₋₁=aₜ with movement.",
+      "meaning": "Agent B moves 4→1→5. Agent A moves 0→1→2, waits once at 0 first, or takes 0→3→2. These edges are allowed, both agents stay at goals, and all moves take one time step."
     }
   ],
   "example": {
-    "title": "Multi-agent planning in a small case",
-    "setup": "Coordinate two warehouse robots that share narrow aisles and pickup stations.",
+    "title": "Stagger the shared center",
+    "setup": "Start with both paths through vertex 1.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Model joint actions, communication, resource conflicts, and each agent's information, then find coordinated policies or schedules.",
-      "Check the outcome against the goal and stated assumptions."
+      "Both arrive at vertex 1 at step one.",
+      "A's one-step wait moves its visit to step two, after B has left."
     ],
-    "result": "The joint plan avoids collisions while assigning tasks to reduce completion time."
+    "result": "The delayed candidate removes the vertex conflict."
   },
   "pitfalls": [
-    "Communication delay and partial observability must be included when coordination depends on current state.",
-    "A plan is only as reliable as its action model and observations.",
-    "Execution monitoring and replanning are essential when the world can change."
+    "Checking only shared vertices misses opposite-direction edge swaps.",
+    "A short plan can still collide with an agent that remains at its goal."
   ],
-  "implementation": [],
+  "implementation": [
+    "Declare conflict types, waiting behavior and endpoint occupancy before validating paths."
+  ],
   "takeaways": [
-    "Multi-agent planning coordinates actions among agents with shared, separate, or competing objectives.",
-    "Model joint actions, communication, resource conflicts, and each agent's information, then find coordinated policies or schedules.",
-    "Parallelism can improve capability, but joint action spaces and strategic incentives greatly increase complexity.",
-    "The joint plan avoids collisions while assigning tasks to reduce completion time."
+    "The delayed candidate removes the vertex conflict.",
+    "Coordination happens in space and time"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Multi-agent planning coordinates actions among agents with shared, separate, or competing objectives.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Multi-agent planning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Multi-agent planning chooses compatible behavior for agents with interacting actions or responsibilities. In discrete pathfinding, individually legal paths can still collide when agents occupy one vertex or traverse an edge in opposite directions at the same time.","Reproduce the calculation in “Stagger the shared center”.","Coordination happens in space and time","Coordination happens in space and time","Vertex conflict if aₜ=bₜ. Swap if aₜ₋₁=bₜ and bₜ₋₁=aₜ with movement.","Agent B moves 4→1→5. Agent A moves 0→1→2, waits once at 0 first, or takes 0→3→2. These edges are allowed, both agents stay at goals, and all moves take one time step.","The delayed candidate removes the vertex conflict."]} />

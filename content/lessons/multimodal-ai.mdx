@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Native multimodality is now a core frontier topic, covering combinations of text, image, video, audio, action, and sensor inputs.",
+  "hook": "Modalities can rank the same candidates differently",
+  "overview": "Multimodal models combine evidence from sources such as text, images and audio. Fusion gives the system a way to resolve conflicting signals. The policy should account for scale, reliability and missing inputs.",
   "concepts": [
     {
-      "title": "Learn",
-      "explanation": "Contrastive vision-language learning : Trains image and text representations so matching pairs become close and mismatched pairs separate."
+      "title": "Modalities can rank the same candidates differently",
+      "explanation": "A wins on image evidence and B wins on audio evidence."
     },
     {
-      "title": "Learn",
-      "explanation": "Image-text alignment : Connects visual content with words, captions, labels, or instructions."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Vision encoders : Convert images or frames into feature vectors or tokens for downstream reasoning."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Projection layers : Map outputs from one modality encoder into the shared space expected by another model."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Cross-attention fusion : Lets tokens from one modality attend to tokens from another modality."
-    },
-    {
-      "title": "Important design questions",
-      "explanation": "How are modalities tokenized? Tokenization determines what the model can see, compress, align, and generate."
-    },
-    {
-      "title": "Important design questions",
-      "explanation": "Where are they fused? Fusion location affects compute cost, reasoning depth, and how strongly modalities influence each other."
-    },
-    {
-      "title": "Important design questions",
-      "explanation": "Are encoders frozen or trained jointly? Frozen encoders are cheaper and stable; joint training can improve alignment but costs more."
+      "title": "The fusion weights encode a decision",
+      "explanation": "A change in weight can reverse the winning result even though per-modality scores remain fixed."
     }
   ],
-  "process": [
-    "Contrastive vision-language learning : Trains image and text representations so matching pairs become close and mismatched pairs separate.",
-    "Image-text alignment : Connects visual content with words, captions, labels, or instructions.",
-    "Vision encoders : Convert images or frames into feature vectors or tokens for downstream reasoning.",
-    "Projection layers : Map outputs from one modality encoder into the shared space expected by another model.",
-    "Cross-attention fusion : Lets tokens from one modality attend to tokens from another modality."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Fused score=(1−w)·image+w·audio.",
+      "meaning": "Candidate A has scores (0.8,0.2) and B has (0.4,0.9). The toy treats both scores as comparable and selects w=0,0.5,1."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Multimodal AI example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Give both sources equal weight",
+    "setup": "Set w=0.5.",
+    "steps": [
+      "A averages to 0.5.",
+      "B averages to 0.65."
+    ],
+    "result": "B ranks first under equal weighting."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Similarity scores from different models may be on incompatible scales.",
+    "Missing modality handling needs an explicit fallback."
+  ],
+  "implementation": [
+    "Measure performance on single-modality, paired, mismatched and missing-modality cases."
+  ],
   "takeaways": [
-    "Native multimodality is now a core frontier topic, covering combinations of text, image, video, audio, action, and sensor inputs.",
-    "You should be able to compare alignment, fusion, tokenization, and grounding strategies across image-text, audio-language, video-language, and vision-language-action systems."
+    "B ranks first under equal weighting.",
+    "The fusion weights encode a decision"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Native multimodality is now a core frontier topic, covering combinations of text, image, video, audio, action, and sensor inputs.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Multimodal AI illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Multimodal models combine evidence from sources such as text, images and audio. Fusion gives the system a way to resolve conflicting signals. The policy should account for scale, reliability and missing inputs.","Work through “Give both sources equal weight”.","The fusion weights encode a decision","Modalities can rank the same candidates differently","Fused score=(1−w)·image+w·audio.","Candidate A has scores (0.8,0.2) and B has (0.4,0.9). The toy treats both scores as comparable and selects w=0,0.5,1.","B ranks first under equal weighting."]} />

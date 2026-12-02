@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Artificial intelligence is software designed to do tasks that normally require human judgment, such as recognizing patterns, understanding language, making predictions, or generating content.",
+  "hook": "What counts as success depends on the task",
+  "overview": "AI is a broad field concerned with computational systems that perform tasks such as perception, reasoning, learning, and action. A useful capability claim names the task, conditions, and ways a result can fail.",
   "concepts": [
     {
-      "title": "The simple idea",
-      "explanation": "AI systems take input, process it using rules or learned patterns, and produce an output. The output might be a label, a recommendation, an answer, a generated image, or the next action in a workflow."
+      "title": "What counts as success depends on the task",
+      "explanation": "A claim about intelligent behavior needs explicit evaluation conditions. A single score can hide behavior on important subsets."
     },
     {
-      "title": "Think of it like this",
-      "explanation": "Normal app: The programmer writes the exact rules, so the behavior is usually predictable when the inputs match those rules."
-    },
-    {
-      "title": "Think of it like this",
-      "explanation": "AI app: The app still runs code, but some behavior comes from patterns learned from data, examples, feedback, or demonstrations."
-    },
-    {
-      "title": "Think of it like this",
-      "explanation": "Reliability question: The practical test is whether the system performs a defined task accurately, consistently, safely, and under realistic conditions."
-    },
-    {
-      "title": "Example",
-      "explanation": "A spam filter looks at email text, sender details, and past examples. It predicts whether a new message is safe or spam."
-    },
-    {
-      "title": "Why it matters for AI",
-      "explanation": "This definition separates AI from ordinary software and gives every later topic a clear reference point: inputs, learned patterns, outputs, and reliability."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to explain what makes a system AI, name the input and output of a simple AI system, and describe one way to judge whether it works."
-    },
-    {
-      "title": "For more information",
-      "explanation": "Read IBM's overview, What is artificial intelligence? , for a broader map of AI, machine learning, deep learning, and generative AI."
+      "title": "A metric selects which errors matter",
+      "explanation": "Recall makes missed positives visible, while precision measures how many flagged examples were actually positive."
     }
   ],
-  "process": [
-    "AI systems take input, process it using rules or learned patterns, and produce an output. The output might be a label, a recommendation, an answer, a generated image, or the next action in a workflow."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Accuracy=(TP+TN)/N. Recall=TP/(TP+FN) when positives exist.",
+      "meaning": "Use eight examples with two actual positives. Three classifiers yield (TP,FP)=(2,2),(1,1),(0,0). All have 75% accuracy and different recall."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "What Is AI? example",
-    "setup": "A spam filter looks at email text, sender details, and past examples. It predicts whether a new message is safe or spam.",
-    "steps": [],
-    "result": ""
+    "title": "Compare perfect and zero recall",
+    "setup": "Inspect the first and last cases.",
+    "steps": [
+      "The first finds both positives and falsely flags two negatives.",
+      "The last predicts negative everywhere and misses both positives."
+    ],
+    "result": "Both make two errors, yet their mistakes have different consequences."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Avoid extrapolating a task-specific score to general capability.",
+    "An unbalanced test set can reward an always-negative baseline."
+  ],
+  "implementation": [
+    "Publish the task conditions and error breakdown alongside a headline metric."
+  ],
   "takeaways": [
-    "Artificial intelligence is software designed to do tasks that normally require human judgment, such as recognizing patterns, understanding language, making predictions, or generating content.",
-    "Read IBM's overview, What is artificial intelligence? , for a broader map of AI, machine learning, deep learning, and generative AI."
+    "Both make two errors, yet their mistakes have different consequences.",
+    "What counts as success depends on the task"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Artificial intelligence is software designed to do tasks that normally require human judgment, such as recognizing patterns, understanding language, making predictions, or generating content.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This What Is AI? illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["AI is a broad field concerned with computational systems that perform tasks such as perception, reasoning, learning, and action. A useful capability claim names the task, conditions, and ways a result can fail.","Reproduce the calculation in “Compare perfect and zero recall”.","What counts as success depends on the task","What counts as success depends on the task","Accuracy=(TP+TN)/N. Recall=TP/(TP+FN) when positives exist.","Use eight examples with two actual positives. Three classifiers yield (TP,FP)=(2,2),(1,1),(0,0). All have 75% accuracy and different recall.","Both make two errors, yet their mistakes have different consequences."]} />

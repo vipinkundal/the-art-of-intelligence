@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Exposure bias is the gap between clean training histories and imperfect model-generated histories.",
+  "hook": "The product only follows the clean branch",
+  "overview": "Exposure bias describes a mismatch between histories seen during teacher-forced training and histories encountered in generated rollouts. Once the model deviates, later predictions may depend on a context that was rare or absent during training.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "train-test distribution shift"
+      "title": "The product only follows the clean branch",
+      "explanation": "Each factor is conditional on the previous prefix remaining error-free. The toy never models the distribution after leaving that branch."
     },
     {
-      "title": "Concept",
-      "explanation": "scheduled sampling"
-    },
-    {
-      "title": "Concept",
-      "explanation": "sequence-level objectives"
-    },
-    {
-      "title": "Concept",
-      "explanation": "error compounding"
+      "title": "Accumulated error probability and error cascades differ",
+      "explanation": "The complement gives the probability of at least one deviation. It does not reveal how many errors follow or whether the model can recover."
     }
   ],
-  "process": [
-    "Teacher-forced likelihood exposes the model to data prefixes, while free-running generation exposes it to prefixes sampled from the model. The distributions diverge as errors accumulate."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "P(no error through k)=0.9ᵏ under fixed conditional survival.",
+      "meaning": "As long as the generated prefix is error-free, the next token is correct with probability 0.9. Compute the chance of at least one error after 1,3,5 steps. No recovery model is assumed."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A translation model may choose an awkward word early, then produce later words that fit that awkward word instead of the intended sentence.",
-    "steps": [],
-    "result": "A translation model may choose an awkward word early, then produce later words that fit that awkward word instead of the intended sentence."
+    "title": "Roll out for five steps",
+    "setup": "Take five conditional survival factors.",
+    "steps": [
+      "The clean probability is 0.9⁵=0.59049.",
+      "Subtract that from one."
+    ],
+    "result": "The chance of at least one deviation is 0.40951."
   },
   "pitfalls": [
-    "Fixes can introduce biased gradients or unstable training.",
-    "Not every generation failure is caused by exposure bias."
+    "A mismatch alone does not prove that errors compound in every model.",
+    "Results depend on the domain, decoding policy and how errors are defined."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare observed-prefix scores with rollout metrics at multiple horizons."
+  ],
   "takeaways": [
-    "Exposure bias matters because it makes generation measurable with next-step likelihood and gives builders direct control over sampling order. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The chance of at least one deviation is 0.40951.",
+    "Accumulated error probability and error cascades differ"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Exposure bias is the gap between clean training histories and imperfect model-generated histories.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Exposure bias illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Exposure bias describes a mismatch between histories seen during teacher-forced training and histories encountered in generated rollouts. Once the model deviates, later predictions may depend on a context that was rare or absent during training.","Reproduce the calculation in “Roll out for five steps”.","Accumulated error probability and error cascades differ","The product only follows the clean branch","P(no error through k)=0.9ᵏ under fixed conditional survival.","As long as the generated prefix is error-free, the next token is correct with probability 0.9. Compute the chance of at least one error after 1,3,5 steps. No recovery model is assumed.","The chance of at least one deviation is 0.40951."]} />

@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "U-Net is a specific encoder-decoder architecture originally designed for precise biomedical image segmentation.",
+  "hook": "Shape matching is only part of alignment",
+  "overview": "The original U-Net pairs a contracting encoder with an expanding decoder for segmentation. Skip features supply spatial detail. Its valid convolutions can leave skip maps larger than the corresponding decoder grid, requiring cropping before concatenation.",
   "concepts": [
     {
-      "title": "Symmetric paths",
-      "explanation": "Encoder and decoder contain corresponding resolution levels."
+      "title": "Shape matching is only part of alignment",
+      "explanation": "Crop positions must also align corresponding spatial locations. Different padding can shift feature centers."
     },
     {
-      "title": "Skip concatenation",
-      "explanation": "Same-scale encoder features expand the decoder's available detail."
-    },
-    {
-      "title": "Dense prediction head",
-      "explanation": "A final pointwise convolution produces per-pixel class logits."
+      "title": "Both axes need alignment",
+      "explanation": "The example is square for clarity. For a rectangular grid calculate crop amounts independently for height and width."
     }
   ],
-  "process": [
-    "Apply repeated convolutions and downsampling in the encoder.",
-    "Process the lowest-resolution bottleneck.",
-    "Upsample one level and concatenate the matching encoder feature.",
-    "Repeat to full resolution and predict each pixel."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Pixel classifier",
-      "expression": "p(y_(i,j)|x) = softmax(W h_(i,j) + b)",
-      "meaning": "classify every output location from its decoded feature"
+      "label": "Definition and assumptions",
+      "expression": "Symmetric crop per edge=(Sskip−Sdecoder)/2.",
+      "meaning": "Use an illustrative square skip of side 64 and decoder sides 32,48,64. Assume centered, equally spaced grids and even differences."
     }
   ],
   "example": {
-    "title": "Segment cells with few images",
-    "setup": "Train U-Net on microscopy crops with corresponding masks.",
+    "title": "Pair a 64 and a 48 grid",
+    "setup": "Choose decoder side 48.",
     "steps": [
-      "Augment images and masks with the same transforms.",
-      "Use encoder context to recognize cell interiors.",
-      "Use skip detail to reconstruct cell boundaries."
+      "The difference is 16 pixels per axis.",
+      "Crop eight pixels from each side."
     ],
-    "result": "The network outputs a full-resolution probability mask for each cell class."
+    "result": "Both tensors then have spatial side 48."
   },
   "pitfalls": [
-    "The original valid convolutions required cropping skips; modern padded variants have different alignment behavior.",
-    "Pixel accuracy can hide poor boundary or minority-class performance.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "The lab uses illustrative shapes, not the original training tile sizes.",
+    "Odd size differences cannot be cropped symmetrically by the same integer on both sides."
   ],
-  "implementation": [],
+  "implementation": [
+    "Record crop coordinates and check border predictions on tiled inputs."
+  ],
   "takeaways": [
-    "U-Net is a specific encoder-decoder architecture originally designed for precise biomedical image segmentation.",
-    "At each decoder resolution, an upsampled feature map is concatenated with a cropped or aligned encoder feature from the same scale.",
-    "U-Net became a default segmentation baseline and inspired architectures used in diffusion, restoration, medical imaging, and scientific analysis.",
-    "The original valid convolutions required cropping skips; modern padded variants have different alignment behavior."
+    "Both tensors then have spatial side 48.",
+    "Shape matching is only part of alignment"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["U-Net is a specific encoder-decoder architecture originally designed for precise biomedical image segmentation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This U-Net illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["The original U-Net pairs a contracting encoder with an expanding decoder for segmentation. Skip features supply spatial detail. Its valid convolutions can leave skip maps larger than the corresponding decoder grid, requiring cropping before concatenation.","Reproduce the calculation in “Pair a 64 and a 48 grid”.","Shape matching is only part of alignment","Shape matching is only part of alignment","Symmetric crop per edge=(Sskip−Sdecoder)/2.","Use an illustrative square skip of side 64 and decoder sides 32,48,64. Assume centered, equally spaced grids and even differences.","Both tensors then have spatial side 48."]} />

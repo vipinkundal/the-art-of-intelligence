@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Teacher forcing trains sequence models using the true previous token rather than the model's sampled previous token.",
+  "hook": "The prefix determines the conditional",
+  "overview": "Teacher forcing supplies the observed previous token while training a sequential model. For maximum-likelihood next-token training, each observed target is scored under its observed prefix. In free-running generation that prefix may instead contain model predictions.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "shifted targets"
+      "title": "The prefix determines the conditional",
+      "explanation": "Providing model B changes the next-token context and raises the loss in this toy."
     },
     {
-      "title": "Concept",
-      "explanation": "maximum-likelihood sequence training"
-    },
-    {
-      "title": "Concept",
-      "explanation": "training-generation mismatch"
-    },
-    {
-      "title": "Concept",
-      "explanation": "scheduled sampling as a mitigation"
+      "title": "Source and identity are separate",
+      "explanation": "A correct model prefix A and gold prefix A give the same score here. The difference comes from mismatched histories, rather than the label attached to an identical history."
     }
   ],
-  "process": [
-    "The target sequence is shifted and fed back into the model as input context. This makes training stable and parallelizable, but differs from generation where the model must condition on its own outputs."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Lₜ=−log P(targetₜ|provided prefix).",
+      "meaning": "The target is A. The model assigns P(A|A)=0.9 and P(A|B)=0.2. Cases supply gold A, an incorrect model B, or a correct model A."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A captioning model is trained with the true previous word, but at inference it must continue from the word it actually sampled.",
-    "steps": [],
-    "result": "A captioning model is trained with the true previous word, but at inference it must continue from the word it actually sampled."
+    "title": "Change the previous token to B",
+    "setup": "Compare gold A with model B.",
+    "steps": [
+      "Gold A gives −ln(0.9)≈0.105.",
+      "Model B gives −ln(0.2)≈1.609."
+    ],
+    "result": "A different previous token can cause a much less plausible next target."
   },
   "pitfalls": [
-    "The model may not learn to recover from its own mistakes.",
-    "Metrics can look strong during training while generation remains brittle."
+    "Scoring under gold prefixes does not measure rollout recovery.",
+    "Training with sampled prefixes changes the objective and can introduce inconsistent targets."
   ],
-  "implementation": [],
+  "implementation": [
+    "Verify the shift between context and target and evaluate free-running outputs separately."
+  ],
   "takeaways": [
-    "Teacher forcing matters because it makes generation measurable with next-step likelihood and gives builders direct control over sampling order. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "A different previous token can cause a much less plausible next target.",
+    "Source and identity are separate"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Teacher forcing trains sequence models using the true previous token rather than the model's sampled previous token.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Teacher forcing illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Teacher forcing supplies the observed previous token while training a sequential model. For maximum-likelihood next-token training, each observed target is scored under its observed prefix. In free-running generation that prefix may instead contain model predictions.","Reproduce the calculation in “Change the previous token to B”.","Source and identity are separate","The prefix determines the conditional","Lₜ=−log P(targetₜ|provided prefix).","The target is A. The model assigns P(A|A)=0.9 and P(A|B)=0.2. Cases supply gold A, an incorrect model B, or a correct model A.","A different previous token can cause a much less plausible next target."]} />

@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Mixture-of-experts models scale parameter count by routing each token through a small subset of specialized expert networks.",
+  "hook": "Total capacity does not guarantee a feasible assignment",
+  "overview": "A sparse mixture of experts routes each token to selected subnetworks. Conditional execution can grow capacity without evaluating every expert per token. Routing imbalance can leave some experts idle and others over capacity.",
   "concepts": [
     {
-      "title": "Learn",
-      "explanation": "Sparse mixture-of-experts : Activates only a small subset of expert networks per token, increasing parameters without equal compute growth."
+      "title": "Total capacity does not guarantee a feasible assignment",
+      "explanation": "With 3/1 routing, one expert overflows despite an unused slot at the other."
     },
     {
-      "title": "Learn",
-      "explanation": "Expert routing : Chooses which expert networks should process each token or example."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Top-k gating : Sends a token to the highest-scoring few experts rather than all experts."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Load balancing : Prevents the router from overusing a few experts while leaving others idle."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Expert capacity : Limits how many tokens an expert can handle in one batch, affecting dropped tokens and efficiency."
-    },
-    {
-      "title": "Generic MoE layer",
-      "explanation": "MoE models allow parameter count to grow without activating every parameter for every token, although they introduce routing, communication, and load-balancing challenges."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to explain how token routing, expert capacity, auxiliary load-balancing losses, and expert parallelism affect MoE model quality and serving efficiency."
+      "title": "Overflow policy affects output and cost",
+      "explanation": "Implementations may drop, reroute or buffer tokens. The lab counts excess assignments before any such policy."
     }
   ],
-  "process": [
-    "Sparse mixture-of-experts : Activates only a small subset of expert networks per token, increasing parameters without equal compute growth.",
-    "Expert routing : Chooses which expert networks should process each token or example.",
-    "Top-k gating : Sends a token to the highest-scoring few experts rather than all experts.",
-    "Load balancing : Prevents the router from overusing a few experts while leaving others idle.",
-    "Expert capacity : Limits how many tokens an expert can handle in one batch, affecting dropped tokens and efficiency."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Overflow=Σ_e max(0, assigned_e−capacity_e).",
+      "meaning": "Route four tokens to two experts. Each expert can accept two tokens. Compare assignments 2/2, 3/1 and 4/0."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Mixture-Of-Experts Models example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Send all tokens to A",
+    "setup": "Set the final routing case.",
+    "steps": [
+      "A receives four tokens and has two slots.",
+      "B receives none."
+    ],
+    "result": "Two tokens overflow even though the total number of slots is four."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "More experts can increase communication overhead.",
+    "An aggregate load metric can hide imbalances on individual devices."
+  ],
+  "implementation": [
+    "Log routing loads, overflow and expert-parallel communication on representative inputs."
+  ],
   "takeaways": [
-    "Mixture-of-experts models scale parameter count by routing each token through a small subset of specialized expert networks.",
-    "You should be able to explain how token routing, expert capacity, auxiliary load-balancing losses, and expert parallelism affect MoE model quality and serving efficiency."
+    "Two tokens overflow even though the total number of slots is four.",
+    "Overflow policy affects output and cost"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Mixture-of-experts models scale parameter count by routing each token through a small subset of specialized expert networks.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Mixture-Of-Experts Models illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A sparse mixture of experts routes each token to selected subnetworks. Conditional execution can grow capacity without evaluating every expert per token. Routing imbalance can leave some experts idle and others over capacity.","Work through “Send all tokens to A”.","Overflow policy affects output and cost","Total capacity does not guarantee a feasible assignment","Overflow=Σ_e max(0, assigned_e−capacity_e).","Route four tokens to two experts. Each expert can accept two tokens. Compare assignments 2/2, 3/1 and 4/0.","Two tokens overflow even though the total number of slots is four."]} />

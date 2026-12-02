@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Agent systems combine models with tools, memory, workflows, recovery policies, permissions, and validation so generated decisions can become reliable actions.",
+  "hook": "Prefill processes supplied context",
+  "overview": "An AI system combines a model with the surrounding request, data and serving workflow. End-to-end behavior depends on how those components interact, including how long requests wait before model evaluation starts.",
   "concepts": [
     {
-      "title": "10.1 Agent patterns",
-      "explanation": "ReAct combines interleaved reasoning traces with actions and observations from an external environment."
+      "title": "Prefill processes supplied context",
+      "explanation": "Decode then generates output tokens. These stages often have different costs and resource profiles."
     },
     {
-      "title": "10.1 Agent patterns",
-      "explanation": "Toolformer demonstrated self-supervised learning of when and how a language model can call external tools."
-    },
-    {
-      "title": "10.1 Agent patterns",
-      "explanation": "ReAct : Interleaves reasoning, tool actions, and observations so the agent can adapt after each result."
-    },
-    {
-      "title": "10.1 Agent patterns",
-      "explanation": "Planner-executor : Separates high-level planning from step execution, making long tasks easier to inspect and retry."
-    },
-    {
-      "title": "10.1 Agent patterns",
-      "explanation": "Router-specialist : Sends tasks to specialized prompts, models, tools, or workflows based on task type."
-    },
-    {
-      "title": "10.2 Production concerns for agents",
-      "explanation": "For application integration, Model Context Protocol is a current open standard for connecting AI applications to tools, data sources, and external systems. It belongs in the engineering layer of the roadmap, not in the mathematical core of AI."
-    },
-    {
-      "title": "10.2 Production concerns for agents",
-      "explanation": "Idempotent tools : Tools should be safe to retry without duplicating side effects."
-    },
-    {
-      "title": "10.2 Production concerns for agents",
-      "explanation": "Permission boundaries : Limit what the agent can read, write, call, or change."
+      "title": "First response and completion measure different things",
+      "explanation": "Queue and prefill contribute before generation. The entire decode sequence contributes to time to finish."
     }
   ],
-  "process": [
-    "ReAct combines interleaved reasoning traces with actions and observations from an external environment.",
-    "Toolformer demonstrated self-supervised learning of when and how a language model can call external tools.",
-    "ReAct : Interleaves reasoning, tool actions, and observations so the agent can adapt after each result.",
-    "Planner-executor : Separates high-level planning from step execution, making long tasks easier to inspect and retry.",
-    "Router-specialist : Sends tasks to specialized prompts, models, tools, or workflows based on task type."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Time to finish = queue + prefill + decoded tokens × time per token.",
+      "meaning": "Hold queue at 15 ms and decode at 12 tokens × 5 ms. Prefill is 10,30 or 90 ms in three illustrative workload cases."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Agents And Tool-Using Systems example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Estimate long-context completion",
+    "setup": "Use prefill 90 ms.",
+    "steps": [
+      "Queue and prefill total 105 ms.",
+      "Twelve decode steps add 60 ms."
+    ],
+    "result": "The toy system finishes in 165 ms."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Batched servers may overlap or interleave requests, changing the simple sum.",
+    "A mean hides slow requests in the tail."
+  ],
+  "implementation": [
+    "Trace timestamps for queueing, prefill, first token and completion on representative workloads."
+  ],
   "takeaways": [
-    "Agent systems combine models with tools, memory, workflows, recovery policies, permissions, and validation so generated decisions can become reliable actions.",
-    "You should be able to design agent workflows with explicit state, tool contracts, validation, human approval points, retry behavior, and security boundaries."
+    "The toy system finishes in 165 ms.",
+    "First response and completion measure different things"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Agent systems combine models with tools, memory, workflows, recovery policies, permissions, and validation so generated decisions can become reliable actions.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Agents And Tool-Using Systems illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An AI system combines a model with the surrounding request, data and serving workflow. End-to-end behavior depends on how those components interact, including how long requests wait before model evaluation starts.","Work through “Estimate long-context completion”.","First response and completion measure different things","Prefill processes supplied context","Time to finish = queue + prefill + decoded tokens × time per token.","Hold queue at 15 ms and decode at 12 tokens × 5 ms. Prefill is 10,30 or 90 ms in three illustrative workload cases.","The toy system finishes in 165 ms."]} />

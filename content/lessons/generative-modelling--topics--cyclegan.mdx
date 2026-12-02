@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "CycleGAN learns image-to-image translation without paired examples using cycle consistency.",
+  "hook": "A swap can be perfectly reversible",
+  "overview": "CycleGAN regularizes unpaired translation by requiring a forward mapping followed by a backward mapping to recover the input. Adversarial losses match domains. Invertibility alone leaves ambiguity about which content correspondence is correct.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "unpaired image translation"
+      "title": "A swap can be perfectly reversible",
+      "explanation": "Applying the same binary swap twice returns the original label."
     },
     {
-      "title": "Concept",
-      "explanation": "cycle consistency"
-    },
-    {
-      "title": "Concept",
-      "explanation": "domain mapping"
-    },
-    {
-      "title": "Concept",
-      "explanation": "identity losses"
+      "title": "Equal marginal frequencies conceal the swap",
+      "explanation": "Both identity and swapping keep a balanced label distribution here."
     }
   ],
-  "process": [
-    "Two generators translate between domains, and two discriminators judge realism in each domain. A cycle-consistency loss prevents arbitrary mappings that fool discriminators but lose content."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Cycle mismatch = mean 1[G(F(x))≠x].",
+      "meaning": "Both domains have equally likely labels 0 and 1. Compare identity twice, swapping twice, and swapping only forward."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "CycleGAN can learn to translate horse images into zebra-like images without aligned horse-zebra pairs.",
-    "steps": [],
-    "result": "CycleGAN can learn to translate horse images into zebra-like images without aligned horse-zebra pairs."
+    "title": "Swap and swap back",
+    "setup": "Choose two opposite-direction swaps.",
+    "steps": [
+      "Every forward label changes.",
+      "Every round trip returns the original."
+    ],
+    "result": "Cycle error is zero despite a forward semantic change."
   },
   "pitfalls": [
-    "Cycle consistency can preserve structure while changing semantics incorrectly.",
-    "The model may learn shortcuts from dataset biases."
+    "Cycle consistency does not uniquely identify the intended pairing.",
+    "Unpaired translation can change attributes important to the task."
   ],
-  "implementation": [],
+  "implementation": [
+    "Use paired checks or invariants to measure identity preservation where it matters."
+  ],
   "takeaways": [
-    "CycleGAN matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Cycle error is zero despite a forward semantic change.",
+    "Equal marginal frequencies conceal the swap"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["CycleGAN learns image-to-image translation without paired examples using cycle consistency.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This CycleGAN illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["CycleGAN regularizes unpaired translation by requiring a forward mapping followed by a backward mapping to recover the input. Adversarial losses match domains. Invertibility alone leaves ambiguity about which content correspondence is correct.","Work through “Swap and swap back”.","Equal marginal frequencies conceal the swap","A swap can be perfectly reversible","Cycle mismatch = mean 1[G(F(x))≠x].","Both domains have equally likely labels 0 and 1. Compare identity twice, swapping twice, and swapping only forward.","Cycle error is zero despite a forward semantic change."]} />

@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A residual connection adds a block's input to its transformed output, creating a direct information path.",
+  "hook": "Addition can strengthen or weaken the derivative",
+  "overview": "A residual connection adds a transformed input to a bypass. With an identity bypass, the derivative of a block is the identity plus the derivative of its residual branch.",
   "concepts": [
     {
-      "title": "Identity path",
-      "explanation": "A parameter-free route that carries activations and gradients around the residual branch."
+      "title": "Addition can strengthen or weaken the derivative",
+      "explanation": "A sufficiently negative residual slope can even cancel the identity contribution locally."
     },
     {
-      "title": "Residual branch",
-      "explanation": "The learned transformation F(x) that refines the current state."
-    },
-    {
-      "title": "Pre-norm and post-norm",
-      "explanation": "Normalization placement changes gradient flow and stability in residual architectures."
+      "title": "Identical inputs meet at the addition",
+      "explanation": "Both derivative contributions refer to the same underlying input, so the chain rule sums them."
     }
   ],
-  "process": [
-    "Send x down the identity path.",
-    "Compute F(x) through the learned branch.",
-    "Align shapes if necessary.",
-    "Add both paths and continue to the next block."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Residual block",
-      "expression": "y = x + F(x; theta)",
-      "meaning": "learn an update around an identity route"
-    },
-    {
-      "label": "Projected skip",
-      "expression": "y = P x + F(x)",
-      "meaning": "match channel or feature dimensions before addition"
+      "label": "Definition and assumptions",
+      "expression": "y=x+F(x). dy/dx=1+F′(x).",
+      "meaning": "Use scalar F(x)=ax for a=−½,0,+½. The skip is exactly identity and there is no activation after addition."
     }
   ],
   "example": {
-    "title": "Propagate a small correction",
-    "setup": "Suppose x=(2,-1) and F(x)=(0.2,0.3).",
+    "title": "Residual slope −½",
+    "setup": "Select the negative slope.",
     "steps": [
-      "Keep the identity value x.",
-      "Compute the residual correction F(x).",
-      "Add coordinatewise."
+      "The residual path contributes −0.5.",
+      "The direct path contributes 1."
     ],
-    "result": "The block outputs (2.2,-0.7), preserving most of the original signal."
+    "result": "The total derivative is +0.5."
   },
   "pitfalls": [
-    "Addition requires compatible shapes or an explicit projection.",
-    "Residual connections improve optimization but do not eliminate exploding activations or poor normalization.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "Projection shortcuts or post-add activations change the derivative.",
+    "In-place operations can overwrite the value required by the bypass."
   ],
-  "implementation": [],
+  "implementation": [
+    "Verify compatible shapes and identify whether a shortcut includes trainable weights."
+  ],
   "takeaways": [
-    "A residual connection adds a block's input to its transformed output, creating a direct information path.",
-    "When shapes match, the block returns x plus F(x); projections can align dimensions when they do not match.",
-    "Residual paths made very deep convolutional networks practical and now organize transformers, diffusion models, and many multimodal systems.",
-    "Addition requires compatible shapes or an explicit projection."
+    "The total derivative is +0.5.",
+    "Addition can strengthen or weaken the derivative"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A residual connection adds a block's input to its transformed output, creating a direct information path.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Residual connections illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A residual connection adds a transformed input to a bypass. With an identity bypass, the derivative of a block is the identity plus the derivative of its residual branch.","Reproduce the calculation in “Residual slope −½”.","Addition can strengthen or weaken the derivative","Addition can strengthen or weaken the derivative","y=x+F(x). dy/dx=1+F′(x).","Use scalar F(x)=ax for a=−½,0,+½. The skip is exactly identity and there is no activation after addition.","The total derivative is +0.5."]} />

@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "LeNet is an early convolutional network that demonstrated learned local filters for handwritten-character recognition.",
+  "hook": "Early architecture layers define a shape contract",
+  "overview": "LeNet-5 combined learned convolution and subsampling for document recognition. Its spatial path illustrates how valid filters and downsampling progressively reduce the feature grid.",
   "concepts": [
     {
-      "title": "LeNet-5",
-      "explanation": "The influential architecture designed for digit and document recognition."
+      "title": "Early architecture layers define a shape contract",
+      "explanation": "Changing input size changes what later fixed-shape layers receive."
     },
     {
-      "title": "Subsampling",
-      "explanation": "Early pooling stages reduced spatial resolution and sensitivity to small shifts."
-    },
-    {
-      "title": "Hierarchical features",
-      "explanation": "Later maps combine simple early edges and strokes into digit-level evidence."
+      "title": "Shrinkage compounds over stages",
+      "explanation": "A valid filter removes a fixed border. The next subsampling operation then changes the scale at which later borders are counted."
     }
   ],
-  "process": [
-    "Input a normalized grayscale character image.",
-    "Alternate convolution and subsampling stages.",
-    "Flatten the final feature maps.",
-    "Use dense layers to predict the character class."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Convolutional stage",
-      "expression": "H_l = phi(K_l star H_(l-1) + b_l)",
-      "meaning": "build learned feature maps from local neighborhoods"
+      "label": "Definition and assumptions",
+      "expression": "Valid 5×5 shrinks a side by four. 2×2 stride two maps L to floor(L/2).",
+      "meaning": "The lab follows a simplified spatial prefix: valid convolution, 2×2 subsampling, and repeat. It varies input side 28,32,36 and omits learned coefficients and later layers."
     }
   ],
   "example": {
-    "title": "Recognize a handwritten digit",
-    "setup": "A 32x32 grayscale image enters LeNet-5.",
+    "title": "Trace the 32-pixel case",
+    "setup": "Set input side 32.",
     "steps": [
-      "Early filters respond to strokes and edges.",
-      "Subsampling makes responses less sensitive to small position changes.",
-      "Dense layers combine stroke patterns into ten digit scores."
+      "Convolution gives 28 and subsampling gives 14.",
+      "The next pair gives 10 and then 5."
     ],
-    "result": "The highest output score selects the predicted digit."
+    "result": "The first four spatial stages end at side five."
   },
   "pitfalls": [
-    "LeNet's capacity and recipe are not competitive for modern high-resolution tasks.",
-    "Historical implementations used activations and pooling conventions that differ from contemporary defaults.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "This lab tracks spatial geometry only. Original LeNet subsampling also used learned parameters and a nonlinearity.",
+    "A 28-pixel source image and a 32-pixel network input are different preprocessing conventions."
   ],
-  "implementation": [],
+  "implementation": [
+    "Record expected spatial dimensions between subsampling and downstream heads."
+  ],
   "takeaways": [
-    "LeNet is an early convolutional network that demonstrated learned local filters for handwritten-character recognition.",
-    "Small convolutions extract local patterns, pooling reduces resolution, and dense layers combine the final features into class scores.",
-    "LeNet is historically important and remains an approachable architecture for learning tensor shapes, convolution, pooling, and end-to-end training.",
-    "LeNet's capacity and recipe are not competitive for modern high-resolution tasks."
+    "The first four spatial stages end at side five.",
+    "Early architecture layers define a shape contract"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["LeNet is an early convolutional network that demonstrated learned local filters for handwritten-character recognition.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This LeNet illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["LeNet-5 combined learned convolution and subsampling for document recognition. Its spatial path illustrates how valid filters and downsampling progressively reduce the feature grid.","Reproduce the calculation in “Trace the 32-pixel case”.","Early architecture layers define a shape contract","Early architecture layers define a shape contract","Valid 5×5 shrinks a side by four. 2×2 stride two maps L to floor(L/2).","The lab follows a simplified spatial prefix: valid convolution, 2×2 subsampling, and repeat. It varies input side 28,32,36 and omits learned coefficients and later layers.","The first four spatial stages end at side five."]} />

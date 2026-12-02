@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "CDCL extends SAT search by analyzing conflicts and learning clauses that prevent equivalent failures.",
+  "hook": "A learned clause is a consequence, not an arbitrary ban",
+  "overview": "Conflict-driven clause learning uses the reasons for propagated assignments to derive a clause when they lead to conflict. The clause remains valid for the original formula and can prevent revisiting the same conflict.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on variables, domains, constraints, and sometimes an objective."
+      "title": "A learned clause is a consequence, not an arbitrary ban",
+      "explanation": "Resolution removes the complementary pair and preserves what both parent clauses together entail."
     },
     {
-      "title": "Core rule",
-      "explanation": "Record implication reasons, derive a conflict clause, backjump to a relevant decision level, and continue with learned knowledge."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "Learning and non-chronological backtracking make industrial SAT solving powerful, but clause management and heuristics are complex."
+      "title": "A learned unit can constrain the root",
+      "explanation": "The single literal A has no other conditions. Once added, unit propagation can assign it at decision level zero."
     }
   ],
-  "process": [
-    "Represent the task using variables, domains, constraints, and sometimes an objective.",
-    "Apply the central rule: Record implication reasons, derive a conflict clause, backjump to a relevant decision level, and continue with learned knowledge.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: Learning and non-chronological backtracking make industrial SAT solving powerful, but clause management and heuristics are complex."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Conflict-driven clause learning rule",
-      "expression": "conflict graph -> learned clause -> backjump",
-      "meaning": "Learning and non-chronological backtracking make industrial SAT solving powerful, but clause management and heuristics are complex."
+      "label": "Definition and assumptions",
+      "expression": "(A∨B), (A∨¬B) ⊨ A by resolving on B.",
+      "meaning": "Decide ¬A at level one. The first clause forces B and the second conflicts. The lab shows a one-decision trace, with no restarts, heuristics or general solver."
     }
   ],
   "example": {
-    "title": "Conflict-driven clause learning in a small case",
-    "setup": "A sequence of decisions implies both X and not X.",
+    "title": "Learn from the failed choice",
+    "setup": "Decide A=false.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Record implication reasons, derive a conflict clause, backjump to a relevant decision level, and continue with learned knowledge.",
-      "Check the outcome against the goal and stated assumptions."
+      "The clauses demand B and ¬B.",
+      "Resolve on B and learn A, then backjump to level zero."
     ],
-    "result": "The solver learns a clause blocking the responsible decision combination and jumps past irrelevant choices."
+    "result": "The learned unit rules out A=false for all future branches."
   },
   "pitfalls": [
-    "Keeping every learned clause forever can exhaust memory and slow propagation.",
-    "A weak model can make an easy real problem hard for the solver.",
-    "Feasibility, optimality, and proof of infeasibility are distinct outcomes."
+    "A conflict under assumptions alone is not an UNSAT result for the original formula.",
+    "Dropping a literal without a supporting inference can make a learned clause invalid."
   ],
-  "implementation": [],
+  "implementation": [
+    "Keep propagation reason IDs and validate the learned clause or proof trace."
+  ],
   "takeaways": [
-    "CDCL extends SAT search by analyzing conflicts and learning clauses that prevent equivalent failures.",
-    "Record implication reasons, derive a conflict clause, backjump to a relevant decision level, and continue with learned knowledge.",
-    "Learning and non-chronological backtracking make industrial SAT solving powerful, but clause management and heuristics are complex.",
-    "The solver learns a clause blocking the responsible decision combination and jumps past irrelevant choices."
+    "The learned unit rules out A=false for all future branches.",
+    "A learned clause is a consequence, not an arbitrary ban"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["CDCL extends SAT search by analyzing conflicts and learning clauses that prevent equivalent failures.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Conflict-driven clause learning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Conflict-driven clause learning uses the reasons for propagated assignments to derive a clause when they lead to conflict. The clause remains valid for the original formula and can prevent revisiting the same conflict.","Reproduce the calculation in “Learn from the failed choice”.","A learned clause is a consequence, not an arbitrary ban","A learned clause is a consequence, not an arbitrary ban","(A∨B), (A∨¬B) ⊨ A by resolving on B.","Decide ¬A at level one. The first clause forces B and the second conflicts. The lab shows a one-decision trace, with no restarts, heuristics or general solver.","The learned unit rules out A=false for all future branches."]} />

@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Logic programming describes facts and rules while an inference engine searches for variable bindings that satisfy queries.",
+  "hook": "A query variable can return many bindings",
+  "overview": "Logic programming describes relations using facts and rules. A query can return substitutions that make a relation hold. In finite positive Datalog, a bottom-up evaluator repeatedly derives ground facts until no new facts can be added.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "A query variable can return many bindings",
+      "explanation": "The lab reports b, c and d once they become reachable. The reflexive a answer is always present and omitted from the displayed nontrivial answers."
     },
     {
-      "title": "Core rule",
-      "explanation": "Use unification, backward chaining, and backtracking over clauses, as in Prolog-style execution."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It provides concise relational programs but operational behavior depends on rule order and search strategy."
+      "title": "Evaluation order is separate from the rule's meaning",
+      "explanation": "This bottom-up schedule shows proof depth. A goal-directed implementation may visit dependencies in another order while preserving answers for this positive finite program."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Use unification, backward chaining, and backtracking over clauses, as in Prolog-style execution.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It provides concise relational programs but operational behavior depends on rule order and search strategy."
+    "Seed known reach pairs.",
+    "Join known pairs with matching edge facts.",
+    "Deduplicate pairs and repeat to a fixed point."
   ],
   "formulas": [
     {
-      "label": "Logic programming rule",
-      "expression": "query :- subgoal_1, ..., subgoal_k",
-      "meaning": "It provides concise relational programs but operational behavior depends on rule order and search strategy."
+      "label": "Definition and assumptions",
+      "expression": "reach(X,X). reach(X,Z) ← reach(X,Y) ∧ edge(Y,Z).",
+      "meaning": "The domain comprises a,b,c,d. A reflexive reach fact is available for each element. Show nontrivial answers for source a while adding edges a→b, b→c and c→d. Each round reads the previous round's facts."
     }
   ],
   "example": {
-    "title": "Logic programming in a small case",
-    "setup": "Define parent facts and a recursive ancestor rule, then query ancestor(Ada,x).",
+    "title": "One answer per edge of the chain",
+    "setup": "Load all three edge facts.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Use unification, backward chaining, and backtracking over clauses, as in Prolog-style execution.",
-      "Check the outcome against the goal and stated assumptions."
+      "Round one derives reach(a,b).",
+      "Round two joins via b and reaches c.",
+      "Round three joins via c and reaches d."
     ],
-    "result": "The engine returns bindings for every x reachable through the parent relation."
+    "result": "The nontrivial substitutions for Y are b,c,d."
   },
   "pitfalls": [
-    "A logically correct recursive rule can still loop under depth-first execution.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "A naïve top-down evaluator can loop on recursive rules.",
+    "Round counts depend on which facts are visible within a round."
   ],
-  "implementation": [],
+  "implementation": [
+    "Use indexed joins and deduplicate ground tuples. For larger Datalog programs, use new tuples to drive incremental derivations."
+  ],
   "takeaways": [
-    "Logic programming describes facts and rules while an inference engine searches for variable bindings that satisfy queries.",
-    "Use unification, backward chaining, and backtracking over clauses, as in Prolog-style execution.",
-    "It provides concise relational programs but operational behavior depends on rule order and search strategy.",
-    "The engine returns bindings for every x reachable through the parent relation."
+    "With the full chain, reach(a,d) first appears in round three and binds Y=d.",
+    "Read a logic query as a set of substitutions."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Logic programming describes facts and rules while an inference engine searches for variable bindings that satisfy queries.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Logic programming illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Logic programming describes relations using facts and rules. A query can return substitutions that make a relation hold. In finite positive Datalog, a bottom-up evaluator repeatedly derives ground facts until no new facts can be added.","Trace recursive rule evaluation.","Read a logic query as a set of substitutions.","A query variable can return many bindings","reach(X,X). reach(X,Z) ← reach(X,Y) ∧ edge(Y,Z).","The domain comprises a,b,c,d. A reflexive reach fact is available for each element. Show nontrivial answers for source a while adding edges a→b, b→c and c→d. Each round reads the previous round's facts.","With the full chain, reach(a,d) first appears in round three and binds Y=d."]} />

@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "These reasoning, algorithmic, foundation-model, and scientific patterns recur across nearly every branch of AI. Recognizing them helps you understand papers, design systems, debug failures, and transfer ideas between fields.",
+  "hook": "Local cost is a partial observation",
+  "overview": "Problem-solving patterns help translate a vague task into states, constraints, evidence and an objective. Compare candidate solutions against the entire objective before committing to a local choice.",
   "concepts": [
     {
-      "title": "Reasoning patterns",
-      "explanation": "Deduction : Derives conclusions that must follow from stated premises."
+      "title": "Local cost is a partial observation",
+      "explanation": "The smallest first edge belongs to the most expensive complete route in this case."
     },
     {
-      "title": "Reasoning patterns",
-      "explanation": "Induction : Generalizes from observed examples to broader patterns."
-    },
-    {
-      "title": "Reasoning patterns",
-      "explanation": "Abduction : Chooses the best explanation for incomplete or surprising evidence."
-    },
-    {
-      "title": "Reasoning patterns",
-      "explanation": "Analogy : Transfers structure from a familiar problem to a new one."
-    },
-    {
-      "title": "Reasoning patterns",
-      "explanation": "Bayesian updating : Revises beliefs as evidence changes likelihoods."
-    },
-    {
-      "title": "Algorithmic patterns",
-      "explanation": "Divide and conquer : Splits a problem into smaller independent subproblems and combines their answers."
-    },
-    {
-      "title": "Algorithmic patterns",
-      "explanation": "Dynamic programming : Reuses solutions to overlapping subproblems."
-    },
-    {
-      "title": "Algorithmic patterns",
-      "explanation": "Memoization : Caches repeated computations so they are not recomputed."
+      "title": "The objective decides which comparison is relevant",
+      "explanation": "If every step cost one, path length would be enough. Here the edge weights matter."
     }
   ],
-  "process": [
-    "Deduction : Derives conclusions that must follow from stated premises.",
-    "Induction : Generalizes from observed examples to broader patterns.",
-    "Abduction : Chooses the best explanation for incomplete or surprising evidence.",
-    "Analogy : Transfers structure from a familiar problem to a new one.",
-    "Bayesian updating : Revises beliefs as evidence changes likelihoods."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Path cost=Σ edge costs.",
+      "meaning": "Compare fixed routes with costs [1,8], [3,3], and [2,1,1]. All reach one common destination. The lab scores the listed routes rather than searching a larger graph."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Logical And Problem-Solving Patterns To Recognize example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Compare greedy and detour routes",
+    "setup": "The first-edge costs are one and two.",
+    "steps": [
+      "The greedy-start route totals nine.",
+      "The detour totals four."
+    ],
+    "result": "A higher first-edge cost can lead to a lower path cost."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "A single counterexample defeats a universal greedy guarantee.",
+    "A useful heuristic must be judged against the stated objective and graph assumptions."
+  ],
+  "implementation": [
+    "Write a small counterexample and a known optimum before optimizing the search implementation."
+  ],
   "takeaways": [
-    "These reasoning, algorithmic, foundation-model, and scientific patterns recur across nearly every branch of AI. Recognizing them helps you understand papers, design systems, debug failures, and transfer ideas between fields.",
-    "You should be able to recognize recurring reasoning, algorithmic, foundation-model, and scientific patterns, explain when each pattern is useful, and use them to read AI methods, design experiments, diagnose failures, and choose practical solution strategies."
+    "A higher first-edge cost can lead to a lower path cost.",
+    "The objective decides which comparison is relevant"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["These reasoning, algorithmic, foundation-model, and scientific patterns recur across nearly every branch of AI. Recognizing them helps you understand papers, design systems, debug failures, and transfer ideas between fields.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Logical And Problem-Solving Patterns To Recognize illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Problem-solving patterns help translate a vague task into states, constraints, evidence and an objective. Compare candidate solutions against the entire objective before committing to a local choice.","Work through “Compare greedy and detour routes”.","The objective decides which comparison is relevant","Local cost is a partial observation","Path cost=Σ edge costs.","Compare fixed routes with costs [1,8], [3,3], and [2,1,1]. All reach one common destination. The lab scores the listed routes rather than searching a larger graph.","A higher first-edge cost can lead to a lower path cost."]} />

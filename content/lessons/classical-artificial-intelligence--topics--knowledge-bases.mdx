@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A knowledge base stores structured facts, entities, relations, and sometimes rules for query and inference.",
+  "hook": "Rules can yield facts that nobody entered",
+  "overview": "A knowledge base stores statements in a language with a declared interpretation and inference regime. A query can be supported by a direct assertion, by a derivation, or both. Provenance helps users understand why an answer appears and what changes would invalidate it.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "Rules can yield facts that nobody entered",
+      "explanation": "A and B together support C. D can be reached through C even when D has never been asserted."
     },
     {
-      "title": "Core rule",
-      "explanation": "Separate an explicit schema from instance assertions, validate identifiers, and run retrieval or reasoning over the combined model."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "Knowledge bases improve consistency and provenance, but stale, conflicting, or incomplete facts limit conclusions."
+      "title": "An answer can have independent supports",
+      "explanation": "In the final case D has a rule-based proof and an explicit assertion. A retraction must account for both supports."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Separate an explicit schema from instance assertions, validate identifiers, and run retrieval or reasoning over the combined model.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: Knowledge bases improve consistency and provenance, but stale, conflicting, or incomplete facts limit conclusions."
+    "Record assertions and rules as separate objects.",
+    "Compute or query the closure under the declared inference rules.",
+    "Return source and proof information for the answer."
   ],
   "formulas": [
     {
-      "label": "Knowledge bases rule",
-      "expression": "KB = schema + facts + rules + provenance",
-      "meaning": "Knowledge bases improve consistency and provenance, but stale, conflicting, or incomplete facts limit conclusions."
+      "label": "Definition and assumptions",
+      "expression": "A ∧ B ⇒ C. C ⇒ D.",
+      "meaning": "Use a positive propositional rule base with no negated facts or defaults. The cases assert A, then A and B, then A, B and D. The table distinguishes assertions from the deductive closure, including asserted facts."
     }
   ],
   "example": {
-    "title": "Knowledge bases in a small case",
-    "setup": "Store products, suppliers, certifications, and validity dates.",
+    "title": "D with two sources",
+    "setup": "Select the case where A, B and D are asserted.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Separate an explicit schema from instance assertions, validate identifiers, and run retrieval or reasoning over the combined model.",
-      "Check the outcome against the goal and stated assumptions."
+      "A and B enable C.",
+      "C entails D.",
+      "The explicit D assertion provides independent support."
     ],
-    "result": "A query can return suppliers satisfying both relationship and rule constraints with traceable evidence."
+    "result": "D can survive losing its rule-based proof if the assertion remains."
   },
   "pitfalls": [
-    "Track provenance and time; a fact without scope or source can be misleading.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "Absent proof does not entail the negative fact under open-world reasoning.",
+    "A derived cache can become stale after its base facts change."
   ],
-  "implementation": [],
+  "implementation": [
+    "Maintain fact IDs and rule dependencies so the answer can be explained and recomputed."
+  ],
   "takeaways": [
-    "A knowledge base stores structured facts, entities, relations, and sometimes rules for query and inference.",
-    "Separate an explicit schema from instance assertions, validate identifiers, and run retrieval or reasoning over the combined model.",
-    "Knowledge bases improve consistency and provenance, but stale, conflicting, or incomplete facts limit conclusions.",
-    "A query can return suppliers satisfying both relationship and rule constraints with traceable evidence."
+    "Once B is supplied, C and D can be derived. In the final case D also has direct support.",
+    "Distinguish independent and derived support."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A knowledge base stores structured facts, entities, relations, and sometimes rules for query and inference.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Knowledge bases illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A knowledge base stores statements in a language with a declared interpretation and inference regime. A query can be supported by a direct assertion, by a derivation, or both. Provenance helps users understand why an answer appears and what changes would invalidate it.","Read a fact's status in a rule base.","Distinguish independent and derived support.","Rules can yield facts that nobody entered","A ∧ B ⇒ C. C ⇒ D.","Use a positive propositional rule base with no negated facts or defaults. The cases assert A, then A and B, then A, B and D. The table distinguishes assertions from the deductive closure, including asserted facts.","Once B is supplied, C and D can be derived. In the final case D also has direct support."]} />

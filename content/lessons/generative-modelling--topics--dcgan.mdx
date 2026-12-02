@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "DCGAN uses convolutional generator and discriminator architectures to stabilize image GAN training.",
+  "hook": "The layer doubles the side in this configuration",
+  "overview": "DCGAN uses convolutional architectures for adversarial image generation. Its generator learns spatial upsampling. A transposed convolution's kernel, stride and padding jointly determine its output size.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "convolutional generator design"
+      "title": "The layer doubles the side in this configuration",
+      "explanation": "Substituting the chosen parameters gives 2Lin."
     },
     {
-      "title": "Concept",
-      "explanation": "strided convolutions"
-    },
-    {
-      "title": "Concept",
-      "explanation": "batch normalization"
-    },
-    {
-      "title": "Concept",
-      "explanation": "latent interpolation"
+      "title": "A transposed convolution is a learned linear operator",
+      "explanation": "It is not generally an inverse of the corresponding convolution."
     }
   ],
-  "process": [
-    "The generator uses transposed convolutions to upsample latent vectors into images, while the discriminator uses convolutions to classify images as real or fake."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Lout=(Lin−1)s−2p+k for dilation 1 and output padding 0.",
+      "meaning": "Use kernel four, stride two and padding one. Compare input sides 4,8,16."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A DCGAN can learn to generate small bedroom or face images from random latent vectors.",
-    "steps": [],
-    "result": "A DCGAN can learn to generate small bedroom or face images from random latent vectors."
+    "title": "Upsample side eight",
+    "setup": "Compute (8−1)×2−2+4.",
+    "steps": [
+      "The stride term gives 14.",
+      "The kernel and padding net to +2."
+    ],
+    "result": "The output side is 16."
   },
   "pitfalls": [
-    "Transposed convolutions can create checkerboard artifacts.",
-    "Architecture rules help but do not remove GAN instability."
+    "Uneven filter overlap can create periodic artifacts.",
+    "Spatial shape agreement does not establish output alignment."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check kernel overlap and compare generated output across the spatial lattice."
+  ],
   "takeaways": [
-    "DCGAN matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The output side is 16.",
+    "A transposed convolution is a learned linear operator"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["DCGAN uses convolutional generator and discriminator architectures to stabilize image GAN training.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This DCGAN illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["DCGAN uses convolutional architectures for adversarial image generation. Its generator learns spatial upsampling. A transposed convolution's kernel, stride and padding jointly determine its output size.","Work through “Upsample side eight”.","A transposed convolution is a learned linear operator","The layer doubles the side in this configuration","Lout=(Lin−1)s−2p+k for dilation 1 and output padding 0.","Use kernel four, stride two and padding one. Compare input sides 4,8,16.","The output side is 16."]} />

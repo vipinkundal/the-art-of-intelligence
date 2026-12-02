@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Denoising autoencoders reconstruct clean inputs from corrupted inputs.",
+  "hook": "Input and target differ during training",
+  "overview": "A denoising autoencoder reconstructs a clean target from a deliberately corrupted input. Under squared error the optimal predictor for a specified corruption process is the conditional mean of the clean input.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "corruption process"
+      "title": "Input and target differ during training",
+      "explanation": "The network receives corrupted data but is scored against the original clean sample."
     },
     {
-      "title": "Concept",
-      "explanation": "reconstruction target"
-    },
-    {
-      "title": "Concept",
-      "explanation": "robust features"
-    },
-    {
-      "title": "Concept",
-      "explanation": "connection to denoising diffusion ideas"
+      "title": "Stronger corruption reduces trust in this observation",
+      "explanation": "The posterior mean leans more heavily toward the zero prior mean as the noise variance grows."
     }
   ],
-  "process": [
-    "Training corrupts the input with noise, masking, or dropout, then asks the decoder to reconstruct the original clean sample. The model must use regularities rather than exact copying."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "For X∼N(0,1) and independent N∼N(0,v), E[X|X+N=y]=y/(1+v).",
+      "meaning": "Observe y=2. Select noise variance 0.25, 1 or 4. The browser computes the exact scalar Gaussian conditional mean as an idealized denoising target."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A denoising image autoencoder can learn to remove salt-and-pepper noise from digit images.",
-    "steps": [],
-    "result": "A denoising image autoencoder can learn to remove salt-and-pepper noise from digit images."
+    "title": "Equal signal and noise variances",
+    "setup": "Set noise variance to one.",
+    "steps": [
+      "The shrinkage gain is 1/(1+1)=0.5.",
+      "Apply it to observation 2."
+    ],
+    "result": "The conditional mean is 1."
   },
   "pitfalls": [
-    "Too little corruption may allow copying.",
-    "Too much corruption can make the target impossible to recover."
+    "A model trained for one corruption process may fail under another.",
+    "Conditional means can average across multiple plausible clean outcomes."
   ],
-  "implementation": [],
+  "implementation": [
+    "Record the corruption process and avoid applying it to clean evaluation targets."
+  ],
   "takeaways": [
-    "Denoising autoencoders matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The conditional mean is 1.",
+    "Stronger corruption reduces trust in this observation"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Denoising autoencoders reconstruct clean inputs from corrupted inputs.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Denoising autoencoders illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A denoising autoencoder reconstructs a clean target from a deliberately corrupted input. Under squared error the optimal predictor for a specified corruption process is the conditional mean of the clean input.","Reproduce the calculation in “Equal signal and noise variances”.","Stronger corruption reduces trust in this observation","Input and target differ during training","For X∼N(0,1) and independent N∼N(0,v), E[X|X+N=y]=y/(1+v).","Observe y=2. Select noise variance 0.25, 1 or 4. The browser computes the exact scalar Gaussian conditional mean as an idealized denoising target.","The conditional mean is 1."]} />

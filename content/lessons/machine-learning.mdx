@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Classical machine learning covers the supervised models, objectives, losses, calibration methods, and model families that still power many reliable production systems.",
+  "hook": "The training optimum depends on the observed sample",
+  "overview": "Machine learning fits a model from data and checks whether its behavior transfers to cases that were not used to fit it. Training, model selection and final evaluation serve different purposes.",
   "concepts": [
     {
-      "title": "5.1 Supervised learning",
-      "explanation": "Ordinary least squares : Fits a linear model by minimizing squared prediction error."
+      "title": "The training optimum depends on the observed sample",
+      "explanation": "Predicting one minimizes training error among the three candidates."
     },
     {
-      "title": "5.1 Supervised learning",
-      "explanation": "Polynomial regression : Adds powers of input features so a linear model can fit curved relationships."
-    },
-    {
-      "title": "5.1 Supervised learning",
-      "explanation": "Ridge regression : Adds an L2 penalty to shrink weights and reduce overfitting."
-    },
-    {
-      "title": "5.1 Supervised learning",
-      "explanation": "Lasso : Adds an L1 penalty that can drive some feature weights to zero."
-    },
-    {
-      "title": "5.1 Supervised learning",
-      "explanation": "Elastic net : Combines L1 and L2 penalties for sparse but stable regression."
-    },
-    {
-      "title": "Classification",
-      "explanation": "Logistic regression : A linear classifier that predicts class probability with a sigmoid link."
-    },
-    {
-      "title": "Classification",
-      "explanation": "Multinomial logistic regression : Extends logistic regression to more than two classes with softmax probabilities."
-    },
-    {
-      "title": "Classification",
-      "explanation": "Perceptron : An early online linear classifier updated when it makes mistakes."
+      "title": "The held-out set asks a distinct question",
+      "explanation": "The zero predictor is perfect on these two held-out examples. That small sample cannot establish population superiority."
     }
   ],
-  "process": [
-    "Accuracy : Fraction of predictions that are correct, best when classes are balanced.",
-    "Balanced accuracy: Averages recall across classes to handle imbalance.",
-    "Specificity: Measures how well negatives are correctly identified.",
-    "ROC-AUC: Measures ranking quality across true-positive and false-positive trade-offs.",
-    "PR-AUC: Focuses on precision-recall trade-offs, useful for rare positive classes."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "MSE=mean[(prediction−target)²].",
+      "meaning": "Compare constant predictions zero, one and two. Training targets are [0,1,2] and held-out targets are [0,0]. The example is deliberately small."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Classical Machine Learning example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Select prediction one",
+    "setup": "Compute training and held-out error.",
+    "steps": [
+      "Training squared errors are 1,0,1.",
+      "Held-out squared errors are 1,1."
+    ],
+    "result": "Training MSE is 2/3 and held-out MSE is 1."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Tuning a model while repeatedly inspecting the final test set compromises its role.",
+    "Distribution shift can change error after deployment."
+  ],
+  "implementation": [
+    "Freeze final evaluation and include a simple baseline under the same protocol."
+  ],
   "takeaways": [
-    "Classical machine learning covers the supervised models, objectives, losses, calibration methods, and model families that still power many reliable production systems.",
-    "You should be able to choose a regression or classification model, explain its objective, recognize the loss it optimizes, compare linear, kernel, tree, ensemble, and calibrated probabilistic classifiers, select unsupervised methods for clustering, dimensionality reduction, association mining, recommendation, and anomaly detection, and evaluate models without leaking data or over-trusting a single metric."
+    "Training MSE is 2/3 and held-out MSE is 1.",
+    "The held-out set asks a distinct question"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Classical machine learning covers the supervised models, objectives, losses, calibration methods, and model families that still power many reliable production systems.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Classical Machine Learning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Machine learning fits a model from data and checks whether its behavior transfers to cases that were not used to fit it. Training, model selection and final evaluation serve different purposes.","Work through “Select prediction one”.","The held-out set asks a distinct question","The training optimum depends on the observed sample","MSE=mean[(prediction−target)²].","Compare constant predictions zero, one and two. Training targets are [0,1,2] and held-out targets are [0,0]. The example is deliberately small.","Training MSE is 2/3 and held-out MSE is 1."]} />

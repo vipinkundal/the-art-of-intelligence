@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Abduction proposes the best available explanation for an observation.",
+  "hook": "An observation can have multiple explanations",
+  "overview": "Abduction searches for hypotheses that would make an observation follow from a background theory. An explanation can be sufficient while having unnecessary assumptions. Subset minimality removes that redundancy while allowing multiple competing explanations.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on observations or facts, a candidate rule or model, and a question."
+      "title": "An observation can have multiple explanations",
+      "explanation": "Both single faults imply Wet. Working backward generates candidates and still requires checking their consequences."
     },
     {
-      "title": "Core rule",
-      "explanation": "Generate hypotheses that could produce the evidence, score them by fit and prior plausibility, and seek discriminating tests."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It supports diagnosis and hypothesis formation, but several explanations may fit the same evidence."
+      "title": "Minimality compares sets",
+      "explanation": "Both faults explain Wet, but either single fault is already sufficient, so the pair is excluded. Minimality alone assigns no probability to either fault."
     }
   ],
   "process": [
-    "Represent the task using observations or facts, a candidate rule or model, and a question.",
-    "Apply the central rule: Generate hypotheses that could produce the evidence, score them by fit and prior plausibility, and seek discriminating tests.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It supports diagnosis and hypothesis formation, but several explanations may fit the same evidence."
+    "Declare admissible hypotheses.",
+    "Check whether each candidate entails every observation and stays consistent.",
+    "Discard candidates with a proper explaining subset."
   ],
   "formulas": [
     {
-      "label": "Abduction rule",
-      "expression": "best H = argmax_H P(H|E) proportional P(E|H)P(H)",
-      "meaning": "It supports diagnosis and hypothesis formation, but several explanations may fit the same evidence."
+      "label": "Definition and assumptions",
+      "expression": "Find subset-minimal H with KB ∪ H ⊨ evidence and KB ∪ H satisfiable.",
+      "meaning": "A leak entails Wet and Drip. A blocked drain entails Wet and Backup. The two hypothesized faults can coexist, and no other rules or faults are available. The control changes the observation conjunction."
     }
   ],
   "example": {
-    "title": "Abduction in a small case",
-    "setup": "A service is slow and error rates rose after a deployment.",
+    "title": "A more discriminating observation",
+    "setup": "Observe Wet and Backup.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Generate hypotheses that could produce the evidence, score them by fit and prior plausibility, and seek discriminating tests.",
-      "Check the outcome against the goal and stated assumptions."
+      "Leak entails Wet and Drip only.",
+      "Drain entails Wet and Backup.",
+      "Both entails the evidence, but Drain alone suffices."
     ],
-    "result": "Propose deployment regression, traffic spike, or dependency failure and gather evidence to distinguish them."
+    "result": "Drain is the unique subset-minimal explanation in this rule base."
   },
   "pitfalls": [
-    "Do not stop at the first plausible explanation; compare alternatives and tests.",
-    "Do not present a plausible or statistical conclusion as a deductive certainty.",
-    "Correlation, analogy, and counterfactual causation require different evidence."
+    "Unmodeled faults may also explain the observations.",
+    "Use subset minimality and likelihood as separate criteria."
   ],
-  "implementation": [],
+  "implementation": [
+    "Store both observation provenance and the rule path supporting each hypothesis."
+  ],
   "takeaways": [
-    "Abduction proposes the best available explanation for an observation.",
-    "Generate hypotheses that could produce the evidence, score them by fit and prior plausibility, and seek discriminating tests.",
-    "It supports diagnosis and hypothesis formation, but several explanations may fit the same evidence.",
-    "Propose deployment regression, traffic spike, or dependency failure and gather evidence to distinguish them."
+    "Wet has two subset-minimal explanations. Adding Backup leaves only the blocked drain as a minimal explanation.",
+    "Explain why sufficiency alone cannot determine the actual cause."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Abduction proposes the best available explanation for an observation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Abduction illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Abduction searches for hypotheses that would make an observation follow from a background theory. An explanation can be sufficient while having unnecessary assumptions. Subset minimality removes that redundancy while allowing multiple competing explanations.","Find all minimal explanations in a small fixture.","Explain why sufficiency alone cannot determine the actual cause.","An observation can have multiple explanations","Find subset-minimal H with KB ∪ H ⊨ evidence and KB ∪ H satisfiable.","A leak entails Wet and Drip. A blocked drain entails Wet and Backup. The two hypothesized faults can coexist, and no other rules or faults are available. The control changes the observation conjunction.","Wet has two subset-minimal explanations. Adding Backup leaves only the blocked drain as a minimal explanation."]} />

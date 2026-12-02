@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Receding-horizon planning repeatedly optimizes a limited future window, executes the first action, and replans.",
+  "hook": "Execute the first action and measure again",
+  "overview": "Receding-horizon planning solves a finite lookahead problem, executes its first action, observes the resulting state, then solves again. The rolling optimization makes an open-loop prediction useful within a feedback controller.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time."
+      "title": "Execute the first action and measure again",
+      "explanation": "The initial plan predicts reaching 2 at step one. A loss of one leaves measured inventory at 1, so the new optimization restarts from 1."
     },
     {
-      "title": "Core rule",
-      "explanation": "At each step, estimate the current state, solve an H-step plan, apply the first control, and shift the horizon forward."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It adapts to change and limits computation, but short horizons can ignore delayed consequences without a terminal model."
+      "title": "The horizon moves with the clock",
+      "explanation": "The revised problem predicts steps two and three. Its second control is provisional until the next measurement and solve."
     }
   ],
   "process": [
-    "Represent the task using an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-    "Apply the central rule: At each step, estimate the current state, solve an H-step plan, apply the first control, and shift the horizon forward.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It adapts to change and limits computation, but short horizons can ignore delayed consequences without a terminal model."
+    "Roll out each candidate control sequence from the measurement.",
+    "Choose the lowest-cost sequence and apply its first control.",
+    "Measure the state and slide the horizon forward."
   ],
   "formulas": [
     {
-      "label": "Receding-horizon planning rule",
-      "expression": "a_t = first(argmin_(a_t...a_(t+H-1)) predicted_cost)",
-      "meaning": "It adapts to change and limits computation, but short horizons can ignore delayed consequences without a terminal model."
+      "label": "Definition and assumptions",
+      "expression": "xₜ₊₁=xₜ+uₜ+dₜ. Minimize 2(x₁−3)²+(x₂−3)² over two predicted steps.",
+      "meaning": "Start with inventory 1 and target 3. Controls are −1, 0 or +1. Predictions use zero disturbances. After the first action, a one-time inventory loss of 0, 1 or 2 is measured. The toy permits any predicted inventory and uses a two-step exhaustive search with first-in-enumeration tie breaking."
     }
   ],
   "example": {
-    "title": "Receding-horizon planning in a small case",
-    "setup": "A delivery robot replans its next ten seconds after every new obstacle observation.",
+    "title": "A loss shifts the predicted arrival",
+    "setup": "Select disturbance −1.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: At each step, estimate the current state, solve an H-step plan, apply the first control, and shift the horizon forward.",
-      "Check the outcome against the goal and stated assumptions."
+      "The original plan applies +1 and predicts inventory 2.",
+      "The inventory then falls to 1.",
+      "A new +1,+1 prediction reaches 3 at step three."
     ],
-    "result": "Only the immediate action is committed, so later choices incorporate updated conditions."
+    "result": "The plan recovers using an updated starting state."
   },
   "pitfalls": [
-    "Replanning speed must be fast enough for the environment's dynamics.",
-    "A plan is only as reliable as its action model and observations.",
-    "Execution monitoring and replanning are essential when the world can change."
+    "Finite-horizon minimization alone does not establish closed-loop stability.",
+    "A measurement arriving after the control deadline can force a fallback."
   ],
-  "implementation": [],
+  "implementation": [
+    "Track solver latency, measure disturbance effects, and define behavior when the revised problem is infeasible."
+  ],
   "takeaways": [
-    "Receding-horizon planning repeatedly optimizes a limited future window, executes the first action, and replans.",
-    "At each step, estimate the current state, solve an H-step plan, apply the first control, and shift the horizon forward.",
-    "It adapts to change and limits computation, but short horizons can ignore delayed consequences without a terminal model.",
-    "Only the immediate action is committed, so later choices incorporate updated conditions."
+    "The revised trajectory starts at the measurement. Its horizon extends one step beyond the old plan.",
+    "Recompute a two-step plan after a measurement."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Receding-horizon planning repeatedly optimizes a limited future window, executes the first action, and replans.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Receding-horizon planning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Receding-horizon planning solves a finite lookahead problem, executes its first action, observes the resulting state, then solves again. The rolling optimization makes an open-loop prediction useful within a feedback controller.","Explain the difference between a predicted sequence and an applied control.","Recompute a two-step plan after a measurement.","Execute the first action and measure again","xₜ₊₁=xₜ+uₜ+dₜ. Minimize 2(x₁−3)²+(x₂−3)² over two predicted steps.","Start with inventory 1 and target 3. Controls are −1, 0 or +1. Predictions use zero disturbances. After the first action, a one-time inventory loss of 0, 1 or 2 is measured. The toy permits any predicted inventory and uses a two-step exhaustive search with first-in-enumeration tie breaking.","The revised trajectory starts at the measurement. Its horizon extends one step beyond the old plan."]} />

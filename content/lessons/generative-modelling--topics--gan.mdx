@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A GAN trains a generator to fool a discriminator that distinguishes real samples from generated samples.",
+  "hook": "A small fake probability weakens the minimax signal",
+  "overview": "A GAN trains a generator against a discriminator. The generator aims to produce samples that the discriminator scores as real. The original minimax and non-saturating generator losses give different gradient magnitudes when fake samples score poorly.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "generator-discriminator game"
+      "title": "A small fake probability weakens the minimax signal",
+      "explanation": "At logit −4, p is about 0.018, so the saturating derivative magnitude is also about 0.018."
     },
     {
-      "title": "Concept",
-      "explanation": "minimax objective"
-    },
-    {
-      "title": "Concept",
-      "explanation": "sample quality versus coverage"
-    },
-    {
-      "title": "Concept",
-      "explanation": "adversarial training dynamics"
+      "title": "The non-saturating variant supplies stronger early signal",
+      "explanation": "Its magnitude in that case is about 0.982. The rest of the generator gradient still depends on the discriminator and generator Jacobians."
     }
   ],
-  "process": [
-    "The discriminator learns a real-versus-fake classifier. The generator receives gradients through the discriminator and changes its samples to look more realistic."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "For p=σ(a), log(1−p) has derivative −p and −log(p) has derivative −(1−p).",
+      "meaning": "Hold the discriminator fixed and compare the derivatives with respect to its fake logit a=−4,0,4."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A GAN trained on faces maps random noise vectors to synthetic face images.",
-    "steps": [],
-    "result": "A GAN trained on faces maps random noise vectors to synthetic face images."
+    "title": "Compare the midpoint",
+    "setup": "Set logit zero.",
+    "steps": [
+      "Sigmoid gives 0.5.",
+      "Both gradient magnitudes are 0.5."
+    ],
+    "result": "Their signals differ most when the discriminator is confident."
   },
   "pitfalls": [
-    "GANs can be unstable.",
-    "They may produce sharp samples while missing modes of the data distribution."
+    "Discriminator accuracy alone does not measure generator coverage.",
+    "Loss equilibrium can be hard to diagnose from one training curve."
   ],
-  "implementation": [],
+  "implementation": [
+    "Use logit-stable losses and track diversity separately from adversarial loss."
+  ],
   "takeaways": [
-    "GAN matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Their signals differ most when the discriminator is confident.",
+    "The non-saturating variant supplies stronger early signal"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A GAN trains a generator to fool a discriminator that distinguishes real samples from generated samples.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This GAN illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A GAN trains a generator against a discriminator. The generator aims to produce samples that the discriminator scores as real. The original minimax and non-saturating generator losses give different gradient magnitudes when fake samples score poorly.","Work through “Compare the midpoint”.","The non-saturating variant supplies stronger early signal","A small fake probability weakens the minimax signal","For p=σ(a), log(1−p) has derivative −p and −log(p) has derivative −(1−p).","Hold the discriminator fixed and compare the derivatives with respect to its fake logit a=−4,0,4.","Their signals differ most when the discriminator is confident."]} />

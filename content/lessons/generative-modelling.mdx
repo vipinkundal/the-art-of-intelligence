@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Generative modelling studies how models learn probability distributions well enough to sample new text, images, audio, latents, or structured data.",
+  "hook": "Likelihood rewards allocating mass to observed outcomes",
+  "overview": "A generative model describes how observations can arise and supports sampling. Different families learn by likelihood, variational bounds, denoising, or a learned critic. Always identify what the reported training objective measures.",
   "concepts": [
     {
-      "title": "12.1 Autoregressive models",
-      "explanation": "Autoregressive language models : Generate one token at a time, conditioning each token on previous context."
+      "title": "Likelihood rewards allocating mass to observed outcomes",
+      "explanation": "Moving mass away from B increases its surprisal."
     },
     {
-      "title": "12.1 Autoregressive models",
-      "explanation": "PixelRNN and PixelCNN : Generate images pixel by pixel using sequential or masked-convolution dependencies."
-    },
-    {
-      "title": "12.1 Autoregressive models",
-      "explanation": "WaveNet : Generates audio samples autoregressively with dilated causal convolutions."
-    },
-    {
-      "title": "12.1 Autoregressive models",
-      "explanation": "Teacher forcing : Trains next-step prediction using the true previous tokens rather than the model's sampled tokens."
-    },
-    {
-      "title": "12.1 Autoregressive models",
-      "explanation": "Exposure bias : Occurs when training sees clean histories but generation must handle its own mistakes."
-    },
-    {
-      "title": "12.2 Autoencoders and variational autoencoders",
-      "explanation": "VAE evidence lower bound:"
-    },
-    {
-      "title": "12.2 Autoencoders and variational autoencoders",
-      "explanation": "Reparameterization:"
-    },
-    {
-      "title": "12.2 Autoencoders and variational autoencoders",
-      "explanation": "Autoencoders : Compress inputs into latent codes and reconstruct them, learning useful internal representations."
+      "title": "Objectives answer different questions",
+      "explanation": "An adversarial or reconstruction objective does not automatically provide a tractable likelihood."
     }
   ],
-  "process": [
-    "Original GAN objective:",
-    "GAN : Trains a generator to fool a discriminator that distinguishes real from fake samples.",
-    "Conditional GAN : Conditions generation on labels, text, images, or other controls.",
-    "DCGAN : Uses convolutional architectures to make GAN image generation more stable.",
-    "Wasserstein GAN : Uses an earth-mover distance objective to improve training behavior."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "NLL under balanced data = −½[log q(A)+log q(B)].",
+      "meaning": "Data puts half its mass on A and B. Compare q(A)=0.5,0.75,1. The display caps individual surprisal using a probability floor of 0.001."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Generative Modelling example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Compare a balanced model with an absent mode",
+    "setup": "Change q(A) from 0.5 to 1.",
+    "steps": [
+      "The balanced model has NLL ln 2.",
+      "A zero-probability observed B has infinite true surprisal. The lab's floor displays a finite diagnostic."
+    ],
+    "result": "Coverage matters even when all displayed samples come from a valid mode."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Clipping probabilities changes the reported loss.",
+    "A sample demonstration may fail to reveal missing support."
+  ],
+  "implementation": [
+    "Compare samples, coverage and objective values using explicit evaluation conventions."
+  ],
   "takeaways": [
-    "Generative modelling studies how models learn probability distributions well enough to sample new text, images, audio, latents, or structured data.",
-    "You should be able to compare likelihood-based, adversarial, flow-based, diffusion, and flow-matching generators by their training objective, sampling procedure, strengths, and failure modes."
+    "Coverage matters even when all displayed samples come from a valid mode.",
+    "Objectives answer different questions"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Generative modelling studies how models learn probability distributions well enough to sample new text, images, audio, latents, or structured data.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Generative Modelling illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A generative model describes how observations can arise and supports sampling. Different families learn by likelihood, variational bounds, denoising, or a learned critic. Always identify what the reported training objective measures.","Work through “Compare a balanced model with an absent mode”.","Objectives answer different questions","Likelihood rewards allocating mass to observed outcomes","NLL under balanced data = −½[log q(A)+log q(B)].","Data puts half its mass on A and B. Compare q(A)=0.5,0.75,1. The display caps individual surprisal using a probability floor of 0.001.","Coverage matters even when all displayed samples come from a valid mode."]} />

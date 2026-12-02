@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Reinforcement learning studies agents that learn from rewards through bandits, Markov decision processes, value learning, policy gradients, actor-critic methods, model-based RL, offline RL, and imitation.",
+  "hook": "Discounting can reverse the preferred action",
+  "overview": "Reinforcement learning studies how actions influence future observations and rewards. A return combines those rewards into the quantity a policy seeks to maximize. Discounting reduces the influence of later rewards.",
   "concepts": [
     {
-      "title": "18.1 Foundations",
-      "explanation": "Bellman expectation equation:"
+      "title": "Discounting can reverse the preferred action",
+      "explanation": "The delayed reward depends on γ while the immediate reward does not."
     },
     {
-      "title": "18.1 Foundations",
-      "explanation": "Bellman optimality equation:"
-    },
-    {
-      "title": "18.1 Foundations",
-      "explanation": "Multi-armed bandits : Model repeated choices where each option has an unknown reward distribution and no long-term state."
-    },
-    {
-      "title": "18.1 Foundations",
-      "explanation": "Markov decision processes : Formalize sequential decisions with states, actions, transition probabilities, rewards, and discounting."
-    },
-    {
-      "title": "18.1 Foundations",
-      "explanation": "Partially observable MDPs : Handle settings where the agent receives observations instead of the full hidden state."
-    },
-    {
-      "title": "18.2 Bandits",
-      "explanation": "epsilon-greedy : Usually picks the best-known action but sometimes explores randomly."
-    },
-    {
-      "title": "18.2 Bandits",
-      "explanation": "Upper-confidence bound : Chooses actions using both estimated reward and uncertainty about that estimate."
-    },
-    {
-      "title": "18.2 Bandits",
-      "explanation": "Thompson sampling : Samples from a belief distribution over action quality, naturally exploring uncertain options."
+      "title": "Return is distinct from immediate reward",
+      "explanation": "The agent may accept a short-term loss or wait when later returns justify it."
     }
   ],
-  "process": [
-    "Bellman expectation equation:",
-    "Bellman optimality equation:",
-    "Multi-armed bandits : Model repeated choices where each option has an unknown reward distribution and no long-term state.",
-    "Markov decision processes : Formalize sequential decisions with states, actions, transition probabilities, rewards, and discounting.",
-    "Partially observable MDPs : Handle settings where the agent receives observations instead of the full hidden state."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "G₀=R₁+γR₂+γ²R₃+…",
+      "meaning": "One action pays 2 now. Another pays 5 two time steps later and nothing earlier. Compare γ=0,0.5,0.9. Both then terminate."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Reinforcement Learning example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Compare at γ=0.9",
+    "setup": "Discount the delayed reward twice.",
+    "steps": [
+      "5×0.9²=4.05.",
+      "The immediate reward stays two."
+    ],
+    "result": "The delayed action has higher return."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Discounting is not interchangeable with a fixed horizon.",
+    "Shaping rewards can change optimal behavior unless the transformation preserves it."
+  ],
+  "implementation": [
+    "Declare reward timing, discount and episode termination before comparing policies."
+  ],
   "takeaways": [
-    "Reinforcement learning studies agents that learn from rewards through bandits, Markov decision processes, value learning, policy gradients, actor-critic methods, model-based RL, offline RL, and imitation.",
-    "You should be able to formulate an RL problem, derive the core Bellman and policy-gradient updates, choose between value-based, policy-based, actor-critic, model-based, offline, imitation, and multi-agent methods, and explain their exploration and stability tradeoffs."
+    "The delayed action has higher return.",
+    "Return is distinct from immediate reward"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Reinforcement learning studies agents that learn from rewards through bandits, Markov decision processes, value learning, policy gradients, actor-critic methods, model-based RL, offline RL, and imitation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Reinforcement Learning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Reinforcement learning studies how actions influence future observations and rewards. A return combines those rewards into the quantity a policy seeks to maximize. Discounting reduces the influence of later rewards.","Work through “Compare at γ=0.9”.","Return is distinct from immediate reward","Discounting can reverse the preferred action","G₀=R₁+γR₂+γ²R₃+…","One action pays 2 now. Another pays 5 two time steps later and nothing earlier. Compare γ=0,0.5,0.9. Both then terminate.","The delayed action has higher return."]} />

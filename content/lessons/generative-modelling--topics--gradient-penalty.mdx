@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Gradient penalty regularizes discriminator or critic gradients to support stable Wasserstein training.",
+  "hook": "The two-sided penalty acts below and above one",
+  "overview": "WGAN-GP regularizes critic gradients on interpolated samples. The penalty encourages norm one along the sampled locations as an alternative to weight clipping.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "critic regularization"
+      "title": "The two-sided penalty acts below and above one",
+      "explanation": "Slopes 0.5 and 2 both incur a cost, with different squared deviations."
     },
     {
-      "title": "Concept",
-      "explanation": "gradient norm penalty"
-    },
-    {
-      "title": "Concept",
-      "explanation": "interpolated samples"
-    },
-    {
-      "title": "Concept",
-      "explanation": "WGAN-GP"
+      "title": "Sampling controls where the constraint acts",
+      "explanation": "In a nonlinear critic, unsampled regions can behave differently."
     }
   ],
-  "process": [
-    "The loss penalizes gradient norms away from the desired value, usually on interpolations between real and generated samples. This is a practical way to enforce a Lipschitz-like constraint."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Penalty=λ(‖∇f(x̂)‖₂−1)².",
+      "meaning": "Use a scalar linear critic with slope 0.5,1,2 and λ=10. The slope has constant norm at every interpolated point."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "WGAN-GP samples points between real and fake images and penalizes critic gradients whose norm differs from one.",
-    "steps": [],
-    "result": "WGAN-GP samples points between real and fake images and penalizes critic gradients whose norm differs from one."
+    "title": "Compare slope one and two",
+    "setup": "Use λ=10.",
+    "steps": [
+      "At one, deviation is zero.",
+      "At two, squared deviation is one."
+    ],
+    "result": "The weighted penalties are zero and ten."
   },
   "pitfalls": [
-    "The penalty strength needs tuning.",
-    "It improves stability but does not guarantee good coverage."
+    "The sampled penalty is not a proof of global Lipschitz continuity.",
+    "Use the norm over input dimensions for each sample before averaging."
   ],
-  "implementation": [],
+  "implementation": [
+    "Log gradient norms separately from the penalty's weighted loss contribution."
+  ],
   "takeaways": [
-    "Gradient penalty matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The weighted penalties are zero and ten.",
+    "Sampling controls where the constraint acts"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Gradient penalty regularizes discriminator or critic gradients to support stable Wasserstein training.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Gradient penalty illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["WGAN-GP regularizes critic gradients on interpolated samples. The penalty encourages norm one along the sampled locations as an alternative to weight clipping.","Work through “Compare slope one and two”.","Sampling controls where the constraint acts","The two-sided penalty acts below and above one","Penalty=λ(‖∇f(x̂)‖₂−1)².","Use a scalar linear critic with slope 0.5,1,2 and λ=10. The slope has constant norm at every interpolated point.","The weighted penalties are zero and ten."]} />

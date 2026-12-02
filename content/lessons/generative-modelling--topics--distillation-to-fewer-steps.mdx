@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Distillation to fewer steps trains a faster generator to match a slower multi-step process.",
+  "hook": "The target is a teacher endpoint",
+  "overview": "Progressive distillation trains a larger student step to reproduce a teacher's multi-step outcome. Repeating the process can halve the step count in stages under compatible deterministic sampling.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "teacher-student generation"
+      "title": "The target is a teacher endpoint",
+      "explanation": "A learned large step can land at the teacher's endpoint even when the raw derivative does not."
     },
     {
-      "title": "Concept",
-      "explanation": "trajectory distillation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "one-step models"
-    },
-    {
-      "title": "Concept",
-      "explanation": "speed-quality tradeoff"
+      "title": "The teacher has its own approximation error",
+      "explanation": "Matching its endpoint inherits teacher error unless another objective corrects it."
     }
   ],
-  "process": [
-    "The teacher defines high-quality trajectories or samples. The student is trained to reproduce comparable outputs with fewer function evaluations or larger steps."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Teacher endpoint=(1−h)². Student slope=((1−h)²−1)/(2h).",
+      "meaning": "Use x′=−x, x₀=1 and h=0.1,0.2,0.4. Match the two-step Euler teacher using an effective slope. This is an endpoint analogy rather than the full diffusion target formula."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A distilled flow model can approximate a many-step sampler with only a few solver steps for interactive generation.",
-    "steps": [],
-    "result": "A distilled flow model can approximate a many-step sampler with only a few solver steps for interactive generation."
+    "title": "Match h=0.2 in one step",
+    "setup": "The teacher takes two 0.2 steps.",
+    "steps": [
+      "Its endpoint is 0.8²=0.64.",
+      "A naive step of 0.4 gives 0.6; slope −0.9 lands at 0.64."
+    ],
+    "result": "The fitted student update matches the two-step teacher in this fixture."
   },
   "pitfalls": [
-    "The student may lose diversity or fine detail.",
-    "A weak teacher limits the best possible student."
+    "An endpoint match at one state does not guarantee a good rollout.",
+    "Changing the inference schedule can move the student outside its training setup."
   ],
-  "implementation": [],
+  "implementation": [
+    "Evaluate multi-step student rollouts under exactly the schedules used for distillation."
+  ],
   "takeaways": [
-    "Distillation to fewer steps matters because it connects diffusion-style generation with continuous flows, ODE solvers, and fast deterministic sampling. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The fitted student update matches the two-step teacher in this fixture.",
+    "The teacher has its own approximation error"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Distillation to fewer steps trains a faster generator to match a slower multi-step process.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Distillation to fewer steps illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Progressive distillation trains a larger student step to reproduce a teacher's multi-step outcome. Repeating the process can halve the step count in stages under compatible deterministic sampling.","Work through “Match h=0.2 in one step”.","The teacher has its own approximation error","The target is a teacher endpoint","Teacher endpoint=(1−h)². Student slope=((1−h)²−1)/(2h).","Use x′=−x, x₀=1 and h=0.1,0.2,0.4. Match the two-step Euler teacher using an effective slope. This is an endpoint analogy rather than the full diffusion target formula.","The fitted student update matches the two-step teacher in this fixture."]} />

@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Translation equivariance means shifting an input shifts the resulting feature map in the corresponding way.",
+  "hook": "Equivariance retains position information",
+  "overview": "An equivariant operation transforms its output in a predictable way when its input is transformed. Unit-stride shared filtering commutes with circular shifts when both use the same periodic boundary rule.",
   "concepts": [
     {
-      "title": "Equivariance",
-      "explanation": "Transforming the input predictably transforms the output."
+      "title": "Equivariance retains position information",
+      "explanation": "The feature map shifts with the signal. A globally pooled invariant response would remain fixed instead."
     },
     {
-      "title": "Invariance",
-      "explanation": "Transforming the input leaves the output unchanged, often created later by pooling or aggregation."
-    },
-    {
-      "title": "Boundary and sampling effects",
-      "explanation": "Padding and stride can break exact translation behavior."
+      "title": "The commutation identity has two sides",
+      "explanation": "Evaluate both sequences of operations on the full grid. Comparing the first sample alone could miss a discrepancy elsewhere."
     }
   ],
-  "process": [
-    "Shift an input by a known number of positions.",
-    "Apply the same shared convolutional kernel.",
-    "Compare the shifted feature map with the original response shifted by the same amount.",
-    "Identify discrepancies caused by boundaries or subsampling."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Equivariance",
-      "expression": "f(T_delta x) = T_delta f(x)",
-      "meaning": "the output transforms in step with the translated input"
+      "label": "Definition and assumptions",
+      "expression": "F(Tₖx)=TₖF(x).",
+      "meaning": "Use a periodic length-four signal [1,2,0,0] and F(x)[i]=x[i]−x[(i+1) mod 4]. Evaluate shifts by 0,1,2."
     }
   ],
   "example": {
-    "title": "Move an edge",
-    "setup": "An edge detector responds at column 5 in the original image.",
+    "title": "Shift right one sample",
+    "setup": "Compare the two orders.",
     "steps": [
-      "Shift the image two columns right.",
-      "Apply the same convolution.",
-      "Ignore locations affected by padding."
+      "Apply the filter and roll its output by one.",
+      "Roll the input first and apply the same filter."
     ],
-    "result": "The detector response shifts from column 5 to column 7."
+    "result": "All output samples agree, so maximum discrepancy is zero."
   },
   "pitfalls": [
-    "Stride, pooling, padding, interpolation, and finite boundaries can break exact equivariance.",
-    "Translation is not always a valid symmetry for tasks with absolute spatial meaning.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Zero-padded boundaries and subsampling can break this exact identity.",
+    "A spatial shift must move all channels consistently in this kind of comparison."
   ],
-  "implementation": [],
+  "implementation": [
+    "Test transforms using the deployment boundary and sampling conventions."
+  ],
   "takeaways": [
-    "Translation equivariance means shifting an input shifts the resulting feature map in the corresponding way.",
-    "Convolution with shared weights commutes with integer translation away from boundary and sampling effects.",
-    "Translation equivariance is a powerful inductive bias for vision and signals, improving data efficiency when patterns can occur anywhere.",
-    "Stride, pooling, padding, interpolation, and finite boundaries can break exact equivariance."
+    "All output samples agree, so maximum discrepancy is zero.",
+    "Equivariance retains position information"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Translation equivariance means shifting an input shifts the resulting feature map in the corresponding way.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Translation equivariance illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An equivariant operation transforms its output in a predictable way when its input is transformed. Unit-stride shared filtering commutes with circular shifts when both use the same periodic boundary rule.","Reproduce the calculation in “Shift right one sample”.","Equivariance retains position information","Equivariance retains position information","F(Tₖx)=TₖF(x).","Use a periodic length-four signal [1,2,0,0] and F(x)[i]=x[i]−x[(i+1) mod 4]. Evaluate shifts by 0,1,2.","All output samples agree, so maximum discrepancy is zero."]} />

@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Variational autoencoders learn probabilistic latent variables and generate by sampling from latent space.",
+  "hook": "The encoder gives a distribution over codes",
+  "overview": "A variational autoencoder learns a latent generative model and an approximate posterior encoder. Maximizing the evidence lower bound trades expected reconstruction log likelihood against KL divergence to the latent prior.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "ELBO"
+      "title": "The encoder gives a distribution over codes",
+      "explanation": "For a Gaussian encoder, z=μ+σε with ε drawn from a standard normal supports differentiation through the sample path."
     },
     {
-      "title": "Concept",
-      "explanation": "KL divergence"
-    },
-    {
-      "title": "Concept",
-      "explanation": "reparameterization trick"
-    },
-    {
-      "title": "Concept",
-      "explanation": "posterior collapse"
+      "title": "The KL penalizes mean and variance mismatches",
+      "explanation": "Even at mean zero, variance 0.25 differs from the unit-variance prior and contributes positive KL."
     }
   ],
-  "process": [
-    "The encoder predicts parameters of q(z|x), the decoder models p(x|z), and the ELBO balances reconstruction quality with closeness to a prior distribution."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "−ELBO = E_q[−log p(x|z)] + KL(q(z|x)‖p(z)).",
+      "meaning": "Use q=N(μ,0.25) where 0.25 is variance and p=N(0,1). Hold expected reconstruction NLL at 2 nats to isolate the KL effect. Choose μ=0,1,2."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A VAE trained on faces can sample a latent vector and decode it into a new face-like image.",
-    "steps": [],
-    "result": "A VAE trained on faces can sample a latent vector and decode it into a new face-like image."
+    "title": "Shift the posterior by one",
+    "setup": "Compare μ=0 and μ=1.",
+    "steps": [
+      "The variance-related part is unchanged.",
+      "The μ²/2 contribution rises by 0.5 nats."
+    ],
+    "result": "With a fixed reconstruction term, the negative ELBO rises by 0.5."
   },
   "pitfalls": [
-    "Generated samples can look blurry with simple decoders.",
-    "A strong decoder can ignore the latent variable."
+    "The negative ELBO is not the exact negative marginal log likelihood in general.",
+    "The KL can become very small when a strong decoder learns to ignore the latent code."
   ],
-  "implementation": [],
+  "implementation": [
+    "Log reconstruction and KL separately with consistent batch reductions."
+  ],
   "takeaways": [
-    "Variational autoencoders matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "With a fixed reconstruction term, the negative ELBO rises by 0.5.",
+    "The KL penalizes mean and variance mismatches"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Variational autoencoders learn probabilistic latent variables and generate by sampling from latent space.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Variational autoencoders illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A variational autoencoder learns a latent generative model and an approximate posterior encoder. Maximizing the evidence lower bound trades expected reconstruction log likelihood against KL divergence to the latent prior.","Reproduce the calculation in “Shift the posterior by one”.","The KL penalizes mean and variance mismatches","The encoder gives a distribution over codes","−ELBO = E_q[−log p(x|z)] + KL(q(z|x)‖p(z)).","Use q=N(μ,0.25) where 0.25 is variance and p=N(0,1). Hold expected reconstruction NLL at 2 nats to isolate the KL effect. Choose μ=0,1,2.","With a fixed reconstruction term, the negative ELBO rises by 0.5."]} />

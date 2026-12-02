@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Data augmentation creates label-preserving training variations that encode desired invariances and increase effective diversity.",
+  "hook": "Label handling depends on the task",
+  "overview": "Augmentation alters inputs using transformations whose target semantics are understood. For classification a class often stays unchanged. For detection, geometric transforms must also update target coordinates.",
   "concepts": [
     {
-      "title": "Label preservation",
-      "explanation": "The transformation must respect what the target means for the task."
+      "title": "Label handling depends on the task",
+      "explanation": "Geometric augmentation can change orientation labels or segmentation coordinates as well as boxes."
     },
     {
-      "title": "Transformation distribution",
-      "explanation": "Its range and probability define which invariances the model is encouraged to learn."
-    },
-    {
-      "title": "Target-aware transforms",
-      "explanation": "Boxes, masks, audio alignment, or text labels may need to change together with the input."
+      "title": "Coordinates describe regions",
+      "explanation": "After a reflection the old right edge becomes the new left edge, so coordinate order has to change too."
     }
   ],
-  "process": [
-    "Identify realistic nuisance variation in deployment.",
-    "Define transformations and valid parameter ranges.",
-    "Apply them to training examples and any structured targets.",
-    "Compare clean, augmented, subgroup, and shifted validation performance."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Augmented risk",
-      "expression": "E_(x,y) E_(T) [ loss(f(T(x)), T_y(y)) ]",
-      "meaning": "train over both examples and sampled valid transformations"
+      "label": "Definition and assumptions",
+      "expression": "Horizontal flip maps [l,r] to [1−r,1−l].",
+      "meaning": "Use normalized horizontal box edges [0.2,0.5] and scalar brightness 0.8. Compare the original, a flip, and halving brightness without changing geometry."
     }
   ],
   "example": {
-    "title": "Augment an image classifier",
-    "setup": "Use random crop and horizontal flip for an object category unaffected by left-right orientation.",
+    "title": "Mirror the bounding box",
+    "setup": "Select horizontal flip.",
     "steps": [
-      "Sample crop coordinates within a safe scale range.",
-      "Flip with a chosen probability.",
-      "Keep the class label while transforming any spatial annotation consistently."
+      "Reflect the original right edge to get the new left edge 0.5.",
+      "Reflect the original left edge to get the new right edge 0.8."
     ],
-    "result": "The model sees many plausible views of each source image."
+    "result": "Photometric darkening does not move this box, while flipping does."
   },
   "pitfalls": [
-    "An invalid transformation creates mislabeled examples and teaches the wrong invariance.",
-    "Overly strong augmentation can move data outside the deployment distribution.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "A transform can destroy label meaning, such as reflecting asymmetric text.",
+    "Transform boxes before clipping them to the new image bounds."
   ],
-  "implementation": [],
+  "implementation": [
+    "Apply joint transforms and inspect paired images and labels before training."
+  ],
   "takeaways": [
-    "Data augmentation creates label-preserving training variations that encode desired invariances and increase effective diversity.",
-    "Random transformations are sampled online or offline, and the model is trained on the transformed input with the original or transformed target.",
-    "Augmentation improves robustness, reduces memorization, and injects domain knowledge without collecting a new label for every variation.",
-    "An invalid transformation creates mislabeled examples and teaches the wrong invariance."
+    "Photometric darkening does not move this box, while flipping does.",
+    "Label handling depends on the task"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Data augmentation creates label-preserving training variations that encode desired invariances and increase effective diversity.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Data augmentation illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Augmentation alters inputs using transformations whose target semantics are understood. For classification a class often stays unchanged. For detection, geometric transforms must also update target coordinates.","Reproduce the calculation in “Mirror the bounding box”.","Label handling depends on the task","Label handling depends on the task","Horizontal flip maps [l,r] to [1−r,1−l].","Use normalized horizontal box edges [0.2,0.5] and scalar brightness 0.8. Compare the original, a flip, and halving brightness without changing geometry.","Photometric darkening does not move this box, while flipping does."]} />

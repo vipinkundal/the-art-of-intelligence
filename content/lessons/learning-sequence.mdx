@@ -1,64 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A field guide to the mechanisms, assumptions, and operating limits of Recommended Learning Sequence.",
+  "hook": "A dependency can be satisfied by prior knowledge",
+  "overview": "A study sequence works best when it reflects dependencies and what the learner already knows. Topic order can branch. Use a small exercise to confirm readiness before moving into a dependent lesson.",
   "concepts": [
     {
-      "title": "Operating note",
-      "explanation": "Recommended learning sequence"
+      "title": "A dependency can be satisfied by prior knowledge",
+      "explanation": "Course order is a suggestion. A verified prerequisite can be skipped."
     },
     {
-      "title": "Operating note",
-      "explanation": "For a full-stack developer, this ordering maximizes practical progress without sacrificing theory. Build each layer once, measure it, then move forward."
-    },
-    {
-      "title": "Operating note",
-      "explanation": "Math, classical ML, deep learning, and transformers from scratch."
-    },
-    {
-      "title": "Operating note",
-      "explanation": "Retrieval, post-training, and constrained tool-using agents."
-    },
-    {
-      "title": "Operating note",
-      "explanation": "Serving, optimization, monitoring, then one specialization track."
-    },
-    {
-      "title": "Do not only read. Produce evidence.",
-      "explanation": "How to use it"
-    },
-    {
-      "title": "The Learning Sequence",
-      "explanation": "Learn linear algebra, calculus, probability, statistics, and optimization alongside core machine-learning methods."
-    },
-    {
-      "title": "The Learning Sequence",
-      "explanation": "Implement the machinery that makes neural networks trainable before treating a framework as a black box."
+      "title": "A shorter list alone does not choose the best next topic",
+      "explanation": "Learning goals also matter. Use the missing list to estimate preparation work."
     }
   ],
-  "process": [
-    "Recommended learning sequence",
-    "For a full-stack developer, this ordering maximizes practical progress without sacrificing theory. Build each layer once, measure it, then move forward.",
-    "Math, classical ML, deep learning, and transformers from scratch.",
-    "Retrieval, post-training, and constrained tool-using agents.",
-    "Serving, optimization, monitoring, then one specialization track."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Missing = prerequisites minus demonstrated knowledge.",
+      "meaning": "Known items are states and vectors. Graph search needs states. Gradients need derivatives and vectors. Diffusion needs probability, gradients and vectors. This is a toy readiness check, not every prerequisite for a topic."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Recommended Learning Sequence example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Check readiness for gradients",
+    "setup": "Read its two prerequisite items.",
+    "steps": [
+      "Vectors are already covered.",
+      "Derivatives are still missing."
+    ],
+    "result": "Review derivatives before this route if the readiness exercise confirms the gap."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Treating page completion as mastery can hide weak prerequisites.",
+    "A fixed linear order can force unnecessary repetition."
+  ],
+  "implementation": [
+    "Use a short calculation as an exit criterion and revisit prerequisite links when a later lab stalls."
+  ],
   "takeaways": [
-    "A field guide to the mechanisms, assumptions, and operating limits of Recommended Learning Sequence.",
-    "Learn linear algebra, calculus, probability, statistics, and optimization alongside core machine-learning methods.",
-    "Implement the machinery that makes neural networks trainable before treating a framework as a black box.",
-    "Build the complete decoder-only stack so language-model systems feel concrete, not magical."
+    "Review derivatives before this route if the readiness exercise confirms the gap.",
+    "A shorter list alone does not choose the best next topic"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A field guide to the mechanisms, assumptions, and operating limits of Recommended Learning Sequence.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Recommended Learning Sequence illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A study sequence works best when it reflects dependencies and what the learner already knows. Topic order can branch. Use a small exercise to confirm readiness before moving into a dependent lesson.","Work through “Check readiness for gradients”.","A shorter list alone does not choose the best next topic","A dependency can be satisfied by prior knowledge","Missing = prerequisites minus demonstrated knowledge.","Known items are states and vectors. Graph search needs states. Gradients need derivatives and vectors. Diffusion needs probability, gradients and vectors. This is a toy readiness check, not every prerequisite for a topic.","Review derivatives before this route if the readiness exercise confirms the gap."]} />

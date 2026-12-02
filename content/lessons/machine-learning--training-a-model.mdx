@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Training is the process of showing a model examples so it can adjust itself and get better at a task.",
+  "hook": "A gradient gives local direction",
+  "overview": "Training updates parameters to reduce a specified objective on observed data. Even an exact gradient can worsen the objective when a step is too large. Validation is a separate check of how updates transfer.",
   "concepts": [
     {
-      "title": "The simple idea",
-      "explanation": "A model starts with weak guesses. During training, it compares its guesses with the correct answers, measures the error, and updates itself to reduce that error."
+      "title": "A gradient gives local direction",
+      "explanation": "The chosen step size controls how far to move along it."
     },
     {
-      "title": "Important terms",
-      "explanation": "Example: One training case, such as a row, image, sentence, clip, or record that gives the model something to learn from."
-    },
-    {
-      "title": "Important terms",
-      "explanation": "Label: The target answer attached to an example, such as the class name, price, next token, rating, or human preference."
-    },
-    {
-      "title": "Important terms",
-      "explanation": "Loss: A numeric error score. Lower loss means the model's output better matches the training target under the chosen objective."
-    },
-    {
-      "title": "Example",
-      "explanation": "To train a model that predicts house prices, you show it many houses with size, location, room count, and final sale price."
-    },
-    {
-      "title": "Why it matters for AI",
-      "explanation": "Training is the step where data changes model behavior. Understanding it helps you reason about errors, overfitting, evaluation, and why better examples can improve predictions."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to describe the training loop in plain language: make a guess, measure loss, update the model, and check whether performance improves."
-    },
-    {
-      "title": "For more information",
-      "explanation": "Use Stanford CS229 as a deeper reference for supervised learning, loss functions, optimization, and model evaluation."
+      "title": "Crossing the minimum can still reduce error",
+      "explanation": "η=0.75 moves from +2 to −1. This crosses zero but decreases squared loss."
     }
   ],
-  "process": [
-    "A model starts with weak guesses. During training, it compares its guesses with the correct answers, measures the error, and updates itself to reduce that error."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "L(w)=w². w_next=w−η·2w.",
+      "meaning": "Start at w=2 and use one gradient step with η=0.25,0.75,1.25."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Training A Model example",
-    "setup": "To train a model that predicts house prices, you show it many houses with size, location, room count, and final sale price.",
-    "steps": [],
-    "result": ""
+    "title": "Take a step with η=1.25",
+    "setup": "The initial gradient is four.",
+    "steps": [
+      "Subtract five from two to get −3.",
+      "Square to compare with the original loss four."
+    ],
+    "result": "The update increases the loss to nine."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Training loss and validation loss can move differently.",
+    "A tiny quadratic does not establish a working learning rate for a full network."
+  ],
+  "implementation": [
+    "Log gradient norms, optimizer settings and both training and validation curves."
+  ],
   "takeaways": [
-    "Training is the process of showing a model examples so it can adjust itself and get better at a task.",
-    "Use Stanford CS229 as a deeper reference for supervised learning, loss functions, optimization, and model evaluation."
+    "The update increases the loss to nine.",
+    "Crossing the minimum can still reduce error"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Training is the process of showing a model examples so it can adjust itself and get better at a task.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Training A Model illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Training updates parameters to reduce a specified objective on observed data. Even an exact gradient can worsen the objective when a step is too large. Validation is a separate check of how updates transfer.","Work through “Take a step with η=1.25”.","Crossing the minimum can still reduce error","A gradient gives local direction","L(w)=w². w_next=w−η·2w.","Start at w=2 and use one gradient step with η=0.25,0.75,1.25.","The update increases the loss to nine."]} />

@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Computer vision covers classical image processing, recognition, detection, segmentation, geometry, reconstruction, and modern visual generation.",
+  "hook": "Matching the class does not locate the instance",
+  "overview": "Computer vision models infer information from images or video. Outputs can be class labels, locations, or pixel-level masks. A localization score evaluates a spatial prediction against reference geometry.",
   "concepts": [
     {
-      "title": "15.1 Classical vision",
-      "explanation": "Image formation : Describes how light, lenses, sensors, and projection create images."
+      "title": "Matching the class does not locate the instance",
+      "explanation": "A correct class label can still accompany a displaced box."
     },
     {
-      "title": "15.1 Classical vision",
-      "explanation": "Colour spaces : Represent color in systems such as RGB, HSV, LAB, or YCbCr for different tasks."
-    },
-    {
-      "title": "15.1 Classical vision",
-      "explanation": "Histograms : Summarize pixel intensity or color distributions."
-    },
-    {
-      "title": "15.1 Classical vision",
-      "explanation": "Convolution and filtering : Apply kernels to enhance, smooth, detect, or transform image patterns."
-    },
-    {
-      "title": "15.1 Classical vision",
-      "explanation": "Gaussian blur : Smooths images by averaging nearby pixels with Gaussian weights."
-    },
-    {
-      "title": "15.2 Deep vision",
-      "explanation": "Important families:"
-    },
-    {
-      "title": "15.2 Deep vision",
-      "explanation": "Image classification : Assigns one or more labels to an entire image."
-    },
-    {
-      "title": "15.2 Deep vision",
-      "explanation": "Object detection : Finds object classes and bounding boxes."
+      "title": "Union counts overlapping area once",
+      "explanation": "Subtract the intersection from the sum of the two areas."
     }
   ],
-  "process": [
-    "Image formation : Describes how light, lenses, sensors, and projection create images.",
-    "Colour spaces : Represent color in systems such as RGB, HSV, LAB, or YCbCr for different tasks.",
-    "Histograms : Summarize pixel intensity or color distributions.",
-    "Convolution and filtering : Apply kernels to enhance, smooth, detect, or transform image patterns.",
-    "Gaussian blur : Smooths images by averaging nearby pixels with Gaussian weights."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "IoU = intersection area / union area.",
+      "meaning": "Reference and prediction are 2×2 squares with equal vertical span. Shift the prediction horizontally by 0,1,2. A shared edge has zero area."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Computer Vision example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Shift by one unit",
+    "setup": "The overlap is 1×2.",
+    "steps": [
+      "Intersection is 2.",
+      "Union is 4+4−2=6."
+    ],
+    "result": "Intersection over union is 1/3."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Coordinate conventions can change computed areas.",
+    "One IoU score is not a dataset-level detection metric."
+  ],
+  "implementation": [
+    "Report category and localization metrics under documented matching and coordinate conventions."
+  ],
   "takeaways": [
-    "Computer vision covers classical image processing, recognition, detection, segmentation, geometry, reconstruction, and modern visual generation.",
-    "You should be able to connect classical image-processing tools to modern deep vision tasks, choose appropriate model families for recognition or geometry problems, and explain how 3D vision methods represent and render scenes."
+    "Intersection over union is 1/3.",
+    "Union counts overlapping area once"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Computer vision covers classical image processing, recognition, detection, segmentation, geometry, reconstruction, and modern visual generation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Computer Vision illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Computer vision models infer information from images or video. Outputs can be class labels, locations, or pixel-level masks. A localization score evaluates a spatial prediction against reference geometry.","Work through “Shift by one unit”.","Union counts overlapping area once","Matching the class does not locate the instance","IoU = intersection area / union area.","Reference and prediction are 2×2 squares with equal vertical span. Shift the prediction horizontally by 0,1,2. A shared edge has zero area.","Intersection over union is 1/3."]} />

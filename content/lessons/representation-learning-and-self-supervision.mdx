@@ -1,54 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Representation learning studies how models turn raw inputs into useful embeddings, while self-supervision creates training signals from the data itself.",
+  "hook": "The mask changes both context and target budget",
+  "overview": "Self-supervised learning creates targets from the data itself. Masked reconstruction trains a model to predict withheld parts from what remains. Useful representations can emerge when the task rewards extracting patterns that transfer.",
   "concepts": [
     {
-      "title": "Study",
-      "explanation": "Distributed word representations : Represent words as dense vectors whose geometry captures usage and meaning."
+      "title": "The mask changes both context and target budget",
+      "explanation": "Increasing the mask hides more context while producing more target positions."
     },
     {
-      "title": "Study",
-      "explanation": "Word2vec : Learns word embeddings from local context prediction tasks."
-    },
-    {
-      "title": "Study",
-      "explanation": "Skip-gram : Predicts surrounding words from a center word."
-    },
-    {
-      "title": "Study",
-      "explanation": "Continuous bag of words : Predicts a center word from surrounding context words."
-    },
-    {
-      "title": "Study",
-      "explanation": "Negative sampling : Makes contrastive word training efficient by comparing positives against sampled negatives."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to explain why good embeddings preserve task-relevant similarity, how contrastive objectives separate positives from negatives, and how masked or predictive tasks create labels without manual annotation."
+      "title": "Task design determines what information the model learns to retain",
+      "explanation": "Reconstruction rewards predictable structure. A downstream task may need features that a particular masking setup ignores."
     }
   ],
-  "process": [
-    "Distributed word representations : Represent words as dense vectors whose geometry captures usage and meaning.",
-    "Word2vec : Learns word embeddings from local context prediction tasks.",
-    "Skip-gram : Predicts surrounding words from a center word.",
-    "Continuous bag of words : Predicts a center word from surrounding context words.",
-    "Negative sampling : Makes contrastive word training efficient by comparing positives against sampled negatives."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Visible = 4−masked. Targets = masked.",
+      "meaning": "Use four observed tokens and mask one, two or three. Only masked tokens contribute to the toy objective."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Representation Learning And Self-Supervision example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Mask three of four tokens",
+    "setup": "Keep one visible.",
+    "steps": [
+      "The training input contains one real token and mask placeholders.",
+      "Three original tokens remain available as targets."
+    ],
+    "result": "There are three scored targets but only one unmasked source token."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "A target leaked through preprocessing undermines the task.",
+    "There is no universally best masking ratio."
+  ],
+  "implementation": [
+    "Inspect the exact loss mask and evaluate transfer to held-out tasks."
+  ],
   "takeaways": [
-    "Representation learning studies how models turn raw inputs into useful embeddings, while self-supervision creates training signals from the data itself.",
-    "You should be able to explain why good embeddings preserve task-relevant similarity, how contrastive objectives separate positives from negatives, and how masked or predictive tasks create labels without manual annotation."
+    "There are three scored targets but only one unmasked source token.",
+    "Task design determines what information the model learns to retain"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Representation learning studies how models turn raw inputs into useful embeddings, while self-supervision creates training signals from the data itself.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Representation Learning And Self-Supervision illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Self-supervised learning creates targets from the data itself. Masked reconstruction trains a model to predict withheld parts from what remains. Useful representations can emerge when the task rewards extracting patterns that transfer.","Work through “Mask three of four tokens”.","Task design determines what information the model learns to retain","The mask changes both context and target budget","Visible = 4−masked. Targets = masked.","Use four observed tokens and mask one, two or three. Only masked tokens contribute to the toy objective.","There are three scored targets but only one unmasked source token."]} />

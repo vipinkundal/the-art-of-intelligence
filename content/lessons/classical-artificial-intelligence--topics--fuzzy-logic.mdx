@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Fuzzy logic represents graded membership and truth values between zero and one.",
+  "hook": "Membership models vagueness",
+  "overview": "Fuzzy sets assign a degree of membership to an input. In one common family of fuzzy operations, conjunction uses the smaller degree and disjunction the larger. Other fuzzy operators can give different answers.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "Membership models vagueness",
+      "explanation": "A temperature can be known exactly and still belong only partly to the chosen concept Warm."
     },
     {
-      "title": "Core rule",
-      "explanation": "Map crisp inputs through membership functions, combine fuzzy rules, aggregate outputs, and optionally defuzzify."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It expresses vague categories transparently but fuzzy degree is not the same as probability of uncertainty."
+      "title": "Different operators encode different rules",
+      "explanation": "A product conjunction at 22°C would return 0.3 rather than the minimum of 0.5."
     }
   ],
-  "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Map crisp inputs through membership functions, combine fuzzy rules, aggregate outputs, and optionally defuzzify.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It expresses vague categories transparently but fuzzy degree is not the same as probability of uncertainty."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Fuzzy logic rule",
-      "expression": "mu_A(x) in [0,1]; mu_(A and B)=min(mu_A,mu_B)",
-      "meaning": "It expresses vague categories transparently but fuzzy degree is not the same as probability of uncertainty."
+      "label": "Definition and assumptions",
+      "expression": "Warm(t)=clamp((t−16)/12,0,1). AND=min. OR=max.",
+      "meaning": "Evaluate t=18,22,26°C with Humid membership fixed at 0.6. All shown temperatures lie on the ramp."
     }
   ],
   "example": {
-    "title": "Fuzzy logic in a small case",
-    "setup": "Control a fan using fuzzy rules for slightly hot, hot, and very hot temperatures.",
+    "title": "Warm and humid at 22°C",
+    "setup": "Warm has degree 0.5.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Map crisp inputs through membership functions, combine fuzzy rules, aggregate outputs, and optionally defuzzify.",
-      "Check the outcome against the goal and stated assumptions."
+      "AND returns min(0.5,0.6)=0.5.",
+      "OR returns max(0.5,0.6)=0.6."
     ],
-    "result": "Overlapping memberships produce a smooth control output rather than hard threshold jumps."
+    "result": "The chosen conjunction is limited by the weaker membership."
   },
   "pitfalls": [
-    "Membership functions and rule aggregation encode design choices that require validation.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "Treating membership as event probability or silently switching t-norms changes the interpretation.",
+    "Clamping fixes the range of the ramp but does not establish that it matches human judgments."
   ],
-  "implementation": [],
+  "implementation": [
+    "Document the membership curves and rule operators with their units."
+  ],
   "takeaways": [
-    "Fuzzy logic represents graded membership and truth values between zero and one.",
-    "Map crisp inputs through membership functions, combine fuzzy rules, aggregate outputs, and optionally defuzzify.",
-    "It expresses vague categories transparently but fuzzy degree is not the same as probability of uncertainty.",
-    "Overlapping memberships produce a smooth control output rather than hard threshold jumps."
+    "The chosen conjunction is limited by the weaker membership.",
+    "Membership models vagueness"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Fuzzy logic represents graded membership and truth values between zero and one.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Fuzzy logic illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Fuzzy sets assign a degree of membership to an input. In one common family of fuzzy operations, conjunction uses the smaller degree and disjunction the larger. Other fuzzy operators can give different answers.","Reproduce the calculation in “Warm and humid at 22°C”.","Membership models vagueness","Membership models vagueness","Warm(t)=clamp((t−16)/12,0,1). AND=min. OR=max.","Evaluate t=18,22,26°C with Humid membership fixed at 0.6. All shown temperatures lie on the ramp.","The chosen conjunction is limited by the weaker membership."]} />

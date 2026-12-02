@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "DDPMs learn to reverse a gradual noising process step by step.",
+  "hook": "The schedule controls coefficients, not the realized sample value",
+  "overview": "A DDPM adds Gaussian noise in a sequence of forward transitions and learns reverse transitions. The cumulative schedule gives a closed-form noisy observation for training at a chosen timestep.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "forward noising"
+      "title": "The schedule controls coefficients, not the realized sample value",
+      "explanation": "A single noisy sample need not move monotonically as the noise coefficient grows."
     },
     {
-      "title": "Concept",
-      "explanation": "reverse denoising"
-    },
-    {
-      "title": "Concept",
-      "explanation": "noise prediction loss"
-    },
-    {
-      "title": "Concept",
-      "explanation": "sampling timesteps"
+      "title": "The marginal shortcut skips simulation of earlier steps",
+      "explanation": "One can draw x_t directly from q(x_t|x₀) and train a predictor conditioned on t."
     }
   ],
-  "process": [
-    "The forward process adds Gaussian noise according to a schedule. The neural network learns a reverse transition, often by predicting the noise added to a sample at a given timestep."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "x_t=√ᾱ_t x₀+√(1−ᾱ_t)ε.",
+      "meaning": "Fix x₀=2 and one illustrative standard-normal draw ε=1. Choose ᾱ_t ∈ {0.81,0.49,0.04}."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "An image diffusion model starts from random noise and repeatedly denoises until a coherent image appears.",
-    "steps": [],
-    "result": "An image diffusion model starts from random noise and repeatedly denoises until a coherent image appears."
+    "title": "Keep 0.49 of the signal coefficient squared",
+    "setup": "Set ᾱ=0.49.",
+    "steps": [
+      "The clean term is 1.4.",
+      "The noise term equals √0.51≈0.714."
+    ],
+    "result": "The displayed noisy value is about 2.114."
   },
   "pitfalls": [
-    "Sampling can require many denoising steps.",
-    "Poor schedules or parameterizations can harm sample quality."
+    "Confusing α_t with its cumulative product changes the training coefficients.",
+    "A noise prediction objective is only one reverse parameterization."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check schedule indexing jointly in training targets and sampling updates."
+  ],
   "takeaways": [
-    "Denoising diffusion probabilistic models matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The displayed noisy value is about 2.114.",
+    "The marginal shortcut skips simulation of earlier steps"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["DDPMs learn to reverse a gradual noising process step by step.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Denoising diffusion probabilistic models illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A DDPM adds Gaussian noise in a sequence of forward transitions and learns reverse transitions. The cumulative schedule gives a closed-form noisy observation for training at a chosen timestep.","Work through “Keep 0.49 of the signal coefficient squared”.","The marginal shortcut skips simulation of earlier steps","The schedule controls coefficients, not the realized sample value","x_t=√ᾱ_t x₀+√(1−ᾱ_t)ε.","Fix x₀=2 and one illustrative standard-normal draw ε=1. Choose ᾱ_t ∈ {0.81,0.49,0.04}.","The displayed noisy value is about 2.114."]} />

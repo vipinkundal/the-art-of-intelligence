@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Weight decay shrinks parameters during optimization, discouraging unnecessarily large weights.",
+  "hook": "Decoupling keeps decay out of the gradient preconditioner",
+  "overview": "Decoupled weight decay multiplies a parameter by a shrinkage factor separately from the update derived from the loss gradient. With simple SGD a particular L2 penalty yields the same update, while adaptive preconditioning generally breaks that equivalence.",
   "concepts": [
     {
-      "title": "L2 penalty",
-      "explanation": "The objective includes lambda times the sum of squared parameters."
+      "title": "Decoupling keeps decay out of the gradient preconditioner",
+      "explanation": "AdamW applies decay as a parameter operation while adapting the loss-gradient update."
     },
     {
-      "title": "Decoupled decay",
-      "explanation": "AdamW applies parameter shrinkage separately from adaptive gradient scaling."
-    },
-    {
-      "title": "Parameter exclusions",
-      "explanation": "Biases and normalization gains are often treated differently from weight matrices."
+      "title": "Repeated shrinkage is geometric",
+      "explanation": "The same multiplier applied over k steps contributes a factor (1−ηλ)ᵏ when there are no other updates."
     }
   ],
-  "process": [
-    "Select parameters that should decay.",
-    "Choose a decay coefficient.",
-    "Apply the data-loss gradient update.",
-    "Apply coupled or decoupled shrinkage according to the optimizer."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "L2 objective",
-      "expression": "L_total = L_data + (lambda/2)||w||_2^2",
-      "meaning": "penalize squared parameter magnitude"
-    },
-    {
-      "label": "Decoupled step",
-      "expression": "w <- (1 - eta lambda)w - eta g",
-      "meaning": "shrink weights independently of the gradient"
+      "label": "Definition and assumptions",
+      "expression": "wₜ₊₁=(1−ηλ)wₜ when the optimizer's data step is zero.",
+      "meaning": "Start at w=2 with zero optimizer update and constant ηλ=0.05. Track one to three decay steps."
     }
   ],
   "example": {
-    "title": "Apply one decoupled update",
-    "setup": "Let w=2, gradient g=0.3, eta=0.1, and lambda=0.01.",
+    "title": "Two shrinkage steps",
+    "setup": "Set two updates.",
     "steps": [
-      "Shrink factor is 1-0.001=0.999.",
-      "The decayed weight is 1.998.",
-      "Subtract the gradient step 0.03."
+      "The first yields 1.9.",
+      "The second gives 1.805."
     ],
-    "result": "The new weight is 1.968."
+    "result": "With no decay and the same zero data step, the reference weight remains 2."
   },
   "pitfalls": [
-    "L2 regularization and decoupled weight decay are not equivalent for adaptive optimizers.",
-    "Applying the same decay to every parameter type can harm normalization and bias parameters.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "An optimizer can skip parameters with missing gradients, so a zero supplied gradient and an absent gradient can behave differently.",
+    "With a varying learning rate the multiplicative shrinkage also varies per step."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect the optimizer configuration and parameter groups, especially exclusions for biases or normalization gains."
+  ],
   "takeaways": [
-    "Weight decay shrinks parameters during optimization, discouraging unnecessarily large weights.",
-    "Classical L2 regularization adds a squared-weight penalty; decoupled weight decay applies shrinkage separately from the loss gradient.",
-    "Weight decay is a standard component of modern training recipes and often improves validation behavior in overparameterized models.",
-    "L2 regularization and decoupled weight decay are not equivalent for adaptive optimizers."
+    "With no decay and the same zero data step, the reference weight remains 2.",
+    "Decoupling keeps decay out of the gradient preconditioner"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Weight decay shrinks parameters during optimization, discouraging unnecessarily large weights.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Weight decay illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Decoupled weight decay multiplies a parameter by a shrinkage factor separately from the update derived from the loss gradient. With simple SGD a particular L2 penalty yields the same update, while adaptive preconditioning generally breaks that equivalence.","Reproduce the calculation in “Two shrinkage steps”.","Decoupling keeps decay out of the gradient preconditioner","Decoupling keeps decay out of the gradient preconditioner","wₜ₊₁=(1−ηλ)wₜ when the optimizer's data step is zero.","Start at w=2 with zero optimizer update and constant ηλ=0.05. Track one to three decay steps.","With no decay and the same zero data step, the reference weight remains 2."]} />

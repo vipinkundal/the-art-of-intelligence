@@ -12,8 +12,16 @@ import { gameTreeModels, isGameTreeModel, calculateGameTree } from "./game-trees
 import { planningFoundationModels, isPlanningFoundationModel, calculatePlanningFoundation } from "./planning-foundations.ts";
 import { planningStructureModels, isPlanningStructureModel, calculatePlanningStructure } from "./planning-structure.ts";
 import { sampledTreeModels, isSampledTreeModel, calculateSampledTree } from "./sampled-trees.ts";
+import { gameStrategyModels, isGameStrategyModel, calculateGameStrategy } from "./game-strategy.ts";
+import { integerPlanningModels, isIntegerPlanningModel, calculateIntegerPlanning } from "./integer-planning.ts";
+import { reasoningModels, isReasoningModel, calculateReasoning } from "./reviewed-reasoning.ts";
+import { planningReviewModels, isPlanningReviewModel, calculatePlanningReview } from "./reviewed-planning.ts";
+import { neuralReviewModels, isNeuralReviewModel, calculateNeuralReview } from "./neural-review.ts";
+import { generativeFoundationModels, isGenerativeFoundationModel, calculateGenerativeFoundation } from "./generative-foundations.ts";
+import { normalizingFlowModels, isNormalizingFlowModel, calculateNormalizingFlow } from "./normalizing-flows.ts";
+import { finalLessonModels, isFinalLessonModel, calculateFinalLesson } from "./final-lesson-labs.ts";
 
-export const searchModels=["search-bfs","search-dfs","search-ucs","search-dls","search-ids","search-astar",...heuristicModels,...searchStateModels,...searchRefinementModels,...searchGuaranteeModels,...constraintModels,...localSearchModels,...propositionalModels,...predicateModels,...definiteRuleModels,...gameTreeModels,...planningFoundationModels,...planningStructureModels,...sampledTreeModels] as const;
+export const searchModels=["search-bfs","search-dfs","search-ucs","search-dls","search-ids","search-astar",...heuristicModels,...searchStateModels,...searchRefinementModels,...searchGuaranteeModels,...constraintModels,...localSearchModels,...propositionalModels,...predicateModels,...definiteRuleModels,...gameTreeModels,...planningFoundationModels,...planningStructureModels,...sampledTreeModels,...gameStrategyModels,...integerPlanningModels,...reasoningModels,...planningReviewModels,...neuralReviewModels,...generativeFoundationModels,...normalizingFlowModels,...finalLessonModels] as const;
 export type SearchModel=typeof searchModels[number];
 export const isSearchModel=(model:string):model is SearchModel=>(searchModels as readonly string[]).includes(model);
 type Node={id:string;g:number;path:string[]};
@@ -46,6 +54,14 @@ function limited(limit:number){
   return {visits,cutoffs,solution,status};
 }
 export function calculateSearch(model:SearchModel,input:number):CalculationResult{
+  if(isFinalLessonModel(model))return calculateFinalLesson(model,input);
+  if(isNormalizingFlowModel(model))return calculateNormalizingFlow(model,input);
+  if(isGenerativeFoundationModel(model))return calculateGenerativeFoundation(model,input);
+  if(isNeuralReviewModel(model))return calculateNeuralReview(model,input);
+  if(isReasoningModel(model))return calculateReasoning(model,input);
+  if(isPlanningReviewModel(model))return calculatePlanningReview(model,input);
+  if(isIntegerPlanningModel(model))return calculateIntegerPlanning(model,input);
+  if(isGameStrategyModel(model))return calculateGameStrategy(model,input);
   if(isSampledTreeModel(model))return calculateSampledTree(model,input);
   if(isPlanningStructureModel(model))return calculatePlanningStructure(model,input);
   if(isPlanningFoundationModel(model))return calculatePlanningFoundation(model,input);

@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Contingent planning produces branches whose next action depends on observations or outcomes.",
+  "hook": "Branch on what the agent can observe",
+  "overview": "A contingent plan includes branches for observations received during execution. The branch condition is information the agent can actually observe. In a strong finite plan, every admissible outcome reaches the goal under the selected branch.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time."
+      "title": "Branch on what the agent can observe",
+      "explanation": "An action choice keyed to hidden state is executable only if the agent can reconstruct that state from its information. The sensor distinguishes the two cases here."
     },
     {
-      "title": "Core rule",
-      "explanation": "Represent belief or observation conditions and build a policy tree rather than one fixed action sequence."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It handles known uncertainty cases, but the number of branches can grow rapidly."
+      "title": "Check both branches for a strong guarantee",
+      "explanation": "A single successful outcome demonstrates possibility. A strong plan needs a successful branch for North and for South."
     }
   ],
   "process": [
-    "Represent the task using an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-    "Apply the central rule: Represent belief or observation conditions and build a policy tree rather than one fixed action sequence.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It handles known uncertainty cases, but the number of branches can grow rapidly."
+    "List admissible hidden cases and sensor outcomes.",
+    "Assign an action to each reachable observation.",
+    "Replay all branches against their underlying cases."
   ],
   "formulas": [
     {
-      "label": "Contingent planning rule",
-      "expression": "plan = action; if observation o then plan_o",
-      "meaning": "It handles known uncertainty cases, but the number of branches can grow rapidly."
+      "label": "Definition and assumptions",
+      "expression": "Strong success iff every admissible observation branch reaches the goal.",
+      "meaning": "Exactly one gate is open. An error-free sensor reports North or South. The subsequent move succeeds precisely when its gate is open. No probabilities are assigned. Compare a fixed North action, following the reading and reversing it."
     }
   ],
   "example": {
-    "title": "Contingent planning in a small case",
-    "setup": "A robot tries a door, then takes one route if open and another if locked.",
+    "title": "The North gate alone is insufficient",
+    "setup": "Choose Always north.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Represent belief or observation conditions and build a policy tree rather than one fixed action sequence.",
-      "Check the outcome against the goal and stated assumptions."
+      "If North is open, the route succeeds.",
+      "If South is open, North is blocked.",
+      "Following the sensor changes the second action to South."
     ],
-    "result": "The plan remains executable because both possible observations have a prepared continuation."
+    "result": "The contingent policy covers both cases."
   },
   "pitfalls": [
-    "Every reachable observation branch needs a valid continuation or a safe fallback.",
-    "A plan is only as reliable as its action model and observations.",
-    "Execution monitoring and replanning are essential when the world can change."
+    "A noisy sensor can map multiple worlds to the same reading.",
+    "Unreachable observation branches should be distinguished from reachable failures."
   ],
-  "implementation": [],
+  "implementation": [
+    "Represent policies with observable branch conditions and verify coverage over the maintained belief set."
+  ],
   "takeaways": [
-    "Contingent planning produces branches whose next action depends on observations or outcomes.",
-    "Represent belief or observation conditions and build a policy tree rather than one fixed action sequence.",
-    "It handles known uncertainty cases, but the number of branches can grow rapidly.",
-    "The plan remains executable because both possible observations have a prepared continuation."
+    "Following the observation reaches the goal in both worlds. Always choosing North succeeds in just one.",
+    "Check strong success over a finite outcome set."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Contingent planning produces branches whose next action depends on observations or outcomes.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Contingent planning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A contingent plan includes branches for observations received during execution. The branch condition is information the agent can actually observe. In a strong finite plan, every admissible outcome reaches the goal under the selected branch.","Distinguish a fixed sequence from a contingent policy.","Check strong success over a finite outcome set.","Branch on what the agent can observe","Strong success iff every admissible observation branch reaches the goal.","Exactly one gate is open. An error-free sensor reports North or South. The subsequent move succeeds precisely when its gate is open. No probabilities are assigned. Compare a fixed North action, following the reading and reversing it.","Following the observation reaches the goal in both worlds. Always choosing North succeeds in just one."]} />

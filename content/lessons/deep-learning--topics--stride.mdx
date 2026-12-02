@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Stride is the number of input positions a convolutional window moves between neighboring outputs.",
+  "hook": "Stride changes spatial alignment",
+  "overview": "Stride is the displacement between adjacent window starts. A larger stride reduces the sampling density and can leave a trailing portion uncovered in a valid layer.",
   "concepts": [
     {
-      "title": "Downsampling",
-      "explanation": "Stride greater than one reduces output resolution."
+      "title": "Stride changes spatial alignment",
+      "explanation": "A one-pixel shift need not correspond to an integer output shift in a strided layer."
     },
     {
-      "title": "Aliasing",
-      "explanation": "Subsampling can confuse high-frequency patterns unless the filter suppresses them first."
-    },
-    {
-      "title": "Alignment",
-      "explanation": "Odd sizes and multiple strided stages determine which input coordinates survive."
+      "title": "Window overlap is a separate property",
+      "explanation": "Here stride two leaves one sample shared by consecutive width-three windows."
     }
   ],
-  "process": [
-    "Choose stride from the desired resolution reduction.",
-    "Place the first kernel window using the padding convention.",
-    "Advance the origin by S positions for each next output.",
-    "Check output size and whether important fine detail remains represented."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Strided output",
-      "expression": "N_out = floor((N + 2P - K)/S) + 1",
-      "meaning": "evaluate only every S-th valid window"
+      "label": "Definition and assumptions",
+      "expression": "Lout=floor((L−k)/s)+1. Last start=(Lout−1)s.",
+      "meaning": "Input length 10, kernel width 3, no padding, dilation one."
     }
   ],
   "example": {
-    "title": "Halve a feature map",
-    "setup": "Use N=8, K=3, P=1, and S=2.",
+    "title": "Two-sample steps",
+    "setup": "Set stride 2.",
     "steps": [
-      "Effective input size is 10.",
-      "Compute floor((10-3)/2)+1.",
-      "The four window origins are spaced two positions apart."
+      "Legal starts are 0,2,4,6.",
+      "The last window covers 6 through 8, leaving position 9 unused."
     ],
-    "result": "The output size is 4, approximately halving resolution."
+    "result": "There are four outputs."
   },
   "pitfalls": [
-    "Large stride can discard small objects or timing detail.",
-    "Combining stride with careless padding can shift feature alignment and break decoder skip connections.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "A feature map can align in size and still align to the wrong input samples.",
+    "Ceiling the shape formula can create a window that exceeds the valid input."
   ],
-  "implementation": [],
+  "implementation": [
+    "Track the first center as well as spacing when combining paths."
+  ],
   "takeaways": [
-    "Stride is the number of input positions a convolutional window moves between neighboring outputs.",
-    "The convolution is evaluated only at window origins separated by S pixels or samples.",
-    "Strided convolution builds hierarchical representations and reduces memory and compute in encoders.",
-    "Large stride can discard small objects or timing detail."
+    "There are four outputs.",
+    "Stride changes spatial alignment"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Stride is the number of input positions a convolutional window moves between neighboring outputs.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Stride illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Stride is the displacement between adjacent window starts. A larger stride reduces the sampling density and can leave a trailing portion uncovered in a valid layer.","Reproduce the calculation in “Two-sample steps”.","Stride changes spatial alignment","Stride changes spatial alignment","Lout=floor((L−k)/s)+1. Last start=(Lout−1)s.","Input length 10, kernel width 3, no padding, dilation one.","There are four outputs."]} />

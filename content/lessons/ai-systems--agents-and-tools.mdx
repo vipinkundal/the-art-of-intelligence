@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "An agent is an AI system that can plan steps, use tools, inspect results, and continue toward a goal.",
+  "hook": "A tool proposal is data",
+  "overview": "A tool-using agent proposes actions and uses tool observations to choose what happens next. The application decides which tools are available, checks arguments and permissions, and enforces limits before execution.",
   "concepts": [
     {
-      "title": "The simple idea",
-      "explanation": "A model alone produces text or predictions. An agent wraps that model with tools, state, instructions, and checks so it can take useful actions."
+      "title": "A tool proposal is data",
+      "explanation": "The application validates the proposal and executes only allowed operations."
     },
     {
-      "title": "Common tools",
-      "explanation": "Search tools: Let the agent retrieve current or external information instead of relying only on the model's stored knowledge."
-    },
-    {
-      "title": "Common tools",
-      "explanation": "File tools: Let the agent inspect, create, and edit local artifacts while preserving a trace of what changed."
-    },
-    {
-      "title": "Common tools",
-      "explanation": "API tools: Let the agent read or update structured systems such as databases, calendars, issue trackers, or internal services."
-    },
-    {
-      "title": "Example",
-      "explanation": "A coding agent can inspect files, edit code, run tests, and summarize the result instead of only explaining what a human should do."
-    },
-    {
-      "title": "Why it matters for AI",
-      "explanation": "Tool use turns a model from a text generator into part of a working system. It introduces planning, action, feedback, and verification as core design concerns."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to describe the difference between a model and an agent, name common tool types, and explain why feedback checks matter."
-    },
-    {
-      "title": "For more information",
-      "explanation": "Read Anthropic's Building effective agents for practical diagrams and patterns for workflows, tools, and autonomous agents."
+      "title": "Budgeting creates a predictable stopping rule",
+      "explanation": "Even a model that keeps proposing calls cannot exceed an enforced application cap."
     }
   ],
-  "process": [
-    "A model alone produces text or predictions. An agent wraps that model with tools, state, instructions, and checks so it can take useful actions."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Allowed=min(requested, cap) in this budget-only example.",
+      "meaning": "All candidate calls pass the fixture's schema and permission checks. An external budget permits at most two calls. Compare batches of one, two and four."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Agents And Tools example",
-    "setup": "A coding agent can inspect files, edit code, run tests, and summarize the result instead of only explaining what a human should do.",
-    "steps": [],
-    "result": ""
+    "title": "Request four calls",
+    "setup": "Apply the limit of two.",
+    "steps": [
+      "The first two fit the cap.",
+      "The remaining two are denied by budget."
+    ],
+    "result": "The application needs to surface the partial result and the reason it stopped."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "A valid schema does not grant permission.",
+    "Retries of side-effecting tools can duplicate actions unless handled explicitly."
+  ],
+  "implementation": [
+    "Validate arguments, enforce scoped permissions, and use explicit idempotency and cancellation rules."
+  ],
   "takeaways": [
-    "An agent is an AI system that can plan steps, use tools, inspect results, and continue toward a goal.",
-    "Read Anthropic's Building effective agents for practical diagrams and patterns for workflows, tools, and autonomous agents."
+    "The application needs to surface the partial result and the reason it stopped.",
+    "Budgeting creates a predictable stopping rule"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["An agent is an AI system that can plan steps, use tools, inspect results, and continue toward a goal.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Agents And Tools illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A tool-using agent proposes actions and uses tool observations to choose what happens next. The application decides which tools are available, checks arguments and permissions, and enforces limits before execution.","Work through “Request four calls”.","Budgeting creates a predictable stopping rule","A tool proposal is data","Allowed=min(requested, cap) in this budget-only example.","All candidate calls pass the fixture's schema and permission checks. An external budget permits at most two calls. Compare batches of one, two and four.","The application needs to surface the partial result and the reason it stopped."]} />

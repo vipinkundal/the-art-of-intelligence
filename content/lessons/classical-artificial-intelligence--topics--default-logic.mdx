@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Default logic formalizes typical assumptions that apply when their justifications remain consistent.",
+  "hook": "One rule has two gates",
+  "overview": "Reiter default logic separates hard premises from defeasible inference rules. A default has a prerequisite, a justification tested for consistency relative to an extension, and a conclusion. Interacting defaults can admit multiple extensions.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "One rule has two gates",
+      "explanation": "The prerequisite must be supported. The justification Fly must also remain consistent with the extension. The negative fact closes the second gate."
     },
     {
-      "title": "Core rule",
-      "explanation": "Apply defaults of the form prerequisite : justification / conclusion and compute stable extensions."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It captures exceptions and incomplete knowledge, but multiple extensions can represent competing belief sets."
+      "title": "Competing defaults require extension semantics",
+      "explanation": "With multiple rules, their conclusions can affect each other's justifications. This single-default fixture avoids order dependence and makes no arbitrary priority assumption."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Apply defaults of the form prerequisite : justification / conclusion and compute stable extensions.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It captures exceptions and incomplete knowledge, but multiple extensions can represent competing belief sets."
+    "Load hard facts.",
+    "Check the prerequisite and candidate extension consistency.",
+    "Add the conclusion when both gates hold."
   ],
   "formulas": [
     {
-      "label": "Default logic rule",
-      "expression": "alpha : beta / gamma",
-      "meaning": "It captures exceptions and incomplete knowledge, but multiple extensions can represent competing belief sets."
+      "label": "Definition and assumptions",
+      "expression": "α : β / γ. The prerequisite is α, justification β, and conclusion γ.",
+      "meaning": "Use just one ground normal default Bird : Fly / Fly. The selected hard facts are Bird alone, Bird with explicit ¬Fly, or no facts. Each of these small theories has a unique extension."
     }
   ],
   "example": {
-    "title": "Default logic in a small case",
-    "setup": "From Bird(Tweety) and no evidence of not Fly(Tweety), conclude Fly(Tweety).",
+    "title": "An explicit exception",
+    "setup": "Load Bird and ¬Fly.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Apply defaults of the form prerequisite : justification / conclusion and compute stable extensions.",
-      "Check the outcome against the goal and stated assumptions."
+      "Bird satisfies the prerequisite.",
+      "The justification Fly conflicts with ¬Fly.",
+      "The extension retains the hard negative fact."
     ],
-    "result": "Adding Penguin(Tweety) with an exception rule blocks or defeats the default."
+    "result": "The rule adds no Fly conclusion."
   },
   "pitfalls": [
-    "Different extensions may require skeptical versus credulous query semantics.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "A default cannot be encoded as an unconditional material implication without changing its behavior.",
+    "A missing prerequisite does not imply its negation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Represent prerequisites, justifications and conclusions as separate fields."
+  ],
   "takeaways": [
-    "Default logic formalizes typical assumptions that apply when their justifications remain consistent.",
-    "Apply defaults of the form prerequisite : justification / conclusion and compute stable extensions.",
-    "It captures exceptions and incomplete knowledge, but multiple extensions can represent competing belief sets.",
-    "Adding Penguin(Tweety) with an exception rule blocks or defeats the default."
+    "Bird licenses Fly in the first case. Adding ¬Fly blocks the justification and removes that conclusion.",
+    "Explain the role of the extension in blocking a justification."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Default logic formalizes typical assumptions that apply when their justifications remain consistent.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Default logic illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Reiter default logic separates hard premises from defeasible inference rules. A default has a prerequisite, a justification tested for consistency relative to an extension, and a conclusion. Interacting defaults can admit multiple extensions.","Read a Reiter default.","Explain the role of the extension in blocking a justification.","One rule has two gates","α : β / γ. The prerequisite is α, justification β, and conclusion γ.","Use just one ground normal default Bird : Fly / Fly. The selected hard facts are Bird alone, Bird with explicit ¬Fly, or no facts. Each of these small theories has a unique extension.","Bird licenses Fly in the first case. Adding ¬Fly blocks the justification and removes that conclusion."]} />

@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Dilation spaces kernel taps apart so a small kernel covers a larger input region.",
+  "hook": "A span can contain holes",
+  "overview": "Dilation spaces learned kernel taps apart. It increases the span of input positions seen by the operator without changing the number of tap weights.",
   "concepts": [
     {
-      "title": "Effective kernel",
-      "explanation": "A K-wide kernel with dilation D spans D(K-1)+1 input positions."
+      "title": "A span can contain holes",
+      "explanation": "The positions between dilated taps are skipped at that output. Stacking layers can change which positions are covered."
     },
     {
-      "title": "Atrous convolution",
-      "explanation": "Another name for dilated convolution, emphasizing holes between taps."
-    },
-    {
-      "title": "Multi-scale context",
-      "explanation": "Combining dilation rates captures patterns at several spatial scales."
+      "title": "Changing dilation preserves weight count",
+      "explanation": "The same three learned weights receive samples at different indices."
     }
   ],
-  "process": [
-    "Select the base kernel size.",
-    "Choose a dilation rate for the desired context span.",
-    "Sample the input at dilated offsets for each kernel tap.",
-    "Use padding that preserves the intended alignment and output size."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Effective kernel size",
-      "expression": "K_eff = D(K-1) + 1",
-      "meaning": "measure the span covered by a dilated kernel"
+      "label": "Definition and assumptions",
+      "expression": "Effective width=d(k−1)+1.",
+      "meaning": "Input length 12, three taps, no padding and stride one."
     }
   ],
   "example": {
-    "title": "Expand a three-tap filter",
-    "setup": "Use K=3 with dilation D=2.",
+    "title": "Three taps over five positions",
+    "setup": "Use dilation 2.",
     "steps": [
-      "Tap offsets become 0, 2, and 4.",
-      "The filter still has three learned weights.",
-      "Its first-to-last span is five input positions."
+      "The taps occupy offsets 0,2,4.",
+      "A five-position span gives 12−5+1=8 valid outputs."
     ],
-    "result": "The effective kernel size is 5 without adding parameters."
+    "result": "Three weights cover a wider span while the output shrinks."
   },
   "pitfalls": [
-    "Large repeated dilation can create gridding artifacts and miss intermediate positions.",
-    "Effective receptive field grows only if surrounding layers and padding preserve the information.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Do not equate effective span with the number of sampled pixels.",
+    "Padding copied from the undilated operator can unexpectedly shrink the result."
   ],
-  "implementation": [],
+  "implementation": [
+    "Include effective width when calculating output shapes and padding."
+  ],
   "takeaways": [
-    "Dilation spaces kernel taps apart so a small kernel covers a larger input region.",
-    "A dilation factor D samples input positions D steps apart along each kernel axis.",
-    "Dilated convolutions add broad context for segmentation, audio generation, and temporal models while retaining dense outputs.",
-    "Large repeated dilation can create gridding artifacts and miss intermediate positions."
+    "Three weights cover a wider span while the output shrinks.",
+    "A span can contain holes"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Dilation spaces kernel taps apart so a small kernel covers a larger input region.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Dilation illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Dilation spaces learned kernel taps apart. It increases the span of input positions seen by the operator without changing the number of tap weights.","Reproduce the calculation in “Three taps over five positions”.","A span can contain holes","A span can contain holes","Effective width=d(k−1)+1.","Input length 12, three taps, no padding and stride one.","Three weights cover a wider span while the output shrinks."]} />

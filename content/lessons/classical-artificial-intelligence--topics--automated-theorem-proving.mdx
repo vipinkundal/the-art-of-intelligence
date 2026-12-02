@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Automated theorem proving searches for a formal proof from axioms and inference rules.",
+  "hook": "The first added clause encodes the denied goal",
+  "overview": "An automated prover searches for a derivation under a specified calculus. In resolution refutation, proving a goal means deriving a contradiction from the premises together with its negation. A short proof can be checked independently of the search that discovered it.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "The first added clause encodes the denied goal",
+      "explanation": "Load ¬R alongside the premise clauses. A contradiction in this augmented set excludes every countermodel to R."
     },
     {
-      "title": "Core rule",
-      "explanation": "Normalize formulas, apply sound proof rules, guide proof-state search, and return a checkable derivation or failure status."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "A found proof certifies the theorem under the axioms; failure within a resource limit does not generally show falsehood."
+      "title": "A proof checker needs local evidence",
+      "explanation": "Record both parent clause IDs and the complementary pivot. The remaining literals must match the claimed resolvent."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Normalize formulas, apply sound proof rules, guide proof-state search, and return a checkable derivation or failure status.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: A found proof certifies the theorem under the axioms; failure within a resource limit does not generally show falsehood."
+    "Form the refutation problem.",
+    "Resolve complementary literals and retain the derivation.",
+    "Check the empty-clause certificate."
   ],
   "formulas": [
     {
-      "label": "Automated theorem proving rule",
-      "expression": "axioms |- theorem via proof steps",
-      "meaning": "A found proof certifies the theorem under the axioms; failure within a resource limit does not generally show falsehood."
+      "label": "Definition and assumptions",
+      "expression": "KB ⊨ G iff KB ∧ ¬G is unsatisfiable.",
+      "meaning": "Premises: P, ¬P∨Q and ¬Q∨R. Goal: R. The lab materializes a particular sequence of unit resolutions in a Boolean fragment. Matrix signs identify positive and negative literals."
     }
   ],
   "example": {
-    "title": "Automated theorem proving in a small case",
-    "setup": "Prove a small algebraic identity from group axioms.",
+    "title": "Three unit-resolution steps",
+    "setup": "Start from the four input clauses.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Normalize formulas, apply sound proof rules, guide proof-state search, and return a checkable derivation or failure status.",
-      "Check the outcome against the goal and stated assumptions."
+      "Resolve P with ¬P∨Q to obtain Q.",
+      "Resolve Q with ¬Q∨R to obtain R.",
+      "Resolve R and ¬R to obtain □."
     ],
-    "result": "The prover returns a sequence of substitutions and inference steps that an independent checker can verify."
+    "result": "The original premises entail R."
   },
   "pitfalls": [
-    "Unsound axioms or inconsistent libraries can prove meaningless conclusions.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "Timeout leaves the status unresolved.",
+    "First-order proof search can require a fair strategy and need not terminate on non-entailments."
   ],
-  "implementation": [],
+  "implementation": [
+    "Use stable clause IDs so a caller can check a proof independently."
+  ],
   "takeaways": [
-    "Automated theorem proving searches for a formal proof from axioms and inference rules.",
-    "Normalize formulas, apply sound proof rules, guide proof-state search, and return a checkable derivation or failure status.",
-    "A found proof certifies the theorem under the axioms; failure within a resource limit does not generally show falsehood.",
-    "The prover returns a sequence of substitutions and inference steps that an independent checker can verify."
+    "The empty clause closes the proof of R. The intermediate clause Q provides progress but does not yet close the proof.",
+    "Read an empty-clause certificate and identify each pivot."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Automated theorem proving searches for a formal proof from axioms and inference rules.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Automated theorem proving illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An automated prover searches for a derivation under a specified calculus. In resolution refutation, proving a goal means deriving a contradiction from the premises together with its negation. A short proof can be checked independently of the search that discovered it.","Distinguish deriving the goal from refuting its denial.","Read an empty-clause certificate and identify each pivot.","The first added clause encodes the denied goal","KB ⊨ G iff KB ∧ ¬G is unsatisfiable.","Premises: P, ¬P∨Q and ¬Q∨R. Goal: R. The lab materializes a particular sequence of unit resolutions in a Boolean fragment. Matrix signs identify positive and negative literals.","The empty clause closes the proof of R. The intermediate clause Q provides progress but does not yet close the proof."]} />

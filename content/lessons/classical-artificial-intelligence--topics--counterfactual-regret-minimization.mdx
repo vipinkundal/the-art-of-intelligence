@@ -1,57 +1,60 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Counterfactual regret minimization learns imperfect-information strategies by minimizing regret at information sets.",
+  "hook": "Move the earlier entry probability to see which payoff differences shrink.",
+  "overview": "Counterfactual regret minimization (CFR) computes local regrets at information sets. An information set groups histories that the acting player cannot distinguish. When computing the local regret, the reach weights include chance and the other players while excluding the updating player's earlier choices. Repeated regret matching updates the strategies at those sets.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on a position, legal actions, players or chance events, and a payoff model."
+      "title": "One policy governs both hidden histories",
+      "explanation": "A would be best at the first history and B at the second. The player cannot tell which history occurred, so the same action probabilities apply to both. The weighted values keep the original chance weights, whose sum at I is 0.75."
     },
     {
-      "title": "Core rule",
-      "explanation": "Compare each action's counterfactual value with the value of the chosen mixed strategy and accumulate positive regret."
+      "title": "Own reach drops out of the local update",
+      "explanation": "At entry probability 0.40, actual reach is 0.30. The global payoff change from replacing the local policy with B is +0.10. The counterfactual update is +0.25 because it omits the player's earlier 0.40 factor."
     },
     {
-      "title": "Guarantee or tradeoff",
-      "explanation": "Average strategies converge toward equilibrium in important zero-sum settings, but large games require abstraction or sampling."
+      "title": "Positive cumulative regret drives the next policy",
+      "explanation": "After adding the increments, normalize positive cumulative regrets into action probabilities. Use a uniform fallback when all cumulative regrets are nonpositive. In this one-step example only B has positive regret."
+    },
+    {
+      "title": "The average strategy has a separate role",
+      "explanation": "In finite two-player zero-sum games with perfect recall, standard CFR uses the reach-weighted average strategy for its equilibrium guarantee. Computing one information-set update here illustrates the ingredient rather than establishing convergence for a full game."
     }
   ],
   "process": [
-    "Represent the task using a position, legal actions, players or chance events, and a payoff model.",
-    "Apply the central rule: Compare each action's counterfactual value with the value of the chosen mixed strategy and accumulate positive regret.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: Average strategies converge toward equilibrium in important zero-sum settings, but large games require abstraction or sampling."
+    "Group histories by the information available to the acting player.",
+    "Weight each action's continuation payoff by opponent and chance reach.",
+    "Subtract the current policy's weighted payoff, accumulate regrets and normalize their positive parts."
   ],
   "formulas": [
     {
-      "label": "Counterfactual regret minimization rule",
-      "expression": "R_T(I,a)=sum_t[v_t(I,a)-v_t(I,sigma_t)]",
-      "meaning": "Average strategies converge toward equilibrium in important zero-sum settings, but large games require abstraction or sampling."
+      "label": "Definition and assumptions",
+      "expression": "v(a) = Σₕ π₋ᵢ(h)u(h,a). ΔR(a) = v(a) − Σᵦ σ(b|I)v(b).",
+      "meaning": "The player first chooses whether to enter. After entry, chance routes to two indistinguishable histories with probabilities 0.25 and 0.50. A third outcome with probability 0.25 bypasses the decision. At the shared information set I, A pays (3,−1) and B pays (−1,2). Both use the same local 50/50 policy at the start of the update. Earlier choices use one adjustable entry probability. This lab computes one local update from zero prior regret."
     }
   ],
   "example": {
-    "title": "Counterfactual regret minimization in a small case",
-    "setup": "Train a poker strategy where the player cannot observe the opponent's cards.",
+    "title": "One update at a hidden decision",
+    "setup": "Set earlier entry to 40%.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Compare each action's counterfactual value with the value of the chosen mixed strategy and accumulate positive regret.",
-      "Check the outcome against the goal and stated assumptions."
+      "A gives 0.25×3+0.50×(−1)=0.25. B gives 0.25×(−1)+0.50×2=0.75.",
+      "The uniform baseline is 0.50, so the local increments are −0.25 and +0.25.",
+      "Multiply by 0.40 to get actual-reach payoff differences −0.10 and +0.10."
     ],
-    "result": "Regret matching increases probability on actions that would have performed better in comparable hidden-information situations."
+    "result": "With zero previous regret, positive-regret normalization selects B for the next local policy."
   },
   "pitfalls": [
-    "Do not merge states that require different legal actions or strategic information.",
-    "Evaluation quality and move ordering can dominate nominal search depth.",
-    "Do not assume a two-player zero-sum rule applies to stochastic, hidden-information, or multiplayer games."
+    "Letting the policy depend on the hidden history gives the agent information it cannot use in the game.",
+    "Multiplying local counterfactual regret by the player's own earlier reach suppresses updates at sets the current policy avoids."
   ],
-  "implementation": [],
+  "implementation": [
+    "Accumulate regrets per information set and legal action, and track chance, opponent and player reach separately.",
+    "For the average strategy, keep a separate accumulator weighted by the player's reach to each information set."
+  ],
   "takeaways": [
-    "Counterfactual regret minimization learns imperfect-information strategies by minimizing regret at information sets.",
-    "Compare each action's counterfactual value with the value of the chosen mixed strategy and accumulate positive regret.",
-    "Average strategies converge toward equilibrium in important zero-sum settings, but large games require abstraction or sampling.",
-    "Regret matching increases probability on actions that would have performed better in comparable hidden-information situations."
+    "Even when actual entry is zero, forcing entry in the counterfactual gives increments −0.25 for A and +0.25 for B. The next local policy assigns all probability to B.",
+    "Explain why actual and counterfactual reach produce different updates."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Counterfactual regret minimization learns imperfect-information strategies by minimizing regret at information sets.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Counterfactual regret minimization illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Counterfactual regret minimization (CFR) computes local regrets at information sets. An information set groups histories that the acting player cannot distinguish. When computing the local regret, the reach weights include chance and the other players while excluding the updating player's earlier choices. Repeated regret matching updates the strategies at those sets.","Calculate one counterfactual regret update by hand.","Explain why actual and counterfactual reach produce different updates.","Move the earlier entry probability to see which payoff differences shrink.","v(a) = Σₕ π₋ᵢ(h)u(h,a). ΔR(a) = v(a) − Σᵦ σ(b|I)v(b).","The player first chooses whether to enter. After entry, chance routes to two indistinguishable histories with probabilities 0.25 and 0.50. A third outcome with probability 0.25 bypasses the decision. At the shared information set I, A pays (3,−1) and B pays (−1,2). Both use the same local 50/50 policy at the start of the update. Earlier choices use one adjustable entry probability. This lab computes one local update from zero prior regret.","Even when actual entry is zero, forcing entry in the counterfactual gives increments −0.25 for A and +0.25 for B. The next local policy assigns all probability to B."]} />

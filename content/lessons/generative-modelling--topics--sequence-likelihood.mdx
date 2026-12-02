@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Sequence likelihood scores a full sequence by multiplying or summing the conditional likelihoods of its elements.",
+  "hook": "The least likely token need not dominate every comparison",
+  "overview": "An autoregressive sequence likelihood multiplies conditional probabilities along a specified sequence. Log likelihood turns the product into a sum, avoiding underflow for long sequences. Negative log likelihood measures surprisal.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "conditional factorization"
+      "title": "The least likely token need not dominate every comparison",
+      "explanation": "The sequence result adds all token contributions, including smaller repeated surprises."
     },
     {
-      "title": "Concept",
-      "explanation": "negative log likelihood"
-    },
-    {
-      "title": "Concept",
-      "explanation": "perplexity"
-    },
-    {
-      "title": "Concept",
-      "explanation": "length normalization"
+      "title": "Length changes the total score",
+      "explanation": "Mean negative log likelihood divides by the number of scored tokens. Perplexity exponentiates that mean for this log convention."
     }
   ],
-  "process": [
-    "Autoregressive models estimate p(x_t | x_<t). In practice, log probabilities are summed across tokens because multiplying many probabilities underflows numerically."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "−log P(x₁:T)=Σₜ−log P(xₜ|x_<ₜ).",
+      "meaning": "The three supplied conditional probabilities are 0.8, 0.5 and 0.25. The control includes one, two or three tokens. Logs are natural."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "Language-model perplexity is computed from average token log likelihood on held-out text.",
-    "steps": [],
-    "result": "Language-model perplexity is computed from average token log likelihood on held-out text."
+    "title": "Include the third token",
+    "setup": "Multiply the three probabilities.",
+    "steps": [
+      "The joint probability is 0.1.",
+      "Taking −ln(0.1) gives approximately 2.30259."
+    ],
+    "result": "The three surprisal contributions sum to the same value."
   },
   "pitfalls": [
-    "Longer sequences naturally accumulate lower log likelihood.",
-    "High likelihood can prefer generic text over useful text."
+    "Padding and ignored labels must stay outside the scoring denominator.",
+    "Token averages across different tokenizers are not directly interchangeable."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report the scored positions and any inclusion of an end token."
+  ],
   "takeaways": [
-    "Sequence likelihood matters because it makes generation measurable with next-step likelihood and gives builders direct control over sampling order. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The three surprisal contributions sum to the same value.",
+    "Length changes the total score"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Sequence likelihood scores a full sequence by multiplying or summing the conditional likelihoods of its elements.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Sequence likelihood illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An autoregressive sequence likelihood multiplies conditional probabilities along a specified sequence. Log likelihood turns the product into a sum, avoiding underflow for long sequences. Negative log likelihood measures surprisal.","Reproduce the calculation in “Include the third token”.","Length changes the total score","The least likely token need not dominate every comparison","−log P(x₁:T)=Σₜ−log P(xₜ|x_<ₜ).","The three supplied conditional probabilities are 0.8, 0.5 and 0.25. The control includes one, two or three tokens. Logs are natural.","The three surprisal contributions sum to the same value."]} />

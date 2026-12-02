@@ -45,6 +45,14 @@ import { gameTreeLessons } from "./game-trees.mjs";
 import { planningFoundationLessons } from "./planning-foundations.mjs";
 import { planningStructureLessons } from "./planning-structure.mjs";
 import { sampledTreeLessons } from "./sampled-trees.mjs";
+import { gameStrategyLessons } from "./game-strategy.mjs";
+import { integerPlanningLessons } from "./integer-planning.mjs";
+import { reasoningAndPlanningLessons } from "./reasoning-and-planning-review.mjs";
+import { neuralReviewLessons } from "./neural-review.mjs";
+import { generativeFoundationLessons } from "./generative-foundations.mjs";
+import { normalizingFlowLessons } from "./normalizing-flows.mjs";
+import { finalGenerativeLessons } from "./final-generative-lessons.mjs";
+import { finalOverviewLessons } from "./final-overview-lessons.mjs";
 const probabilityBook = source("Pishro-Nik: Introduction to Probability", "https://www.probabilitycourse.com/");
 const informationBook = source("MacKay: Information Theory, Inference, and Learning Algorithms", "https://www.inference.org.uk/itila/book.html");
 const scipy = (name) => source(`SciPy: ${name}`, `https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.${name}.html`);
@@ -56,6 +64,14 @@ export const lessonAliases = {
 };
 
 export const reviewedLessons = {
+  ...finalGenerativeLessons,
+  ...finalOverviewLessons,
+  ...normalizingFlowLessons,
+  ...generativeFoundationLessons,
+  ...neuralReviewLessons,
+  ...reasoningAndPlanningLessons,
+  ...integerPlanningLessons,
+  ...gameStrategyLessons,
   ...sampledTreeLessons,
   ...planningStructureLessons,
   ...planningFoundationLessons,

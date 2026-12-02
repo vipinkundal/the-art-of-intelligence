@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Counterfactual reasoning asks what would have happened under a different action or condition.",
+  "hook": "The background belongs to the observed unit",
+  "overview": "A structural counterfactual asks what an observed unit would have done under a different intervention. It first uses factual evidence to infer background variables, then replaces the targeted structural equation and propagates the change using those same background variables.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on observations or facts, a candidate rule or model, and a question."
+      "title": "The background belongs to the observed unit",
+      "explanation": "Recover U from the factual pair before switching treatment. A different factual outcome can imply a different U even at the same treatment."
     },
     {
-      "title": "Core rule",
-      "explanation": "Use a causal model to hold relevant background factors fixed, intervene on a variable, and predict the alternate outcome."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It informs explanation and decisions, but answers depend on causal assumptions that observational correlation alone cannot identify."
+      "title": "The equation encodes a causal assumption",
+      "explanation": "The coefficient 2 is stipulated. The three factual pairs are separate cases and do not identify that coefficient from observational data."
     }
   ],
   "process": [
-    "Represent the task using observations or facts, a candidate rule or model, and a question.",
-    "Apply the central rule: Use a causal model to hold relevant background factors fixed, intervene on a variable, and predict the alternate outcome.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It informs explanation and decisions, but answers depend on causal assumptions that observational correlation alone cannot identify."
+    "Infer the background given the observed outcome.",
+    "Set the selected treatment by intervention.",
+    "Compute the outcome with the recovered background."
   ],
   "formulas": [
     {
-      "label": "Counterfactual reasoning rule",
-      "expression": "Y_x(u) = outcome under do(X=x) for unit u",
-      "meaning": "It informs explanation and decisions, but answers depend on causal assumptions that observational correlation alone cannot identify."
+      "label": "Definition and assumptions",
+      "expression": "Y = 2T + U. Recover U = Y − 2T. Under do(T=t), Yₜ = 2t + U.",
+      "meaning": "Treatment is binary. The supplied deterministic structural outcome model has known coefficient 2 and additive background U. The selected factual pair pins down U exactly. The lab evaluates both intervention values for that one unit."
     }
   ],
   "example": {
-    "title": "Counterfactual reasoning in a small case",
-    "setup": "Ask whether a loan would have been approved if income were higher while other causal background remained fixed.",
+    "title": "Undo treatment after an observed outcome",
+    "setup": "Observe T=1 and Y=5.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Use a causal model to hold relevant background factors fixed, intervene on a variable, and predict the alternate outcome.",
-      "Check the outcome against the goal and stated assumptions."
+      "Infer U=5−2=3.",
+      "Set T=0 and retain U=3.",
+      "Evaluate Y=2·0+3."
     ],
-    "result": "The model compares factual and intervened outcomes for the same case assumptions."
+    "result": "The modeled untreated outcome is 3."
   },
   "pitfalls": [
-    "State which variables are held fixed and justify the causal graph.",
-    "Do not present a plausible or statistical conclusion as a deductive certainty.",
-    "Correlation, analogy, and counterfactual causation require different evidence."
+    "Regenerating U changes which unit is being compared.",
+    "An associational regression does not by itself justify the intervention equation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Keep factual evidence, intervention and assumed structural equations visible with the result."
+  ],
   "takeaways": [
-    "Counterfactual reasoning asks what would have happened under a different action or condition.",
-    "Use a causal model to hold relevant background factors fixed, intervene on a variable, and predict the alternate outcome.",
-    "It informs explanation and decisions, but answers depend on causal assumptions that observational correlation alone cannot identify.",
-    "The model compares factual and intervened outcomes for the same case assumptions."
+    "Observing T=1 and Y=5 gives U=3. The same unit would yield Y=3 under T=0.",
+    "Separate model assumptions from evidence about a unit."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Counterfactual reasoning asks what would have happened under a different action or condition.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Counterfactual reasoning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A structural counterfactual asks what an observed unit would have done under a different intervention. It first uses factual evidence to infer background variables, then replaces the targeted structural equation and propagates the change using those same background variables.","Compute a deterministic unit-level counterfactual.","Separate model assumptions from evidence about a unit.","The background belongs to the observed unit","Y = 2T + U. Recover U = Y − 2T. Under do(T=t), Yₜ = 2t + U.","Treatment is binary. The supplied deterministic structural outcome model has known coefficient 2 and additive background U. The selected factual pair pins down U exactly. The lab evaluates both intervention values for that one unit.","Observing T=1 and Y=5 gives U=3. The same unit would yield Y=3 under T=0."]} />

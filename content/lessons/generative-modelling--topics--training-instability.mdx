@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "GAN training instability occurs because generator and discriminator objectives co-adapt during optimization.",
+  "hook": "Updates can rotate and expand together",
+  "overview": "Two-player optimization can rotate around an equilibrium. Gradient descent–ascent need not converge even with exact gradients. This bilinear example isolates interaction between players.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "non-stationary objectives"
+      "title": "Updates can rotate and expand together",
+      "explanation": "The update matrix scales every radius by the same factor, which exceeds one for positive η."
     },
     {
-      "title": "Concept",
-      "explanation": "discriminator balance"
-    },
-    {
-      "title": "Concept",
-      "explanation": "learning-rate ratios"
-    },
-    {
-      "title": "Concept",
-      "explanation": "regularization and normalization"
+      "title": "Game dynamics differ from minimizing a fixed loss",
+      "explanation": "Each player's gradient depends on the other player's current state."
     }
   ],
-  "process": [
-    "If the discriminator becomes too strong, generator gradients can vanish or become unhelpful. If the generator exploits weaknesses too quickly, the discriminator may chase artifacts."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "x′=x−ηy; y′=y+ηx. Simultaneous radius multiplier=√(1+η²).",
+      "meaning": "Minimize xy in x and maximize it in y. Start at (1,0). Compare three simultaneous steps with three alternating steps for η=0.1,0.5,1. Alternating updates use the new x when updating y."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A GAN may oscillate between producing plausible samples and obvious artifacts as the discriminator catches up.",
-    "steps": [],
-    "result": "A GAN may oscillate between producing plausible samples and obvious artifacts as the discriminator catches up."
+    "title": "Take three unit steps",
+    "setup": "Set η=1.",
+    "steps": [
+      "Each simultaneous step multiplies radius by √2.",
+      "Three steps multiply it by 2√2."
+    ],
+    "result": "Distance from the saddle grows despite exact gradient updates."
   },
   "pitfalls": [
-    "Loss curves can be misleading.",
-    "Stability tricks are often dataset- and architecture-dependent."
+    "A smaller step slows this toy's growth but does not remove it.",
+    "Real adversarial training adds nonlinearity, stochasticity and different update schedules."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare update order and optimizer settings on a controlled objective before interpreting training curves."
+  ],
   "takeaways": [
-    "Training instability matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Distance from the saddle grows despite exact gradient updates.",
+    "Game dynamics differ from minimizing a fixed loss"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["GAN training instability occurs because generator and discriminator objectives co-adapt during optimization.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Training instability illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Two-player optimization can rotate around an equilibrium. Gradient descent–ascent need not converge even with exact gradients. This bilinear example isolates interaction between players.","Work through “Take three unit steps”.","Game dynamics differ from minimizing a fixed loss","Updates can rotate and expand together","x′=x−ηy; y′=y+ηx. Simultaneous radius multiplier=√(1+η²).","Minimize xy in x and maximize it in y. Start at (1,0). Compare three simultaneous steps with three alternating steps for η=0.1,0.5,1. Alternating updates use the new x when updating y.","Distance from the saddle grows despite exact gradient updates."]} />

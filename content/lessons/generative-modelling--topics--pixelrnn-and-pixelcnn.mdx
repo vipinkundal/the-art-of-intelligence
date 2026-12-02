@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "PixelRNN and PixelCNN model images by predicting each pixel from previously generated pixels.",
+  "hook": "Ordering defines the factorization",
+  "overview": "PixelRNN and PixelCNN model images as ordered conditional predictions. Recurrent or masked convolutional computation restricts the receptive field to previously generated values, giving a tractable likelihood in the chosen order.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "raster-scan image factorization"
+      "title": "Ordering defines the factorization",
+      "explanation": "The bottom-right prediction can in principle condition on eight earlier pixels. Changing the order changes the conditioning sets."
     },
     {
-      "title": "Concept",
-      "explanation": "masked convolutions"
-    },
-    {
-      "title": "Concept",
-      "explanation": "discrete pixel likelihoods"
-    },
-    {
-      "title": "Concept",
-      "explanation": "slow sampling versus tractable density"
+      "title": "Parallel evaluation can coexist with sequential sampling",
+      "explanation": "An observed image supplies all earlier inputs for a masked forward pass. During sampling, the newly predicted pixel is needed before later conditionals can be completed."
     }
   ],
-  "process": [
-    "PixelRNN uses recurrent dependencies across pixels, while PixelCNN uses masked convolutions so each pixel can only see earlier pixels. Both turn image generation into conditional likelihood estimation."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "P(image)=∏ᵢP(pixelᵢ|pixels earlier in the order).",
+      "meaning": "Use a 3×3 grayscale raster, left to right and top to bottom. Pick the first, center or last pixel. The mask illustrates order visibility, not one specific convolution kernel's support."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A PixelCNN trained on small images predicts the color distribution of the next pixel from the visible upper-left context.",
-    "steps": [],
-    "result": "A PixelCNN trained on small images predicts the color distribution of the next pixel from the visible upper-left context."
+    "title": "Predict the center pixel",
+    "setup": "Choose raster index 5.",
+    "steps": [
+      "All three pixels on the top row are earlier.",
+      "Only the left pixel of the middle row is also earlier."
+    ],
+    "result": "Four pixels are available by order. The current pixel and four future pixels are hidden."
   },
   "pitfalls": [
-    "Pixel-by-pixel sampling is slow.",
-    "The fixed ordering can make global structure hard to coordinate."
+    "A shallow masked convolution can see fewer pixels than the full allowed history.",
+    "RGB subchannel ordering adds constraints absent from this grayscale fixture."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check masks by changing a later pixel and measuring whether early outputs stay fixed."
+  ],
   "takeaways": [
-    "PixelRNN and PixelCNN matters because it makes generation measurable with next-step likelihood and gives builders direct control over sampling order. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Four pixels are available by order. The current pixel and four future pixels are hidden.",
+    "Parallel evaluation can coexist with sequential sampling"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["PixelRNN and PixelCNN model images by predicting each pixel from previously generated pixels.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This PixelRNN and PixelCNN illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["PixelRNN and PixelCNN model images as ordered conditional predictions. Recurrent or masked convolutional computation restricts the receptive field to previously generated values, giving a tractable likelihood in the chosen order.","Reproduce the calculation in “Predict the center pixel”.","Parallel evaluation can coexist with sequential sampling","Ordering defines the factorization","P(image)=∏ᵢP(pixelᵢ|pixels earlier in the order).","Use a 3×3 grayscale raster, left to right and top to bottom. Pick the first, center or last pixel. The mask illustrates order visibility, not one specific convolution kernel's support.","Four pixels are available by order. The current pixel and four future pixels are hidden."]} />

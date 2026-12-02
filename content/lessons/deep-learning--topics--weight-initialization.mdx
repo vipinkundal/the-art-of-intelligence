@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Weight initialization chooses starting parameter distributions that preserve useful signal and gradient scales.",
+  "hook": "The nonlinear layer changes the desired scale",
+  "overview": "Initialization controls signal scale before learning begins. When independent centered inputs and weights meet in a dot product, adding more terms increases the preactivation variance unless the per-weight variance falls.",
   "concepts": [
     {
-      "title": "Fan-in",
-      "explanation": "The number of inputs entering a unit and a key determinant of pre-activation variance."
+      "title": "The nonlinear layer changes the desired scale",
+      "explanation": "He initialization uses a factor of two for a ReLU setting under its simplifying assumptions, accounting for the second moment passed by the positive branch."
     },
     {
-      "title": "Xavier initialization",
-      "explanation": "Balances fan-in and fan-out for roughly symmetric activations such as tanh."
-    },
-    {
-      "title": "He initialization",
-      "explanation": "Uses variance near 2/fan-in to compensate for ReLU discarding negative activations."
+      "title": "A large preactivation does not guarantee a large postactivation",
+      "explanation": "ReLU zeroes the negative part of a centered distribution, changing its second moment before the next layer."
     }
   ],
-  "process": [
-    "Identify the layer shape and activation.",
-    "Select a variance-preserving initialization rule.",
-    "Sample independent weights and initialize biases deliberately.",
-    "Inspect activation and gradient statistics in early passes."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Xavier variance",
-      "expression": "Var(W) approximately 2/(fan_in + fan_out)",
-      "meaning": "balance forward and backward variance"
-    },
-    {
-      "label": "He variance",
-      "expression": "Var(W) approximately 2/fan_in",
-      "meaning": "preserve ReLU activation scale"
+      "label": "Definition and assumptions",
+      "expression": "Var(w·x)=fan-in·Var(w) for independent centered unit-variance inputs.",
+      "meaning": "Compare per-weight variance 0.01, 1/fan-in and 2/fan-in at fan-in 16,32,64. Ignore biases, training dynamics and deviations from independence."
     }
   ],
   "example": {
-    "title": "Initialize a ReLU layer",
-    "setup": "A dense layer has 512 input features.",
+    "title": "Double the fan-in",
+    "setup": "Compare 16 and 32 input terms.",
     "steps": [
-      "Compute 2/512 = 0.00390625.",
-      "The corresponding standard deviation is about 0.0625.",
-      "Sample weights near zero with that scale."
+      "Fixed weight variance 0.01 changes output variance from 0.16 to 0.32.",
+      "Variance 1/fan-in keeps output variance at 1."
     ],
-    "result": "Initial ReLU activations are less likely to vanish or explode across layers."
+    "result": "Fan-in scaling holds the preactivation scale steady under the model assumptions."
   },
   "pitfalls": [
-    "Initializing all weights identically prevents units in the same layer from specializing.",
-    "Variance rules are assumptions, not guarantees, and should be checked in the actual architecture.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "Var(w) and the standard deviation passed to an initializer differ by a square root.",
+    "Correlation between inputs can change the actual preactivation variance."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check the tensor layout used by the library to compute fan-in and inspect activation statistics after initialization."
+  ],
   "takeaways": [
-    "Weight initialization chooses starting parameter distributions that preserve useful signal and gradient scales.",
-    "Variance is chosen from fan-in, fan-out, and the activation so repeated layers approximately preserve second moments.",
-    "Initialization can decide whether a deep model begins in a trainable regime, especially before normalization compensates for scale.",
-    "Initializing all weights identically prevents units in the same layer from specializing."
+    "Fan-in scaling holds the preactivation scale steady under the model assumptions.",
+    "The nonlinear layer changes the desired scale"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Weight initialization chooses starting parameter distributions that preserve useful signal and gradient scales.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Weight initialization illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Initialization controls signal scale before learning begins. When independent centered inputs and weights meet in a dot product, adding more terms increases the preactivation variance unless the per-weight variance falls.","Reproduce the calculation in “Double the fan-in”.","The nonlinear layer changes the desired scale","The nonlinear layer changes the desired scale","Var(w·x)=fan-in·Var(w) for independent centered unit-variance inputs.","Compare per-weight variance 0.01, 1/fan-in and 2/fan-in at fan-in 16,32,64. Ignore biases, training dynamics and deviations from independence.","Fan-in scaling holds the preactivation scale steady under the model assumptions."]} />

@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Classifier-free guidance steers generation by mixing conditional and unconditional model predictions.",
+  "hook": "Weight one gives the conditional prediction",
+  "overview": "Classifier-free guidance combines conditional and unconditional predictions. Training can provide both modes by randomly dropping the condition. Sampling uses their difference to steer toward the supplied condition.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "conditioning dropout"
+      "title": "Weight one gives the conditional prediction",
+      "explanation": "With this convention, weight zero returns u and weight one returns c."
     },
     {
-      "title": "Concept",
-      "explanation": "unconditional branch"
-    },
-    {
-      "title": "Concept",
-      "explanation": "guidance scale"
-    },
-    {
-      "title": "Concept",
-      "explanation": "prompt adherence versus diversity"
+      "title": "Weight above one extrapolates",
+      "explanation": "The result moves beyond c in the direction from u to c."
     }
   ],
-  "process": [
-    "The model is trained with conditioning randomly dropped. At inference, unconditional and conditional predictions are combined with a guidance scale."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "guided = u + w(c−u).",
+      "meaning": "Use unconditional u=−0.5 and conditional c=0.25 in a shared prediction parameterization. Test w=0,1,3."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A text-to-image model uses classifier-free guidance to make generated images follow a prompt more closely.",
-    "steps": [],
-    "result": "A text-to-image model uses classifier-free guidance to make generated images follow a prompt more closely."
+    "title": "Compute the extrapolation",
+    "setup": "Set w=3.",
+    "steps": [
+      "The difference c−u is 0.75.",
+      "Add 3×0.75 to −0.5."
+    ],
+    "result": "The guided value is 1.75."
   },
   "pitfalls": [
-    "Too much guidance causes oversaturation or artifacts.",
-    "Guidance changes the effective sampling distribution."
+    "Some APIs define the scale relative to c and shift the neutral point.",
+    "Strong guidance can reduce variety or distort samples."
   ],
-  "implementation": [],
+  "implementation": [
+    "Log the scale formula and how the unconditional conditioning input is constructed."
+  ],
   "takeaways": [
-    "Classifier-free guidance matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The guided value is 1.75.",
+    "Weight above one extrapolates"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Classifier-free guidance steers generation by mixing conditional and unconditional model predictions.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Classifier-free guidance illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Classifier-free guidance combines conditional and unconditional predictions. Training can provide both modes by randomly dropping the condition. Sampling uses their difference to steer toward the supplied condition.","Work through “Compute the extrapolation”.","Weight above one extrapolates","Weight one gives the conditional prediction","guided = u + w(c−u).","Use unconditional u=−0.5 and conditional c=0.25 in a shared prediction parameterization. Test w=0,1,3.","The guided value is 1.75."]} />

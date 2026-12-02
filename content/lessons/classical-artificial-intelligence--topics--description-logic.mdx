@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Description logics represent concepts, roles, individuals, and structured class restrictions.",
+  "hook": "Membership requires a witness of the requested type",
+  "overview": "Description logics represent classes, relationships and individuals with model-theoretic semantics. In a particular interpretation, an object belongs to an existential restriction when it has at least one related object in the required class.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "Membership requires a witness of the requested type",
+      "explanation": "An Article neighbor alone fails the Book restriction in this complete interpretation. Having both neighbors does satisfy it."
     },
     {
-      "title": "Core rule",
-      "explanation": "Build a terminology of class definitions and assertions, then perform subsumption, consistency, and instance reasoning."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "They balance expressive ontology modelling with decidable inference; different DL families have different complexity."
+      "title": "Interpretation checking differs from entailment",
+      "explanation": "The lab evaluates one declared interpretation. Entailment asks whether a statement holds in every interpretation of an ontology."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Build a terminology of class definitions and assertions, then perform subsumption, consistency, and instance reasoning.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: They balance expressive ontology modelling with decidable inference; different DL families have different complexity."
+    "Select the role successors of the individual.",
+    "Check each successor against the filler class.",
+    "Accept the restriction once a witness exists."
   ],
   "formulas": [
     {
-      "label": "Description logic rule",
-      "expression": "Parent subseteq Person and exists hasChild.Person",
-      "meaning": "They balance expressive ontology modelling with decidable inference; different DL families have different complexity."
+      "label": "Definition and assumptions",
+      "expression": "x ∈ (∃hasItem.Book)ᴵ iff some Bookᴵ member b satisfies (x,b) ∈ hasItemᴵ.",
+      "meaning": "The finite domain has an owner, a Book b and an Article a. The selected interpretation supplies the complete hasItem relation, with no links, an Article link alone, or links to both objects."
     }
   ],
   "example": {
-    "title": "Description logic in a small case",
-    "setup": "Define Surgeon as Doctor and exists performs.Surgery.",
+    "title": "An owner with two item links",
+    "setup": "Select the Book and Article case.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Build a terminology of class definitions and assertions, then perform subsumption, consistency, and instance reasoning.",
-      "Check the outcome against the goal and stated assumptions."
+      "Follow hasItem to a and b.",
+      "Only b belongs to Book.",
+      "The existence of b suffices."
     ],
-    "result": "A reasoner can infer that every surgeon is a doctor and classify matching individuals."
+    "result": "The owner satisfies ∃hasItem.Book."
   },
   "pitfalls": [
-    "Adding expressive constructors can sharply increase reasoning cost.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "Existential restrictions do not constrain every neighbor.",
+    "Missing assertions in a partial ontology cannot be treated as a complete interpretation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Keep class expressions separate from asserted instance facts and document the reasoning profile."
+  ],
   "takeaways": [
-    "Description logics represent concepts, roles, individuals, and structured class restrictions.",
-    "Build a terminology of class definitions and assertions, then perform subsumption, consistency, and instance reasoning.",
-    "They balance expressive ontology modelling with decidable inference; different DL families have different complexity.",
-    "A reasoner can infer that every surgeon is a doctor and classify matching individuals."
+    "The Book link supplies a witness. In an open-world knowledge base, a missing Book link alone does not establish that no such witness exists.",
+    "Distinguish truth in one model from ontology entailment."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Description logics represent concepts, roles, individuals, and structured class restrictions.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Description logic illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Description logics represent classes, relationships and individuals with model-theoretic semantics. In a particular interpretation, an object belongs to an existential restriction when it has at least one related object in the required class.","Evaluate an existential class expression.","Distinguish truth in one model from ontology entailment.","Membership requires a witness of the requested type","x ∈ (∃hasItem.Book)ᴵ iff some Bookᴵ member b satisfies (x,b) ∈ hasItemᴵ.","The finite domain has an owner, a Book b and an Article a. The selected interpretation supplies the complete hasItem relation, with no links, an Article link alone, or links to both objects.","The Book link supplies a witness. In an open-world knowledge base, a missing Book link alone does not establish that no such witness exists."]} />

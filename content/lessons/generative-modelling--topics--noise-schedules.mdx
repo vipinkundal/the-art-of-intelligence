@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Noise schedules choose how much noise is added at each diffusion timestep.",
+  "hook": "Per-step and cumulative noise differ",
+  "overview": "A noise schedule sets how strongly each forward step corrupts the signal. In a DDPM, the cumulative product of signal-retention factors determines the marginal signal and noise coefficients.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "beta schedules"
+      "title": "Per-step and cumulative noise differ",
+      "explanation": "The third step adds noise to a state already corrupted by the first two steps."
     },
     {
-      "title": "Concept",
-      "explanation": "signal-to-noise ratio"
-    },
-    {
-      "title": "Concept",
-      "explanation": "cosine schedule"
-    },
-    {
-      "title": "Concept",
-      "explanation": "training-sampling mismatch"
+      "title": "Coefficient and variance are distinct",
+      "explanation": "The Gaussian noise multiplier is the square root of the variance fraction."
     }
   ],
-  "process": [
-    "A beta or alpha schedule defines the variance added over time. Schedules shape signal-to-noise ratio and influence training stability, sample quality, and step allocation."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "ᾱ_t=∏(1−β_i). Noise variance coefficient=1−ᾱ_t.",
+      "meaning": "Set β₁=0.1, β₂=0.2, β₃=0.3 and compare their cumulative products."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A cosine schedule preserves signal longer than a simple linear schedule and can improve image diffusion quality.",
-    "steps": [],
-    "result": "A cosine schedule preserves signal longer than a simple linear schedule and can improve image diffusion quality."
+    "title": "Compute step three",
+    "setup": "Multiply the three retention factors.",
+    "steps": [
+      "0.9×0.8×0.7=0.504.",
+      "Subtract from one to obtain 0.496."
+    ],
+    "result": "The marginal noise variance coefficient is 0.496."
   },
   "pitfalls": [
-    "Bad schedules waste timesteps or create very difficult denoising regions.",
-    "Schedule changes can require sampler and loss adjustments."
+    "Do not add β values as a replacement for the retention product.",
+    "Different schedules can share an endpoint and distribute difficulty differently across times."
   ],
-  "implementation": [],
+  "implementation": [
+    "Plot log signal-to-noise ratio across time and record the endpoints."
+  ],
   "takeaways": [
-    "Noise schedules matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The marginal noise variance coefficient is 0.496.",
+    "Coefficient and variance are distinct"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Noise schedules choose how much noise is added at each diffusion timestep.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Noise schedules illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A noise schedule sets how strongly each forward step corrupts the signal. In a DDPM, the cumulative product of signal-retention factors determines the marginal signal and noise coefficients.","Work through “Compute step three”.","Coefficient and variance are distinct","Per-step and cumulative noise differ","ᾱ_t=∏(1−β_i). Noise variance coefficient=1−ᾱ_t.","Set β₁=0.1, β₂=0.2, β₃=0.3 and compare their cumulative products.","The marginal noise variance coefficient is 0.496."]} />

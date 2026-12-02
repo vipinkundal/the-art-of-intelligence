@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Induction generalizes patterns from observed cases to unobserved cases or broader rules.",
+  "hook": "Fit does not resolve an unseen case",
+  "overview": "Inductive learning infers a general predictor from examples. Multiple rules can fit the available examples and disagree on an unseen case. A hypothesis class and a preference among candidate rules supply the bias that makes generalization possible.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on observations or facts, a candidate rule or model, and a question."
+      "title": "Fit does not resolve an unseen case",
+      "explanation": "With two observations, the data have never shown x=0. The candidate rules y and x∧y make different predictions there."
     },
     {
-      "title": "Core rule",
-      "explanation": "Summarize evidence, estimate a regularity, and evaluate how well it predicts new data."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "Its conclusions are defeasible and depend on sampling, bias, noise, and the assumed stability of the process."
+      "title": "Conflicting labels force error for these deterministic rules",
+      "explanation": "The third label repeats the first input with the opposite target, so every deterministic rule makes at least one training error."
     }
   ],
   "process": [
-    "Represent the task using observations or facts, a candidate rule or model, and a question.",
-    "Apply the central rule: Summarize evidence, estimate a regularity, and evaluate how well it predicts new data.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: Its conclusions are defeasible and depend on sampling, bias, noise, and the assumed stability of the process."
+    "Declare candidate rules and a loss.",
+    "Measure each rule against the observed labels.",
+    "Evaluate a chosen rule on new evidence or state the remaining ambiguity."
   ],
   "formulas": [
     {
-      "label": "Induction rule",
-      "expression": "observations -> probable generalization",
-      "meaning": "Its conclusions are defeasible and depend on sampling, bias, noise, and the assumed stability of the process."
+      "label": "Definition and assumptions",
+      "expression": "Training error count(h) = Σ 1[h(xᵢ) ≠ yᵢ].",
+      "meaning": "Inputs are bits x,y. Candidate predictions are x, y and x∧y. Add labeled rows (1,1)→1, (1,0)→0 and (1,1)→0 in order. The table also predicts the unobserved input (0,1)."
     }
   ],
   "example": {
-    "title": "Induction in a small case",
-    "setup": "Observe many tested components from a production process and estimate their failure rate.",
+    "title": "Two perfect fits disagree",
+    "setup": "Use the first two rows.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Summarize evidence, estimate a regularity, and evaluate how well it predicts new data.",
-      "Check the outcome against the goal and stated assumptions."
+      "x predicts 1 on (1,0) and makes an error.",
+      "y and x∧y fit both rows.",
+      "On (0,1), y predicts 1 while x∧y predicts 0."
     ],
-    "result": "The rule supports a probabilistic forecast, not certainty about the next component."
+    "result": "Training agreement alone does not determine the new prediction."
   },
   "pitfalls": [
-    "A biased sample can make a stable-looking generalization fail in deployment.",
-    "Do not present a plausible or statistical conclusion as a deductive certainty.",
-    "Correlation, analogy, and counterfactual causation require different evidence."
+    "Selecting among rules using the held-out answer leaks evaluation data.",
+    "Repeated conflicting data may come from noise or missing features."
   ],
-  "implementation": [],
+  "implementation": [
+    "Track hypothesis selection and evaluation data separately."
+  ],
   "takeaways": [
-    "Induction generalizes patterns from observed cases to unobserved cases or broader rules.",
-    "Summarize evidence, estimate a regularity, and evaluate how well it predicts new data.",
-    "Its conclusions are defeasible and depend on sampling, bias, noise, and the assumed stability of the process.",
-    "The rule supports a probabilistic forecast, not certainty about the next component."
+    "After two labels, y and x∧y tie on training error while disagreeing on the held-out input.",
+    "Explain the need for inductive bias or additional data."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Induction generalizes patterns from observed cases to unobserved cases or broader rules.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Induction illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Inductive learning infers a general predictor from examples. Multiple rules can fit the available examples and disagree on an unseen case. A hypothesis class and a preference among candidate rules supply the bias that makes generalization possible.","Compute candidate training errors.","Explain the need for inductive bias or additional data.","Fit does not resolve an unseen case","Training error count(h) = Σ 1[h(xᵢ) ≠ yᵢ].","Inputs are bits x,y. Candidate predictions are x, y and x∧y. Add labeled rows (1,1)→1, (1,0)→0 and (1,1)→0 in order. The table also predicts the unobserved input (0,1).","After two labels, y and x∧y tie on training error while disagreeing on the held-out input."]} />

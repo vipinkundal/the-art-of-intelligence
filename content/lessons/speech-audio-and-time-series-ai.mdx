@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Speech, audio, and time-series AI combine signal processing, sequence modelling, forecasting, recognition, generation, and source separation.",
+  "hook": "Frame and hop measure different things",
+  "overview": "Audio and time-series models work with ordered observations and a sampling convention. Frame-based features summarize a time span at periodic offsets. A fixed duration maps to a different number of samples when the rate changes.",
   "concepts": [
     {
-      "title": "Study",
-      "explanation": "Sampling theory : Explains how often to measure a continuous signal so important frequencies are preserved."
+      "title": "Frame and hop measure different things",
+      "explanation": "The frame defines the support of one feature calculation. The hop sets the distance between starts."
     },
     {
-      "title": "Study",
-      "explanation": "Fourier transform : Converts a signal from time view into frequency components."
-    },
-    {
-      "title": "Study",
-      "explanation": "Fast Fourier transform : Computes Fourier transforms efficiently for practical signal processing."
-    },
-    {
-      "title": "Study",
-      "explanation": "Short-time Fourier transform : Applies Fourier analysis over sliding windows to show how frequencies change over time."
-    },
-    {
-      "title": "Study",
-      "explanation": "Spectrograms : Visualize time, frequency, and intensity in one representation."
-    },
-    {
-      "title": "Speech algorithms and architectures",
-      "explanation": "HMM-GMM speech recognition : A classical ASR approach that combines hidden state sequences with Gaussian acoustic models."
-    },
-    {
-      "title": "Speech algorithms and architectures",
-      "explanation": "Connectionist temporal classification : Trains sequence models without exact frame-level alignments between audio and text."
-    },
-    {
-      "title": "Speech algorithms and architectures",
-      "explanation": "RNN Transducer : Predicts output tokens while jointly modelling acoustic time steps and generated text history."
+      "title": "A sample count needs a sample rate to mean time",
+      "explanation": "Keeping the same sample count after resampling changes the physical span."
     }
   ],
-  "process": [
-    "Sampling theory : Explains how often to measure a continuous signal so important frequencies are preserved.",
-    "Fourier transform : Converts a signal from time view into frequency components.",
-    "Fast Fourier transform : Computes Fourier transforms efficiently for practical signal processing.",
-    "Short-time Fourier transform : Applies Fourier analysis over sliding windows to show how frequencies change over time.",
-    "Spectrograms : Visualize time, frequency, and intensity in one representation."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "samples=seconds×sample rate.",
+      "meaning": "Use a 20 ms frame and 10 ms hop. Compare sample rates 8,16,48 kHz."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Speech, Audio And Time-Series AI example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Compute sizes at 16 kHz",
+    "setup": "Convert milliseconds to seconds.",
+    "steps": [
+      "0.02×16,000=320 samples per frame.",
+      "0.01×16,000=160 samples per hop."
+    ],
+    "result": "Adjacent frames overlap by 160 samples in this setup."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "An STFT's FFT length can differ from its analysis window length.",
+    "Centered windows can look into future samples and affect streaming latency."
+  ],
+  "implementation": [
+    "Record rate, window, hop, FFT size and padding convention with audio features."
+  ],
   "takeaways": [
-    "Speech, audio, and time-series AI combine signal processing, sequence modelling, forecasting, recognition, generation, and source separation.",
-    "You should be able to explain how signals become spectral features, how classical forecasting differs from neural sequence forecasting, and how modern speech systems combine acoustic representations, alignment, decoding, and generation."
+    "Adjacent frames overlap by 160 samples in this setup.",
+    "A sample count needs a sample rate to mean time"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Speech, audio, and time-series AI combine signal processing, sequence modelling, forecasting, recognition, generation, and source separation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Speech, Audio And Time-Series AI illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Audio and time-series models work with ordered observations and a sampling convention. Frame-based features summarize a time span at periodic offsets. A fixed duration maps to a different number of samples when the rate changes.","Work through “Compute sizes at 16 kHz”.","A sample count needs a sample rate to mean time","Frame and hop measure different things","samples=seconds×sample rate.","Use a 20 ms frame and 10 ms hop. Compare sample rates 8,16,48 kHz.","Adjacent frames overlap by 160 samples in this setup."]} />

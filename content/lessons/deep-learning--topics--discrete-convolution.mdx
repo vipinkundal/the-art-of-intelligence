@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Discrete convolution combines a signal with a shifted, flipped kernel to produce a local weighted response.",
+  "hook": "Reversal is spatial",
+  "overview": "Mathematical convolution reverses the kernel relative to an aligned correlation window. This difference matters for fixed signal-processing filters and can be absorbed into the learned weights when training a layer from scratch.",
   "concepts": [
     {
-      "title": "Kernel",
-      "explanation": "A small learned or designed array of local weights."
+      "title": "Reversal is spatial",
+      "explanation": "For a two-dimensional kernel flip both spatial axes, keeping the input and output channel roles fixed."
     },
     {
-      "title": "Sliding window",
-      "explanation": "The kernel is aligned with successive neighborhoods of the input."
-    },
-    {
-      "title": "Parameter sharing",
-      "explanation": "One kernel detects the same pattern regardless of position."
+      "title": "Index conventions affect reported offsets",
+      "explanation": "The browser indexes the common valid windows by their first input sample. Full signal-processing convolution can report these values at shifted indices."
     }
   ],
-  "process": [
-    "Choose the kernel and boundary convention.",
-    "Flip the kernel along its spatial axes for true convolution.",
-    "Align it with one input neighborhood and take an elementwise weighted sum.",
-    "Repeat at all valid output positions and for every output channel."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "One-dimensional convolution",
-      "expression": "y[i] = sum_k x[i-k] w[k]",
-      "meaning": "combine shifted input samples with a flipped kernel"
-    },
-    {
-      "label": "Output size",
-      "expression": "floor((N + 2P - D(K-1) - 1)/S) + 1",
-      "meaning": "compute one spatial output dimension"
+      "label": "Definition and assumptions",
+      "expression": "Valid convolution equals valid correlation with reverse(k).",
+      "meaning": "Use x=[1,3,2,0] and k=[1,−1]. Both calculations use the same valid two-sample windows and index them by their start."
     }
   ],
   "example": {
-    "title": "Detect a change",
-    "setup": "Convolve x=(1,2,5) with difference kernel w=(1,-1) using a valid convention.",
+    "title": "Read opposite responses",
+    "setup": "Use the first window [1,3].",
     "steps": [
-      "Flip the kernel according to the selected definition.",
-      "Compute each two-value local weighted sum.",
-      "Interpret a large magnitude as a local change."
+      "Correlation gives 1−3=−2.",
+      "Convolution with the reversed kernel gives −1+3=2."
     ],
-    "result": "The operation highlights transitions rather than absolute signal level."
+    "result": "The responses have opposite signs for this antisymmetric kernel."
   },
   "pitfalls": [
-    "Deep-learning libraries usually implement cross-correlation while naming it convolution.",
-    "Kernel orientation, padding, stride, and channel layout must be stated to reproduce a result.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Symmetric kernels hide the distinction.",
+    "The full convolution includes partial overlaps that the valid comparison omits."
   ],
-  "implementation": [],
+  "implementation": [
+    "Document orientation and boundary rules when importing fixed filters."
+  ],
   "takeaways": [
-    "Discrete convolution combines a signal with a shifted, flipped kernel to produce a local weighted response.",
-    "At each output position, multiply overlapping input and kernel values and sum them; mathematical convolution flips the kernel before sliding.",
-    "Convolution provides the mathematical basis for local feature extraction in images, audio, time series, and scientific grids.",
-    "Deep-learning libraries usually implement cross-correlation while naming it convolution."
+    "The responses have opposite signs for this antisymmetric kernel.",
+    "Reversal is spatial"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Discrete convolution combines a signal with a shifted, flipped kernel to produce a local weighted response.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Discrete convolution illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Mathematical convolution reverses the kernel relative to an aligned correlation window. This difference matters for fixed signal-processing filters and can be absorbed into the learned weights when training a layer from scratch.","Reproduce the calculation in “Read opposite responses”.","Reversal is spatial","Reversal is spatial","Valid convolution equals valid correlation with reverse(k).","Use x=[1,3,2,0] and k=[1,−1]. Both calculations use the same valid two-sample windows and index them by their start.","The responses have opposite signs for this antisymmetric kernel."]} />

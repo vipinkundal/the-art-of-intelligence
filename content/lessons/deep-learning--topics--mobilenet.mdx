@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "MobileNet families use efficient convolutional blocks designed for low-latency and resource-constrained deployment.",
+  "hook": "Width and resolution change different costs",
+  "overview": "MobileNetV1 used depthwise-separable convolution to lower compute. A width multiplier changes channel counts and affects depthwise and pointwise parameter costs at different rates.",
   "concepts": [
     {
-      "title": "Width multiplier",
-      "explanation": "Scales channel counts to trade accuracy for compute and memory."
+      "title": "Width and resolution change different costs",
+      "explanation": "Width changes channel combinations. Input resolution changes the number of spatial positions visited."
     },
     {
-      "title": "Inverted residual",
-      "explanation": "Expands channels, applies depthwise filtering, then projects back to a narrow representation."
-    },
-    {
-      "title": "Linear bottleneck",
-      "explanation": "Avoids destroying information with an activation in the narrow projected space."
+      "title": "The total is a mixed scaling law",
+      "explanation": "Adding a linear term to a quadratic term means halving width does not quarter the full block's parameter count."
     }
   ],
-  "process": [
-    "Choose device latency, memory, and power targets.",
-    "Select a MobileNet family, width, and input resolution.",
-    "Build repeated efficient blocks with supported operators.",
-    "Measure end-to-end latency on the actual target hardware."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Depthwise-separable cost ratio",
-      "expression": "1/C_out + 1/K^2",
-      "meaning": "approximate cost relative to standard convolution for large maps"
+      "label": "Definition and assumptions",
+      "expression": "Weights=9αI+α²IO for a 3×3 multiplier-one block.",
+      "meaning": "Baseline inputs 32 and outputs 64. Set α=¼,½,1, all giving integral widths. Ignore bias."
     }
   ],
   "example": {
-    "title": "Build an inverted residual block",
-    "setup": "Input has 24 channels and expansion factor 6.",
+    "title": "Halve both channel counts",
+    "setup": "Use α=½.",
     "steps": [
-      "Expand to 144 channels with a 1x1 convolution.",
-      "Apply a 3x3 depthwise convolution.",
-      "Project to the required output width with a linear 1x1 layer."
+      "Depthwise has 9·16=144 weights.",
+      "Pointwise has 16·32=512."
     ],
-    "result": "Most spatial work occurs channelwise, reducing cost while retaining a rich expanded computation."
+    "result": "Pointwise weights fall to a quarter of baseline while depthwise weights halve."
   },
   "pitfalls": [
-    "The smallest theoretical model is not always fastest on a specific accelerator.",
-    "Overly narrow multipliers can create severe information bottlenecks and accuracy loss.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "Real channel rounding and device kernels can change measured savings.",
+    "A MobileNetV1 width calculation cannot be applied unchanged to an inverted residual block."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect the actual channel configuration and benchmark inference on target hardware."
+  ],
   "takeaways": [
-    "MobileNet families use efficient convolutional blocks designed for low-latency and resource-constrained deployment.",
-    "Depthwise separable or inverted residual blocks perform cheap spatial filtering and targeted pointwise channel projection.",
-    "MobileNet enables vision on phones, embedded systems, browsers, and real-time applications with constrained power.",
-    "The smallest theoretical model is not always fastest on a specific accelerator."
+    "Pointwise weights fall to a quarter of baseline while depthwise weights halve.",
+    "Width and resolution change different costs"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["MobileNet families use efficient convolutional blocks designed for low-latency and resource-constrained deployment.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This MobileNet illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["MobileNetV1 used depthwise-separable convolution to lower compute. A width multiplier changes channel counts and affects depthwise and pointwise parameter costs at different rates.","Reproduce the calculation in “Halve both channel counts”.","Width and resolution change different costs","Width and resolution change different costs","Weights=9αI+α²IO for a 3×3 multiplier-one block.","Baseline inputs 32 and outputs 64. Set α=¼,½,1, all giving integral widths. Ignore bias.","Pointwise weights fall to a quarter of baseline while depthwise weights halve."]} />

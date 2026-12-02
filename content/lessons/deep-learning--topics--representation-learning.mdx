@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Representation learning lets a model discover internal features that make useful structure easier to predict or generate.",
+  "hook": "The objective defines what should stay distinct",
+  "overview": "A learned representation changes the features used to compare or predict from inputs. It can preserve distinctions relevant to one task and suppress variation that another task needs.",
   "concepts": [
     {
-      "title": "Embedding",
-      "explanation": "A vector representation whose geometry can encode similarity, category, or context."
+      "title": "The objective defines what should stay distinct",
+      "explanation": "If the task depends on y, dropping y can destroy necessary signal. If y is nuisance variation, the same collapse may help."
     },
     {
-      "title": "Invariance",
-      "explanation": "Desired changes in the input leave the representation stable."
-    },
-    {
-      "title": "Equivariance",
-      "explanation": "Structured input changes produce predictable changes in the representation."
+      "title": "Projection changes distance ordering",
+      "explanation": "The y projection collapses A and C, reversing which pair is indistinguishable under the x projection."
     }
   ],
-  "process": [
-    "Choose an encoder suited to the input modality.",
-    "Train it with supervised, self-supervised, contrastive, or generative objectives.",
-    "Inspect or evaluate the learned representation on held-out tasks.",
-    "Fine-tune or freeze it for downstream use."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Encoder",
-      "expression": "h = f_theta(x)",
-      "meaning": "map raw input into a learned feature space"
-    },
-    {
-      "label": "Contrastive score",
-      "expression": "sim(h_i, h_j) / tau",
-      "meaning": "compare representations with a temperature-scaled similarity"
+      "label": "Definition and assumptions",
+      "expression": "d(a,b)=|f(a)−f(b)| for scalar encodings.",
+      "meaning": "Use A=(0,0), B=(0,2), C=(1,0). Compare projections to x, y and x+y. The projections are supplied to isolate geometry."
     }
   ],
   "example": {
-    "title": "Learn image embeddings",
-    "setup": "Train two augmented views of the same image to have nearby embeddings.",
+    "title": "Two different points collapse",
+    "setup": "Keep only x.",
     "steps": [
-      "Create two label-preserving views.",
-      "Encode both views with a shared network.",
-      "Pull their embeddings together while separating unrelated images."
+      "A and B both encode as zero.",
+      "C encodes as one."
     ],
-    "result": "The encoder learns features useful beyond the exact augmentation pair."
+    "result": "The representation erases the A–B distinction while retaining A–C."
   },
   "pitfalls": [
-    "A representation can encode shortcuts, bias, or private information along with useful features.",
-    "Visualizing embeddings does not by itself prove semantic quality or causal structure.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "Probe accuracy can reveal available information without proving how the downstream model uses it.",
+    "A distance comparison only has meaning under the chosen metric and feature scaling."
   ],
-  "implementation": [],
+  "implementation": [
+    "Evaluate representation geometry and task performance on controlled variations."
+  ],
   "takeaways": [
-    "Representation learning lets a model discover internal features that make useful structure easier to predict or generate.",
-    "An encoder transforms raw input into embeddings, and objectives reward representations that retain task-relevant information while discarding nuisance variation.",
-    "Modern AI systems reuse pretrained representations for retrieval, transfer learning, multimodal alignment, clustering, and low-data adaptation.",
-    "A representation can encode shortcuts, bias, or private information along with useful features."
+    "The representation erases the A–B distinction while retaining A–C.",
+    "The objective defines what should stay distinct"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Representation learning lets a model discover internal features that make useful structure easier to predict or generate.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Representation learning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A learned representation changes the features used to compare or predict from inputs. It can preserve distinctions relevant to one task and suppress variation that another task needs.","Reproduce the calculation in “Two different points collapse”.","The objective defines what should stay distinct","The objective defines what should stay distinct","d(a,b)=|f(a)−f(b)| for scalar encodings.","Use A=(0,0), B=(0,2), C=(1,0). Compare projections to x, y and x+y. The projections are supplied to isolate geometry.","The representation erases the A–B distinction while retaining A–C."]} />

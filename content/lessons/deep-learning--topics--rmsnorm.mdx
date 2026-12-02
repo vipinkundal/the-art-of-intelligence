@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "RMSNorm rescales a hidden vector by its root mean square without subtracting its mean.",
+  "hook": "RMS contains variance and squared mean",
+  "overview": "RMSNorm rescales a vector by its root mean square and typically applies learned per-feature gains. The standard operation retains the mean component because it contains no subtraction of the mean.",
   "concepts": [
     {
-      "title": "Root mean square",
-      "explanation": "The square root of the average squared feature value measures vector scale."
+      "title": "RMS contains variance and squared mean",
+      "explanation": "Adding an offset changes RMS even when centered variance stays fixed. Centered LayerNorm cancels this shared offset."
     },
     {
-      "title": "No centering",
-      "explanation": "The coordinate mean is not subtracted, reducing computation and preserving mean information."
-    },
-    {
-      "title": "Learned gain",
-      "explanation": "A trainable featurewise multiplier restores representational flexibility."
+      "title": "RMS scaling is sensitive to a uniform shift",
+      "explanation": "A positive shift raises the scale if it increases the mean square. Both the numerator and denominator can then change."
     }
   ],
-  "process": [
-    "Square every hidden coordinate.",
-    "Average the squares and add epsilon.",
-    "Divide the vector by the resulting root mean square.",
-    "Multiply by the learned gain vector."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "RMSNorm",
-      "expression": "RMSNorm(h) = gamma * h / sqrt(mean(h^2)+epsilon)",
-      "meaning": "control hidden-vector magnitude without centering"
+      "label": "Definition and assumptions",
+      "expression": "zᵢ=xᵢ/√(mean(x²)+ε).",
+      "meaning": "Normalize [−1,0,1]+offset for offsets 0,2,4. Compare with LayerNorm over the same features. Scale is one, bias zero where applicable, ε=10⁻⁵."
     }
   ],
   "example": {
-    "title": "Rescale a two-value state",
-    "setup": "Let h=(3,4) and gamma=(1,1).",
+    "title": "A shift survives RMS scaling",
+    "setup": "Set offset 2, obtaining [1,2,3].",
     "steps": [
-      "Average squares: (9+16)/2=12.5.",
-      "The RMS is sqrt(12.5), about 3.536.",
-      "Divide each coordinate by 3.536."
+      "RMS scaling divides the first feature by √(14/3+ε).",
+      "LayerNorm instead divides the centered −1 by √(2/3+ε)."
     ],
-    "result": "The normalized state is approximately (0.849,1.131)."
+    "result": "The first outputs differ in sign and the RMS output still has a positive mean."
   },
   "pitfalls": [
-    "RMSNorm does not remove a large shared feature offset.",
-    "Implementation details such as epsilon placement and precision can affect numerical behavior.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "Replacing LayerNorm with RMSNorm changes the function even if learned gains agree.",
+    "Near zero, epsilon contributes materially to the scale."
   ],
-  "implementation": [],
+  "implementation": [
+    "Keep epsilon and axes consistent when matching checkpoints or comparing numerical kernels."
+  ],
   "takeaways": [
-    "RMSNorm rescales a hidden vector by its root mean square without subtracting its mean.",
-    "Compute the mean squared coordinate value, take its stabilized square root, divide, and apply a learned gain.",
-    "RMSNorm is widely used in large language models because it is simple, efficient, and often provides sufficient scale stabilization.",
-    "RMSNorm does not remove a large shared feature offset."
+    "The first outputs differ in sign and the RMS output still has a positive mean.",
+    "RMS contains variance and squared mean"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["RMSNorm rescales a hidden vector by its root mean square without subtracting its mean.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This RMSNorm illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["RMSNorm rescales a vector by its root mean square and typically applies learned per-feature gains. The standard operation retains the mean component because it contains no subtraction of the mean.","Reproduce the calculation in “A shift survives RMS scaling”.","RMS contains variance and squared mean","RMS contains variance and squared mean","zᵢ=xᵢ/√(mean(x²)+ε).","Normalize [−1,0,1]+offset for offsets 0,2,4. Compare with LayerNorm over the same features. Scale is one, bias zero where applicable, ε=10⁻⁵.","The first outputs differ in sign and the RMS output still has a positive mean."]} />

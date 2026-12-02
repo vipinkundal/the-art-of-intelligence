@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A computational graph represents a calculation as values connected by primitive operations and dependencies.",
+  "hook": "Fan-out in the forward pass becomes addition backward",
+  "overview": "A computational graph represents intermediate values and their dependencies. When one input feeds two downstream operations, the derivative with respect to that input adds the contributions from both paths.",
   "concepts": [
     {
-      "title": "Leaf value",
-      "explanation": "An input or trainable parameter supplied to the computation."
+      "title": "Fan-out in the forward pass becomes addition backward",
+      "explanation": "The same x influences both branches. Losing one contribution would treat the reused value as if it were independent."
     },
     {
-      "title": "Operation node",
-      "explanation": "A differentiable primitive such as addition, multiplication, matrix multiplication, or activation."
-    },
-    {
-      "title": "Gradient accumulation",
-      "explanation": "When a value influences the loss through several paths, all path contributions are summed."
+      "title": "Topological order follows dependencies",
+      "explanation": "A reverse sweep visits an operation after receiving the adjoints from its consumers."
     }
   ],
-  "process": [
-    "Create nodes for inputs and parameters.",
-    "Run operations in dependency order and save needed intermediate values.",
-    "Start the loss gradient at one.",
-    "Traverse backward, applying local derivative rules and accumulating gradients."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Chain rule on a path",
-      "expression": "dL/dx = dL/dy * dy/dx",
-      "meaning": "combine an upstream gradient with a local derivative"
-    },
-    {
-      "label": "Multiple paths",
-      "expression": "dL/dx = sum_k dL/dy_k * dy_k/dx",
-      "meaning": "add every downstream contribution"
+      "label": "Definition and assumptions",
+      "expression": "f(x)=x²+3x. df/dx=2x+3.",
+      "meaning": "The square and linear branches share a scalar input and meet at a sum. Evaluate x=1,2,3. The chart shows derivative contributions rather than branch outputs."
     }
   ],
   "example": {
-    "title": "Differentiate a reused value",
-    "setup": "Let y=x*x and L=y+y.",
+    "title": "Two paths produce seven",
+    "setup": "Set x=2.",
     "steps": [
-      "The forward pass gives y=x squared and L=2y.",
-      "Both additions send a gradient of one to y, so dL/dy=2.",
-      "The multiplication contributes dy/dx=2x."
+      "The square branch contributes 2x=4.",
+      "The linear branch contributes 3. Add them at x."
     ],
-    "result": "The accumulated gradient is dL/dx=4x."
+    "result": "The derivative is 7."
   },
   "pitfalls": [
-    "Forgetting that a value is reused can hide additional gradient paths.",
-    "Saving every intermediate tensor can exhaust memory during backpropagation.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "A detached tensor deliberately removes the dependence represented by its incoming graph edges.",
+    "Replacing a reused input with an independently chosen copy changes the differentiation problem."
   ],
-  "implementation": [],
+  "implementation": [
+    "Name intermediate values and track shared inputs when drawing or inspecting an autodiff graph."
+  ],
   "takeaways": [
-    "A computational graph represents a calculation as values connected by primitive operations and dependencies.",
-    "Nodes store values or operations, directed edges record data dependencies, and a reverse traversal accumulates gradient contributions.",
-    "Frameworks such as PyTorch and JAX use graph-like traces to automate gradients, compile kernels, schedule devices, and optimize memory.",
-    "Forgetting that a value is reused can hide additional gradient paths."
+    "The derivative is 7.",
+    "Fan-out in the forward pass becomes addition backward"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A computational graph represents a calculation as values connected by primitive operations and dependencies.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Computational graphs illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A computational graph represents intermediate values and their dependencies. When one input feeds two downstream operations, the derivative with respect to that input adds the contributions from both paths.","Reproduce the calculation in “Two paths produce seven”.","Fan-out in the forward pass becomes addition backward","Fan-out in the forward pass becomes addition backward","f(x)=x²+3x. df/dx=2x+3.","The square and linear branches share a scalar input and meet at a sum. Evaluate x=1,2,3. The chart shows derivative contributions rather than branch outputs.","The derivative is 7."]} />

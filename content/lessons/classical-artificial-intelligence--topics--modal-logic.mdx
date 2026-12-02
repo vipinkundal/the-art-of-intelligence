@@ -1,57 +1,50 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Modal logic qualifies statements with modes such as necessity, possibility, knowledge, belief, or obligation.",
+  "hook": "Accessibility controls the quantifier domain",
+  "overview": "Modal logic evaluates necessity and possibility relative to an accessibility relation. In normal Kripke semantics, necessity holds when every accessible world satisfies the proposition. Possibility holds when at least one does.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "Accessibility controls the quantifier domain",
+      "explanation": "Even though v remains a world where p fails, removing the edge from w to v removes that counterexample to □p at w."
     },
     {
-      "title": "Core rule",
-      "explanation": "Evaluate formulas across possible worlds connected by an accessibility relation."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It supports reasoning about agents and alternatives, but axioms about accessibility must match the intended modality."
+      "title": "Frame assumptions change valid principles",
+      "explanation": "Reflexivity would require w to access itself. A frame with a dead-end world is allowed in K, and its Box result follows the ordinary rule for an empty universal quantifier."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Evaluate formulas across possible worlds connected by an accessibility relation.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It supports reasoning about agents and alternatives, but axioms about accessibility must match the intended modality."
+    "Identify the evaluation world.",
+    "List its accessible worlds and truth values.",
+    "Check universal and existential conditions separately."
   ],
   "formulas": [
     {
-      "label": "Modal logic rule",
-      "expression": "Box P = necessary P; Diamond P = possible P",
-      "meaning": "It supports reasoning about agents and alternatives, but axioms about accessibility must match the intended modality."
+      "label": "Definition and assumptions",
+      "expression": "□p(w) iff every R-successor satisfies p. ◇p(w) iff some R-successor satisfies p.",
+      "meaning": "At u, p is true. At v, p is false. Evaluate at w with both successors, u alone or none. The frame need not be reflexive or serial. The lab reports □p and ◇p for w only."
     }
   ],
   "example": {
-    "title": "Modal logic in a small case",
-    "setup": "Represent that an agent knows a key is in one of two rooms but not which one.",
+    "title": "One witness and one counterexample",
+    "setup": "Make u and v accessible from w.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Evaluate formulas across possible worlds connected by an accessibility relation.",
-      "Check the outcome against the goal and stated assumptions."
+      "u witnesses ◇p.",
+      "v refutes □p."
     ],
-    "result": "Epistemic accessibility distinguishes the actual world from worlds the agent considers possible."
+    "result": "p is possible at w and fails to be necessary there."
   },
   "pitfalls": [
-    "Do not assume belief is truthful or knowledge is introspective without selecting corresponding axioms.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "Possibility does not report a numerical probability.",
+    "Do not assume accessibility is reflexive unless declared."
   ],
-  "implementation": [],
+  "implementation": [
+    "Keep the graph of accessibility distinct from the truth assignment at each world."
+  ],
   "takeaways": [
-    "Modal logic qualifies statements with modes such as necessity, possibility, knowledge, belief, or obligation.",
-    "Evaluate formulas across possible worlds connected by an accessibility relation.",
-    "It supports reasoning about agents and alternatives, but axioms about accessibility must match the intended modality.",
-    "Epistemic accessibility distinguishes the actual world from worlds the agent considers possible."
+    "Removing the false successor turns necessity true. With no successors, necessity is vacuous and possibility is false.",
+    "Explain why accessibility assumptions matter."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Modal logic qualifies statements with modes such as necessity, possibility, knowledge, belief, or obligation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Modal logic illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Modal logic evaluates necessity and possibility relative to an accessibility relation. In normal Kripke semantics, necessity holds when every accessible world satisfies the proposition. Possibility holds when at least one does.","Evaluate Box and Diamond from a finite frame.","Explain why accessibility assumptions matter.","Accessibility controls the quantifier domain","□p(w) iff every R-successor satisfies p. ◇p(w) iff some R-successor satisfies p.","At u, p is true. At v, p is false. Evaluate at w with both successors, u alone or none. The frame need not be reflexive or serial. The lab reports □p and ◇p for w only.","Removing the false successor turns necessity true. With no successors, necessity is vacuous and possibility is false."]} />

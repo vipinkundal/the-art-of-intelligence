@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A modern AI practitioner must understand the system around the model: distributed training, efficient inference, deployment pipelines, monitoring, rollback, data and prompt versioning, and operational reliability.",
+  "hook": "Fixed costs become smaller per item",
+  "overview": "Serving infrastructure allocates memory and compute, routes requests, and schedules work. Batching can amortize overhead, but it can also increase queueing or total time for a request under load.",
   "concepts": [
     {
-      "title": "24.1 Training systems",
-      "explanation": "Modern large-model courses explicitly include FLOPs, memory, arithmetic intensity, GPUs, custom kernels, distributed training, and scaling analysis."
+      "title": "Fixed costs become smaller per item",
+      "explanation": "A four-item batch costs 70 ms total, but its throughput is greater than a one-item batch's."
     },
     {
-      "title": "24.1 Training systems",
-      "explanation": "Data parallelism : Replicates the model across workers while each worker processes different batches."
-    },
-    {
-      "title": "24.1 Training systems",
-      "explanation": "Distributed data parallel : Synchronizes gradients across replicas, commonly through all-reduce communication."
-    },
-    {
-      "title": "24.1 Training systems",
-      "explanation": "Fully sharded data parallel : Shards parameters, gradients, and optimizer states across workers to reduce per-device memory."
-    },
-    {
-      "title": "24.1 Training systems",
-      "explanation": "ZeRO : Partitions optimizer states, gradients, and parameters across data-parallel ranks."
-    },
-    {
-      "title": "24.2 Efficient inference",
-      "explanation": "Continuous batching : Dynamically packs requests into batches as they arrive and finish."
-    },
-    {
-      "title": "24.2 Efficient inference",
-      "explanation": "Dynamic batching : Groups requests within a short window to improve hardware utilization."
-    },
-    {
-      "title": "24.2 Efficient inference",
-      "explanation": "KV caching : Stores key-value tensors from prior tokens to avoid recomputing attention history."
+      "title": "Throughput and user latency are separate metrics",
+      "explanation": "Waiting to assemble a batch adds time that is absent from this simple service model."
     }
   ],
-  "process": [
-    "Modern large-model courses explicitly include FLOPs, memory, arithmetic intensity, GPUs, custom kernels, distributed training, and scaling analysis.",
-    "Data parallelism : Replicates the model across workers while each worker processes different batches.",
-    "Distributed data parallel : Synchronizes gradients across replicas, commonly through all-reduce communication.",
-    "Fully sharded data parallel : Shards parameters, gradients, and optimizer states across workers to reduce per-device memory.",
-    "ZeRO : Partitions optimizer states, gradients, and parameters across data-parallel ranks."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Throughput = batch size / service seconds.",
+      "meaning": "A toy executor needs 30 ms fixed plus 10 ms per item. Compare batches of 1,2,4. Measure from batch start, excluding queueing."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "AI Systems And Infrastructure example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Compare batch one with batch four",
+    "setup": "Apply the service formula.",
+    "steps": [
+      "One item takes 40 ms, or 25 items/s.",
+      "Four items take 70 ms, or about 57 items/s."
+    ],
+    "result": "Higher throughput can coexist with a longer service interval."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Peak throughput may breach latency targets.",
+    "Batch capacity depends on the workload and its memory footprint."
+  ],
+  "implementation": [
+    "Measure throughput and latency percentiles together at representative arrival rates."
+  ],
   "takeaways": [
-    "A modern AI practitioner must understand the system around the model: distributed training, efficient inference, deployment pipelines, monitoring, rollback, data and prompt versioning, and operational reliability.",
-    "You should be able to explain major training parallelism strategies, key collective communication patterns, inference caching and batching methods, quantization and compilation concepts, performance metrics, deployment strategies, versioning needs, monitoring workflows, and incident-management practices for AI systems."
+    "Higher throughput can coexist with a longer service interval.",
+    "Throughput and user latency are separate metrics"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A modern AI practitioner must understand the system around the model: distributed training, efficient inference, deployment pipelines, monitoring, rollback, data and prompt versioning, and operational reliability.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This AI Systems And Infrastructure illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Serving infrastructure allocates memory and compute, routes requests, and schedules work. Batching can amortize overhead, but it can also increase queueing or total time for a request under load.","Work through “Compare batch one with batch four”.","Throughput and user latency are separate metrics","Fixed costs become smaller per item","Throughput = batch size / service seconds.","A toy executor needs 30 ms fixed plus 10 ms per item. Compare batches of 1,2,4. Measure from batch start, excluding queueing.","Higher throughput can coexist with a longer service interval."]} />

@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Dropout randomly masks activations during training and rescales the surviving paths.",
+  "hook": "The scaling convention determines inference behavior",
+  "overview": "Inverted dropout randomly zeros activations at training time. Survivors are divided by the keep probability, preserving the conditional expectation given the input. Standard evaluation disables the mask.",
   "concepts": [
     {
-      "title": "Drop probability",
-      "explanation": "The chance that an activation is set to zero during one training pass."
+      "title": "The scaling convention determines inference behavior",
+      "explanation": "In inverted dropout scaling happens during training. At evaluation the unmasked value has the same conditional mean."
     },
     {
-      "title": "Inverted scaling",
-      "explanation": "Kept values are divided by the keep probability to preserve their expectation."
-    },
-    {
-      "title": "Evaluation mode",
-      "explanation": "Dropout is disabled for deterministic inference using the complete network."
+      "title": "Masking changes the training objective",
+      "explanation": "Although the mask preserves the activation's mean, downstream nonlinearities generally respond differently to a random input and its mean."
     }
   ],
-  "process": [
-    "Choose a drop probability p.",
-    "Sample an independent or structured mask during training.",
-    "Zero dropped units and scale retained units by 1/(1-p).",
-    "Disable masking at evaluation time."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Inverted dropout",
-      "expression": "y = m * x / (1-p), m ~ Bernoulli(1-p)",
-      "meaning": "preserve expected activation while randomly masking paths"
+      "label": "Definition and assumptions",
+      "expression": "Y=Mx/q, M∼Bernoulli(q). E[Y]=x. Var[Y]=x²(1−q)/q.",
+      "meaning": "Use a fixed activation x=3 and keep probabilities 1, 0.75 and 0.5. The calculation averages over the mask and does not sample it."
     }
   ],
   "example": {
-    "title": "Apply dropout",
-    "setup": "Let x=(2,4), p=0.5, and sampled mask m=(1,0).",
+    "title": "Half the units survive in expectation",
+    "setup": "Set q=0.5.",
     "steps": [
-      "Keep the first coordinate and drop the second.",
-      "Divide the kept value by 0.5.",
-      "Return the masked, rescaled vector."
+      "The output is either zero or six.",
+      "Their equal probabilities give mean 3 and variance 9."
     ],
-    "result": "The training output is (4,0), whose expectation over masks equals x."
+    "result": "Mean preservation coexists with substantially noisier individual training examples."
   },
   "pitfalls": [
-    "Leaving dropout enabled during ordinary inference makes outputs stochastic and mis-scaled for expected evaluation.",
-    "High dropout can destroy too much signal or interact poorly with normalization.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "Leaving ordinary dropout active accidentally at evaluation makes predictions stochastic.",
+    "The variance formula assumes one Bernoulli mask for the displayed scalar."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check whether your API asks for drop probability or keep probability before setting it."
+  ],
   "takeaways": [
-    "Dropout randomly masks activations during training and rescales the surviving paths.",
-    "A Bernoulli mask is sampled during training; inverted dropout divides kept activations by the keep probability so evaluation needs no rescaling.",
-    "Dropout can reduce co-adaptation and overfitting in dense networks, attention blocks, and prediction heads.",
-    "Leaving dropout enabled during ordinary inference makes outputs stochastic and mis-scaled for expected evaluation."
+    "Mean preservation coexists with substantially noisier individual training examples.",
+    "The scaling convention determines inference behavior"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Dropout randomly masks activations during training and rescales the surviving paths.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Dropout illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Inverted dropout randomly zeros activations at training time. Survivors are divided by the keep probability, preserving the conditional expectation given the input. Standard evaluation disables the mask.","Reproduce the calculation in “Half the units survive in expectation”.","The scaling convention determines inference behavior","The scaling convention determines inference behavior","Y=Mx/q, M∼Bernoulli(q). E[Y]=x. Var[Y]=x²(1−q)/q.","Use a fixed activation x=3 and keep probabilities 1, 0.75 and 0.5. The calculation averages over the mask and does not sample it.","Mean preservation coexists with substantially noisier individual training examples."]} />

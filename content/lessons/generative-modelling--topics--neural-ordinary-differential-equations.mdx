@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Neural ODEs represent transformations as continuous dynamics parameterized by neural networks.",
+  "hook": "One field defines many trajectories",
+  "overview": "A neural ODE parameterizes the derivative of a state with a neural network. An initial-value solver produces the endpoint. The vector field is the model and numerical steps approximate its continuous dynamics.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "ODE state dynamics"
+      "title": "One field defines many trajectories",
+      "explanation": "The initial value chooses a path through the common derivative rule."
     },
     {
-      "title": "Concept",
-      "explanation": "adjoint method"
-    },
-    {
-      "title": "Concept",
-      "explanation": "solver tolerances"
-    },
-    {
-      "title": "Concept",
-      "explanation": "continuous-depth networks"
+      "title": "Solver steps are not independent trainable layers",
+      "explanation": "Numerical integration can use more or fewer field evaluations without adding model parameters."
     }
   ],
-  "process": [
-    "An ODE solver integrates dx/dt = f_theta(x,t) from a start time to an end time. Generative flows use this to move samples through continuous transformations."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "dx/dt=−x. x(t)=x(0)e⁻ᵗ.",
+      "meaning": "Replace the neural field with a fixed linear surrogate. Start at 1,2 or 3, integrate to time one analytically and compare initial derivatives."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A neural ODE can define the continuous transformation used by a flow-matching sampler.",
-    "steps": [],
-    "result": "A neural ODE can define the continuous transformation used by a flow-matching sampler."
+    "title": "Start at two",
+    "setup": "Set x(0)=2.",
+    "steps": [
+      "The initial derivative is −2.",
+      "The endpoint is 2/e≈0.736."
+    ],
+    "result": "The trajectory slows as its state approaches zero."
   },
   "pitfalls": [
-    "Solver choices affect speed and accuracy.",
-    "Stiff dynamics can be difficult to integrate reliably."
+    "A complex field can be difficult to integrate accurately.",
+    "An adjoint calculation and a discretized backward graph can have different numerical behavior."
   ],
-  "implementation": [],
+  "implementation": [
+    "Record solver, tolerances and field-evaluation counts when comparing models."
+  ],
   "takeaways": [
-    "Neural ordinary differential equations matters because it connects diffusion-style generation with continuous flows, ODE solvers, and fast deterministic sampling. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The trajectory slows as its state approaches zero.",
+    "Solver steps are not independent trainable layers"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Neural ODEs represent transformations as continuous dynamics parameterized by neural networks.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Neural ordinary differential equations illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A neural ODE parameterizes the derivative of a state with a neural network. An initial-value solver produces the endpoint. The vector field is the model and numerical steps approximate its continuous dynamics.","Work through “Start at two”.","Solver steps are not independent trainable layers","One field defines many trajectories","dx/dt=−x. x(t)=x(0)e⁻ᵗ.","Replace the neural field with a fixed linear surrogate. Start at 1,2 or 3, integrate to time one analytically and compare initial derivatives.","The trajectory slows as its state approaches zero."]} />

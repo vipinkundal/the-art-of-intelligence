@@ -1,57 +1,60 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Integer programming optimizes a linear objective with decision variables restricted to integers.",
+  "hook": "A fractional plan can give a useful upper bound. The legal plans sit at the lattice points.",
+  "overview": "An integer linear program optimizes a linear objective over whole-number decisions constrained by linear inequalities. Dropping integrality gives a linear programming (LP) relaxation with a larger feasible region. For maximization, its optimum bounds the value of any legal integer plan from above.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on variables, domains, constraints, and sometimes an objective."
+      "title": "Only marked lattice points are legal plans",
+      "explanation": "The shaded triangle enforces the budget and nonnegativity. Integrality admits only the plotted grid points inside or on that triangle. The line between two legal points usually contains fractional decisions."
     },
     {
-      "title": "Core rule",
-      "explanation": "Use linear constraints and branch-and-bound or cutting planes to exclude fractional relaxations."
+      "title": "The relaxation quantifies what remains possible",
+      "explanation": "A batch earns 7/4 per capacity unit, above the pack's 5/3. With both variables continuous, allocating everything to batches attains the upper bound 7C/4. At C=6, the 10.5 bound leaves an absolute gap of 0.5 from the integer optimum."
     },
     {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It models discrete choices exactly and can prove optimality, but worst-case complexity is high."
+      "title": "An integer solution needs a feasibility check",
+      "explanation": "At C=6, nearest rounding yields two batches using eight units. Rounding down yields a legal plan of value seven, below the two-pack plan of value ten. Tight constraints or extra variables can make independent rounding even less reliable."
+    },
+    {
+      "title": "Enumeration works when the domain is small",
+      "explanation": "For each integer batch count, take the largest whole number of packs that fits the remaining capacity. In larger models, branch-and-bound uses relaxation bounds to avoid enumerating entire regions."
     }
   ],
   "process": [
-    "Represent the task using variables, domains, constraints, and sometimes an objective.",
-    "Apply the central rule: Use linear constraints and branch-and-bound or cutting planes to exclude fractional relaxations.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It models discrete choices exactly and can prove optimality, but worst-case complexity is high."
+    "Choose variable domains that match how quantities are purchased or deployed.",
+    "Solve or bound the continuous relaxation.",
+    "Check integer feasibility and compare legal plans until you can justify the chosen objective value."
   ],
   "formulas": [
     {
-      "label": "Integer programming rule",
-      "expression": "min c^T x subject to Ax <= b, x in Z^n",
-      "meaning": "It models discrete choices exactly and can prove optimality, but worst-case complexity is high."
+      "label": "Definition and assumptions",
+      "expression": "Maximize 7x + 5y subject to 4x + 3y ≤ C and x,y ∈ {0,1,2,…}.",
+      "meaning": "A batch x uses four capacity units and returns seven profit units. A pack y uses three and returns five. Both are indivisible. Capacity is an integer from 4 to 12. There are no other costs or constraints. The lab compares the exact LP corner, rounds its batch count to the nearest integer with ties up, and enumerates the whole-number choices."
     }
   ],
   "example": {
-    "title": "Integer programming in a small case",
-    "setup": "Choose integer numbers of trucks to meet capacity at minimum cost.",
+    "title": "Capacity six exposes two rounding failures",
+    "setup": "A batch needs four units and a pack needs three.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Use linear constraints and branch-and-bound or cutting planes to exclude fractional relaxations.",
-      "Check the outcome against the goal and stated assumptions."
+      "The relaxation spends all six units on 1.5 batches, for profit 10.5.",
+      "With zero batches, two packs earn 10. With one batch, the two leftover units cannot fit a pack and profit is 7.",
+      "Two batches would cost eight units and exceed capacity."
     ],
-    "result": "The solver returns a feasible fleet count and an optimality gap or proof."
+    "result": "Choose zero batches and two packs. The best integer profit is 10."
   },
   "pitfalls": [
-    "Scale coefficients carefully; poor numerical conditioning weakens solver reliability.",
-    "A weak model can make an easy real problem hard for the solver.",
-    "Feasibility, optimality, and proof of infeasibility are distinct outcomes."
+    "An LP upper bound does not give an implementable schedule unless its optimizer also satisfies every integer domain.",
+    "A rounded feasible LP plan can still be worse than another feasible integer plan."
   ],
-  "implementation": [],
+  "implementation": [
+    "Keep the capacity and payoff units attached to the input data, and verify both integrality and constraint residuals on the returned plan.",
+    "If solving stops early, report the feasible incumbent and the solver's valid remaining bound separately."
+  ],
   "takeaways": [
-    "Integer programming optimizes a linear objective with decision variables restricted to integers.",
-    "Use linear constraints and branch-and-bound or cutting planes to exclude fractional relaxations.",
-    "It models discrete choices exactly and can prove optimality, but worst-case complexity is high.",
-    "The solver returns a feasible fleet count and an optimality gap or proof."
+    "At C=6 the LP uses 1.5 batches. Rounding to two exceeds capacity and rounding down to one leaves profit on the table. Two packs earn 10 and are optimal.",
+    "Use a relaxation bound to interpret the quality of a feasible maximization plan."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Integer programming optimizes a linear objective with decision variables restricted to integers.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Integer programming illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An integer linear program optimizes a linear objective over whole-number decisions constrained by linear inequalities. Dropping integrality gives a linear programming (LP) relaxation with a larger feasible region. For maximization, its optimum bounds the value of any legal integer plan from above.","Read an integer feasible set from a lattice plot.","Use a relaxation bound to interpret the quality of a feasible maximization plan.","A fractional plan can give a useful upper bound. The legal plans sit at the lattice points.","Maximize 7x + 5y subject to 4x + 3y ≤ C and x,y ∈ {0,1,2,…}.","A batch x uses four capacity units and returns seven profit units. A pack y uses three and returns five. Both are indivisible. Capacity is an integer from 4 to 12. There are no other costs or constraints. The lab compares the exact LP corner, rounds its batch count to the nearest integer with ties up, and enumerates the whole-number choices.","At C=6 the LP uses 1.5 batches. Rounding to two exceeds capacity and rounding down to one leaves profit on the table. Two packs earn 10 and are optimal."]} />

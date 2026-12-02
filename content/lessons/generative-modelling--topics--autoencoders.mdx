@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Autoencoders learn to compress data into latent codes and reconstruct the original input.",
+  "hook": "The code records position along the selected line",
+  "overview": "An autoencoder maps an input to a code and decodes it back into the input space. A reconstruction objective measures what information survives. A bottleneck or a suitable regularizer can make copying the input difficult and encourage useful structure.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "encoder-decoder structure"
+      "title": "The code records position along the selected line",
+      "explanation": "The decoder places its output back on that line. The perpendicular component is lost."
     },
     {
-      "title": "Concept",
-      "explanation": "bottleneck representations"
-    },
-    {
-      "title": "Concept",
-      "explanation": "reconstruction loss"
-    },
-    {
-      "title": "Concept",
-      "explanation": "undercomplete versus overcomplete autoencoders"
+      "title": "A single point cannot select a useful training subspace",
+      "explanation": "Training this tied linear model on a dataset would choose a direction that balances its observations. A direction aligned to one point may reconstruct others poorly."
     }
   ],
-  "process": [
-    "An encoder maps input to a latent representation, and a decoder maps that representation back to the input space. Reconstruction loss trains both parts together."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "z=uᵀx. x̂=zu. L=‖x−x̂‖² for unit vector u.",
+      "meaning": "Use x=(3,1) and a tied linear encoder and decoder. Choose a unit direction at 0°, 45° or 90°. There is one latent coordinate and no training."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "An image autoencoder can compress handwritten digits into a small vector and reconstruct each digit from that vector.",
-    "steps": [],
-    "result": "An image autoencoder can compress handwritten digits into a small vector and reconstruct each digit from that vector."
+    "title": "Project onto the diagonal",
+    "setup": "Choose 45°.",
+    "steps": [
+      "The code is (3+1)/√2.",
+      "Decode to (2,2). The squared residual is 1²+1²=2."
+    ],
+    "result": "Directions with the same latent dimension can yield different reconstruction errors."
   },
   "pitfalls": [
-    "A powerful autoencoder can copy inputs without learning useful structure.",
-    "Good reconstruction does not automatically mean good generation."
+    "An unrestricted model can learn a near-identity map without useful features.",
+    "A deterministic autoencoder needs an additional code distribution or sampling policy to generate new examples."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report reconstruction and downstream evaluation separately."
+  ],
   "takeaways": [
-    "Autoencoders matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Directions with the same latent dimension can yield different reconstruction errors.",
+    "A single point cannot select a useful training subspace"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Autoencoders learn to compress data into latent codes and reconstruct the original input.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Autoencoders illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An autoencoder maps an input to a code and decodes it back into the input space. A reconstruction objective measures what information survives. A bottleneck or a suitable regularizer can make copying the input difficult and encourage useful structure.","Reproduce the calculation in “Project onto the diagonal”.","A single point cannot select a useful training subspace","The code records position along the selected line","z=uᵀx. x̂=zu. L=‖x−x̂‖² for unit vector u.","Use x=(3,1) and a tied linear encoder and decoder. Choose a unit direction at 0°, 45° or 90°. There is one latent coordinate and no training.","Directions with the same latent dimension can yield different reconstruction errors."]} />

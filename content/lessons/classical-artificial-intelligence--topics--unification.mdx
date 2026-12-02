@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Unification finds substitutions that make symbolic expressions identical.",
+  "hook": "Repeated variables share one substitution",
+  "overview": "Unification finds substitutions making symbolic terms structurally identical. A most general unifier leaves variables free wherever equality does not constrain them. A finite-term unifier must reject assignments that would place a variable inside its own value.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "Repeated variables share one substitution",
+      "explanation": "Once X becomes a in the first argument, the second argument must use a too."
     },
     {
-      "title": "Core rule",
-      "explanation": "Recursively match function symbols and arguments while binding variables consistently and performing an occurs check."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "A most-general unifier preserves maximum flexibility; some expression pairs have no unifier."
+      "title": "An occurs check protects finite terms",
+      "explanation": "Binding X to f(X) would require an infinite expansion. Some Prolog systems support cyclic rational trees under ordinary unification, which changes the term model."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Recursively match function symbols and arguments while binding variables consistently and performing an occurs check.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: A most-general unifier preserves maximum flexibility; some expression pairs have no unifier."
+    "Decompose matching function or predicate heads.",
+    "Apply new bindings to pending equations.",
+    "Reject symbol mismatches and cycles in the finite-term model."
   ],
   "formulas": [
     {
-      "label": "Unification rule",
-      "expression": "unify(P(x,a), P(b,y)) = {x/b, y/a}",
-      "meaning": "A most-general unifier preserves maximum flexibility; some expression pairs have no unifier."
+      "label": "Definition and assumptions",
+      "expression": "Find θ with θ(s)=θ(t). Reject X=t when X occurs properly inside t.",
+      "meaning": "Compare p(X,X) with p(a,a) or p(a,b), or compare p(X) with p(f(X)). a and b are distinct constants. The lab decomposes each equal predicate head and propagates its one possible variable binding."
     }
   ],
   "example": {
-    "title": "Unification in a small case",
-    "setup": "Match parent(x,Alice) with parent(Bob,y).",
+    "title": "A repeated variable exposes a disagreement",
+    "setup": "Compare p(X,X) with p(a,b).",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Recursively match function symbols and arguments while binding variables consistently and performing an occurs check.",
-      "Check the outcome against the goal and stated assumptions."
+      "The first equation binds X to a.",
+      "The second becomes a=b.",
+      "Distinct constants cannot unify."
     ],
-    "result": "The substitution x=Bob and y=Alice makes both expressions identical."
+    "result": "No substitution satisfies both equations."
   },
   "pitfalls": [
-    "Applying substitutions inconsistently across remaining equations produces unsound matches.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "Changing a binding for a later occurrence violates substitution consistency.",
+    "Failure of finite-term unification can differ from behavior in a rational-tree system."
   ],
-  "implementation": [],
+  "implementation": [
+    "Represent variables by scoped IDs and choose an explicit occurs-check policy."
+  ],
   "takeaways": [
-    "Unification finds substitutions that make symbolic expressions identical.",
-    "Recursively match function symbols and arguments while binding variables consistently and performing an occurs check.",
-    "A most-general unifier preserves maximum flexibility; some expression pairs have no unifier.",
-    "The substitution x=Bob and y=Alice makes both expressions identical."
+    "The first pair has MGU {X↦a}. The second disagrees on a repeated variable. The third fails the occurs check.",
+    "Identify a symbol mismatch and an occurs-check failure."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Unification finds substitutions that make symbolic expressions identical.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Unification illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Unification finds substitutions making symbolic terms structurally identical. A most general unifier leaves variables free wherever equality does not constrain them. A finite-term unifier must reject assignments that would place a variable inside its own value.","Propagate a substitution across arguments.","Identify a symbol mismatch and an occurs-check failure.","Repeated variables share one substitution","Find θ with θ(s)=θ(t). Reject X=t when X occurs properly inside t.","Compare p(X,X) with p(a,a) or p(a,b), or compare p(X) with p(f(X)). a and b are distinct constants. The lab decomposes each equal predicate head and propagates its one possible variable binding.","The first pair has MGU {X↦a}. The second disagrees on a repeated variable. The third fails the occurs check."]} />

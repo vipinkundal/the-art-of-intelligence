@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A unit's receptive field is the region of the original input that can influence that unit.",
+  "hook": "Theoretical reach is a geometry calculation",
+  "overview": "A theoretical receptive field gives the input extent that could affect one output. A layer's stride also changes input-space spacing between adjacent outputs, which determines how much the following layer can expand the field.",
   "concepts": [
     {
-      "title": "Theoretical receptive field",
-      "explanation": "All input positions connected to an output by the architecture."
+      "title": "Theoretical reach is a geometry calculation",
+      "explanation": "Measured sensitivity can concentrate in only part of the theoretical field."
     },
     {
-      "title": "Effective receptive field",
-      "explanation": "The subset that has substantial practical influence, often concentrated near the center."
-    },
-    {
-      "title": "Jump",
-      "explanation": "The distance in input coordinates between neighboring units at a layer."
+      "title": "Spacing and extent are separate",
+      "explanation": "A layer can enlarge the input region influencing one output while keeping output positions at the same spacing."
     }
   ],
-  "process": [
-    "Start at an output unit with receptive field one and jump one.",
-    "For each earlier layer, add (K-1) times the current jump to the field size.",
-    "Multiply the jump by the layer stride.",
-    "Include dilation through the effective kernel size."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Receptive-field update",
-      "expression": "r_l = r_(l-1) + (K_l-1) j_(l-1)",
-      "meaning": "expand the field by the new kernel span"
-    },
-    {
-      "label": "Jump update",
-      "expression": "j_l = j_(l-1) S_l",
-      "meaning": "track spacing in original input coordinates"
+      "label": "Definition and assumptions",
+      "expression": "r′=r+(k−1)j. j′=j·s.",
+      "meaning": "Start with field 1 and spacing 1. Three width-three, undilated layers use strides 2,1,2. Consider an interior position."
     }
   ],
   "example": {
-    "title": "Stack two three-by-three convolutions",
-    "setup": "Both layers have stride 1 and no dilation.",
+    "title": "Add the second layer",
+    "setup": "Inspect layer two.",
     "steps": [
-      "The first layer sees a 3-by-3 region.",
-      "The second adds two input positions on each span through the first layer's unit spacing.",
-      "No stride changes the jump."
+      "Layer one gives r=3 and j=2.",
+      "Layer two adds 2·2=4, giving field 7 while spacing remains 2."
     ],
-    "result": "A second-layer unit has a 5-by-5 theoretical receptive field."
+    "result": "A stride affects the expansion of layers that follow."
   },
   "pitfalls": [
-    "Theoretical connectivity does not mean every input position has equal influence.",
-    "Ignoring stride and dilation gives incorrect receptive-field calculations.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Boundary padding can put some of the nominal field outside the original image.",
+    "A bounding span does not imply that every coordinate in it has a path to the output."
   ],
-  "implementation": [],
+  "implementation": [
+    "Propagate field, spacing and feature centers together in an architecture audit."
+  ],
   "takeaways": [
-    "A unit's receptive field is the region of the original input that can influence that unit.",
-    "Track each layer's receptive-field span and jump between adjacent units back through the stack.",
-    "Receptive fields determine whether a feature can use enough context for objects, long audio patterns, or dense predictions.",
-    "Theoretical connectivity does not mean every input position has equal influence."
+    "A stride affects the expansion of layers that follow.",
+    "Theoretical reach is a geometry calculation"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A unit's receptive field is the region of the original input that can influence that unit.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Receptive fields illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A theoretical receptive field gives the input extent that could affect one output. A layer's stride also changes input-space spacing between adjacent outputs, which determines how much the following layer can expand the field.","Reproduce the calculation in “Add the second layer”.","Theoretical reach is a geometry calculation","Theoretical reach is a geometry calculation","r′=r+(k−1)j. j′=j·s.","Start with field 1 and spacing 1. Three width-three, undilated layers use strides 2,1,2. Consider an interior position.","A stride affects the expansion of layers that follow."]} />

@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Batch normalization standardizes activations with mini-batch statistics and learns a new scale and offset.",
+  "hook": "Training examples are coupled through statistics",
+  "overview": "Batch normalization standardizes activations using statistics along the batch and, for common convolutional forms, spatial axes for each channel. Training uses current-batch statistics, while typical inference configurations use stored estimates.",
   "concepts": [
     {
-      "title": "Batch statistics",
-      "explanation": "Mean and variance are estimated across examples, often separately for each channel."
+      "title": "Training examples are coupled through statistics",
+      "explanation": "Changing the second value changes the first value's centering and normalization. The chosen batches happen to offset both changes nearly perfectly."
     },
     {
-      "title": "Running statistics",
-      "explanation": "Moving averages provide deterministic normalization during evaluation."
-    },
-    {
-      "title": "Learned affine parameters",
-      "explanation": "Gamma and beta restore useful scale and shift after standardization."
+      "title": "A constant channel relies on epsilon",
+      "explanation": "With zero batch variance the centered outputs vanish. Epsilon stabilizes the denominator and affine offsets can still shift the result."
     }
   ],
-  "process": [
-    "Compute per-feature batch mean and variance.",
-    "Normalize with epsilon for numerical safety.",
-    "Apply learned gamma and beta.",
-    "Update running statistics and use them in evaluation mode."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "BatchNorm",
-      "expression": "y = gamma * (x - mu_B)/sqrt(var_B + epsilon) + beta",
-      "meaning": "normalize with mini-batch statistics"
+      "label": "Definition and assumptions",
+      "expression": "z=(x−μbatch)/√(variancebatch+ε).",
+      "meaning": "Use one channel with batch [0,2], [0,4] or [0,8]. The lab uses population variance in the training formula, ε=10⁻⁵, scale one and offset zero."
     }
   ],
   "example": {
-    "title": "Normalize one feature",
-    "setup": "A batch feature contains (1,3), with mean 2 and variance 1.",
+    "title": "Normalize the first value",
+    "setup": "Use [0,4].",
     "steps": [
-      "Subtract 2 to obtain (-1,1).",
-      "Divide by sqrt(1+epsilon).",
-      "Apply the learned gain and bias."
+      "The mean is 2 and centered first value is −2.",
+      "Divide by √(4+ε), producing about −1."
     ],
-    "result": "Before the affine recovery, the two values are approximately -1 and 1."
+    "result": "Raw deviation changes with the batch scale while the standardized first value is nearly constant here."
   },
   "pitfalls": [
-    "Small or nonrepresentative batches produce unreliable statistics.",
-    "Forgetting to switch to evaluation mode changes predictions and updates running state.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "A small or shifted batch can make training statistics noisy or inference estimates mismatched.",
+    "Stored variance and forward training variance can use different corrections in a library implementation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Verify training/evaluation mode and the axes used to calculate per-channel statistics."
+  ],
   "takeaways": [
-    "Batch normalization standardizes activations with mini-batch statistics and learns a new scale and offset.",
-    "Training uses the batch mean and variance; inference normally uses running estimates accumulated during training.",
-    "BatchNorm made deep convolutional models easier to optimize and supports larger learning rates in many vision settings.",
-    "Small or nonrepresentative batches produce unreliable statistics."
+    "Raw deviation changes with the batch scale while the standardized first value is nearly constant here.",
+    "Training examples are coupled through statistics"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Batch normalization standardizes activations with mini-batch statistics and learns a new scale and offset.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Batch normalization illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Batch normalization standardizes activations using statistics along the batch and, for common convolutional forms, spatial axes for each channel. Training uses current-batch statistics, while typical inference configurations use stored estimates.","Reproduce the calculation in “Normalize the first value”.","Training examples are coupled through statistics","Training examples are coupled through statistics","z=(x−μbatch)/√(variancebatch+ε).","Use one channel with batch [0,2], [0,4] or [0,8]. The lab uses population variance in the training formula, ε=10⁻⁵, scale one and offset zero.","Raw deviation changes with the batch scale while the standardized first value is nearly constant here."]} />

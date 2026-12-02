@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "AI projects turn vocabulary and theory into visible skill. A good project explains the problem, the data, the model or system, and how quality was checked.",
+  "hook": "Acceptance can require multiple metrics",
+  "overview": "An AI project needs a defined use case, a baseline and acceptance criteria. A candidate can improve quality while failing an operational requirement. State both gates before selecting a winner.",
   "concepts": [
     {
-      "title": "The simple idea",
-      "explanation": "Do not only learn terms. Build small artifacts that show you can apply those terms: a classifier, a chatbot, a retrieval system, an evaluation dashboard, or an agent workflow."
+      "title": "Acceptance can require multiple metrics",
+      "explanation": "A higher correctness count is insufficient if the use case requires a latency ceiling."
     },
     {
-      "title": "Project note structure",
-      "explanation": "Problem: State the user need, decision, or workflow the project improves, plus the input and expected output."
-    },
-    {
-      "title": "Project note structure",
-      "explanation": "Approach: Explain the data, model, retrieval method, prompts, tools, interface, and trade-offs you chose."
-    },
-    {
-      "title": "Project note structure",
-      "explanation": "Evaluation: Show how you checked quality using metrics, examples, comparisons, user review, or error analysis."
-    },
-    {
-      "title": "Project note structure",
-      "explanation": "Reflection: Record limitations, failure cases, risks, and the next improvement that would make the project stronger."
-    },
-    {
-      "title": "Example",
-      "explanation": "Build a glossary assistant that searches lesson pages, finds the relevant term, and answers with a short explanation plus a link to the source lesson."
-    },
-    {
-      "title": "Why it matters for AI",
-      "explanation": "Projects prove that you can connect concepts, data, models, interfaces, and evaluation into a useful artifact instead of only recognizing terms."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to define a small AI project, explain its inputs and outputs, choose a simple evaluation method, and write down what you learned."
+      "title": "A baseline exposes the direction of the tradeoff",
+      "explanation": "A trades 15 ms for two extra successes relative to the baseline."
     }
   ],
-  "process": [
-    "Do not only learn terms. Build small artifacts that show you can apply those terms: a classifier, a chatbot, a retrieval system, an evaluation dashboard, or an agent workflow."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Accept iff successes≥7 of 10 and latency≤60 ms.",
+      "meaning": "Baseline gets 5 in 40 ms. A gets 7 in 55 ms. B gets 8 in 90 ms. The figures are hypothetical."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "AI Projects example",
-    "setup": "Build a glossary assistant that searches lesson pages, finds the relevant term, and answers with a short explanation plus a link to the source lesson.",
-    "steps": [],
-    "result": ""
+    "title": "Select a candidate to take forward",
+    "setup": "Check both gates.",
+    "steps": [
+      "A reaches seven successes within the latency cap.",
+      "B reaches eight but takes 90 ms."
+    ],
+    "result": "Only A passes both gates for this fixture."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Ten cases are useful for a dry run but weak as final evidence.",
+    "A sampled latency can miss production tail risk."
+  ],
+  "implementation": [
+    "Define a repeatable evaluation, include failure examples, and publish known operational limits."
+  ],
   "takeaways": [
-    "AI projects turn vocabulary and theory into visible skill. A good project explains the problem, the data, the model or system, and how quality was checked.",
-    "Use Google's People + AI Guidebook to frame project goals, user needs, feedback loops, and responsible product decisions."
+    "Only A passes both gates for this fixture.",
+    "A baseline exposes the direction of the tradeoff"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["AI projects turn vocabulary and theory into visible skill. A good project explains the problem, the data, the model or system, and how quality was checked.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This AI Projects illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An AI project needs a defined use case, a baseline and acceptance criteria. A candidate can improve quality while failing an operational requirement. State both gates before selecting a winner.","Work through “Select a candidate to take forward”.","A baseline exposes the direction of the tradeoff","Acceptance can require multiple metrics","Accept iff successes≥7 of 10 and latency≤60 ms.","Baseline gets 5 in 40 ms. A gets 7 in 55 ms. B gets 8 in 90 ms. The figures are hypothetical.","Only A passes both gates for this fixture."]} />

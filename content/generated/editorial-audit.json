@@ -1,8 +1,8 @@
 {
   "scope": "All canonical lesson documents; checks describe editorial gaps, not independent factual certification.",
   "total": 386,
-  "reviewed": 232,
-  "pending": 154,
+  "reviewed": 386,
+  "pending": 0,
   "aliases": [
     {
       "slug": "mathematical-foundations/topics/early-stopping",
@@ -17,352 +17,42 @@
       "canonicalSlug": "mathematical-foundations/topics/multiple-testing"
     }
   ],
-  "repeatedPassages": [
-    {
-      "text": "it operates on observations or facts, a candidate rule or model, and a question.",
-      "routes": [
-        "classical-artificial-intelligence/topics/abduction",
-        "classical-artificial-intelligence/topics/analogy",
-        "classical-artificial-intelligence/topics/counterfactual-reasoning",
-        "classical-artificial-intelligence/topics/deduction",
-        "classical-artificial-intelligence/topics/induction"
-      ]
-    },
-    {
-      "text": "represent the task using observations or facts, a candidate rule or model, and a question.",
-      "routes": [
-        "classical-artificial-intelligence/topics/abduction",
-        "classical-artificial-intelligence/topics/analogy",
-        "classical-artificial-intelligence/topics/counterfactual-reasoning",
-        "classical-artificial-intelligence/topics/deduction",
-        "classical-artificial-intelligence/topics/induction"
-      ]
-    },
-    {
-      "text": "track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-      "routes": [
-        "classical-artificial-intelligence/topics/abduction",
-        "classical-artificial-intelligence/topics/analogy",
-        "classical-artificial-intelligence/topics/automated-theorem-proving",
-        "classical-artificial-intelligence/topics/conflict-driven-clause-learning",
-        "classical-artificial-intelligence/topics/contingent-planning",
-        "classical-artificial-intelligence/topics/counterfactual-reasoning",
-        "classical-artificial-intelligence/topics/counterfactual-regret-minimization",
-        "classical-artificial-intelligence/topics/deduction",
-        "classical-artificial-intelligence/topics/default-logic",
-        "classical-artificial-intelligence/topics/description-logic",
-        "classical-artificial-intelligence/topics/fuzzy-logic",
-        "classical-artificial-intelligence/topics/graphplan",
-        "classical-artificial-intelligence/topics/hierarchical-task-networks",
-        "classical-artificial-intelligence/topics/induction",
-        "classical-artificial-intelligence/topics/integer-programming",
-        "classical-artificial-intelligence/topics/knowledge-bases",
-        "classical-artificial-intelligence/topics/logic-programming",
-        "classical-artificial-intelligence/topics/mixed-integer-programming",
-        "classical-artificial-intelligence/topics/modal-logic",
-        "classical-artificial-intelligence/topics/multi-agent-planning",
-        "classical-artificial-intelligence/topics/non-monotonic-reasoning",
-        "classical-artificial-intelligence/topics/ontologies",
-        "classical-artificial-intelligence/topics/planning-under-uncertainty",
-        "classical-artificial-intelligence/topics/receding-horizon-planning",
-        "classical-artificial-intelligence/topics/self-play",
-        "classical-artificial-intelligence/topics/temporal-logic",
-        "classical-artificial-intelligence/topics/temporal-planning",
-        "classical-artificial-intelligence/topics/transposition-tables",
-        "classical-artificial-intelligence/topics/unification",
-        "classical-artificial-intelligence/topics/walksat"
-      ]
-    },
-    {
-      "text": "do not present a plausible or statistical conclusion as a deductive certainty.",
-      "routes": [
-        "classical-artificial-intelligence/topics/abduction",
-        "classical-artificial-intelligence/topics/analogy",
-        "classical-artificial-intelligence/topics/counterfactual-reasoning",
-        "classical-artificial-intelligence/topics/deduction",
-        "classical-artificial-intelligence/topics/induction"
-      ]
-    },
-    {
-      "text": "correlation, analogy, and counterfactual causation require different evidence.",
-      "routes": [
-        "classical-artificial-intelligence/topics/abduction",
-        "classical-artificial-intelligence/topics/analogy",
-        "classical-artificial-intelligence/topics/counterfactual-reasoning",
-        "classical-artificial-intelligence/topics/deduction",
-        "classical-artificial-intelligence/topics/induction"
-      ]
-    },
-    {
-      "text": "represent the task using symbols, facts, rules, a vocabulary, and a query.",
-      "routes": [
-        "classical-artificial-intelligence/topics/automated-theorem-proving",
-        "classical-artificial-intelligence/topics/default-logic",
-        "classical-artificial-intelligence/topics/description-logic",
-        "classical-artificial-intelligence/topics/fuzzy-logic",
-        "classical-artificial-intelligence/topics/knowledge-bases",
-        "classical-artificial-intelligence/topics/logic-programming",
-        "classical-artificial-intelligence/topics/modal-logic",
-        "classical-artificial-intelligence/topics/non-monotonic-reasoning",
-        "classical-artificial-intelligence/topics/ontologies",
-        "classical-artificial-intelligence/topics/temporal-logic",
-        "classical-artificial-intelligence/topics/unification"
-      ]
-    },
-    {
-      "text": "syntax alone does not guarantee that the representation matches the intended world semantics.",
-      "routes": [
-        "classical-artificial-intelligence/topics/automated-theorem-proving",
-        "classical-artificial-intelligence/topics/default-logic",
-        "classical-artificial-intelligence/topics/description-logic",
-        "classical-artificial-intelligence/topics/fuzzy-logic",
-        "classical-artificial-intelligence/topics/knowledge-bases",
-        "classical-artificial-intelligence/topics/logic-programming",
-        "classical-artificial-intelligence/topics/modal-logic",
-        "classical-artificial-intelligence/topics/non-monotonic-reasoning",
-        "classical-artificial-intelligence/topics/ontologies",
-        "classical-artificial-intelligence/topics/temporal-logic",
-        "classical-artificial-intelligence/topics/unification"
-      ]
-    },
-    {
-      "text": "open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded.",
-      "routes": [
-        "classical-artificial-intelligence/topics/automated-theorem-proving",
-        "classical-artificial-intelligence/topics/default-logic",
-        "classical-artificial-intelligence/topics/description-logic",
-        "classical-artificial-intelligence/topics/fuzzy-logic",
-        "classical-artificial-intelligence/topics/knowledge-bases",
-        "classical-artificial-intelligence/topics/logic-programming",
-        "classical-artificial-intelligence/topics/modal-logic",
-        "classical-artificial-intelligence/topics/non-monotonic-reasoning",
-        "classical-artificial-intelligence/topics/ontologies",
-        "classical-artificial-intelligence/topics/temporal-logic",
-        "classical-artificial-intelligence/topics/unification"
-      ]
-    },
-    {
-      "text": "it operates on variables, domains, constraints, and sometimes an objective.",
-      "routes": [
-        "classical-artificial-intelligence/topics/conflict-driven-clause-learning",
-        "classical-artificial-intelligence/topics/integer-programming",
-        "classical-artificial-intelligence/topics/mixed-integer-programming",
-        "classical-artificial-intelligence/topics/walksat"
-      ]
-    },
-    {
-      "text": "represent the task using variables, domains, constraints, and sometimes an objective.",
-      "routes": [
-        "classical-artificial-intelligence/topics/conflict-driven-clause-learning",
-        "classical-artificial-intelligence/topics/integer-programming",
-        "classical-artificial-intelligence/topics/mixed-integer-programming",
-        "classical-artificial-intelligence/topics/walksat"
-      ]
-    },
-    {
-      "text": "feasibility, optimality, and proof of infeasibility are distinct outcomes.",
-      "routes": [
-        "classical-artificial-intelligence/topics/conflict-driven-clause-learning",
-        "classical-artificial-intelligence/topics/integer-programming",
-        "classical-artificial-intelligence/topics/mixed-integer-programming",
-        "classical-artificial-intelligence/topics/walksat"
-      ]
-    },
-    {
-      "text": "it operates on an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-      "routes": [
-        "classical-artificial-intelligence/topics/contingent-planning",
-        "classical-artificial-intelligence/topics/graphplan",
-        "classical-artificial-intelligence/topics/hierarchical-task-networks",
-        "classical-artificial-intelligence/topics/multi-agent-planning",
-        "classical-artificial-intelligence/topics/planning-under-uncertainty",
-        "classical-artificial-intelligence/topics/receding-horizon-planning",
-        "classical-artificial-intelligence/topics/temporal-planning"
-      ]
-    },
-    {
-      "text": "represent the task using an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-      "routes": [
-        "classical-artificial-intelligence/topics/contingent-planning",
-        "classical-artificial-intelligence/topics/graphplan",
-        "classical-artificial-intelligence/topics/hierarchical-task-networks",
-        "classical-artificial-intelligence/topics/multi-agent-planning",
-        "classical-artificial-intelligence/topics/planning-under-uncertainty",
-        "classical-artificial-intelligence/topics/receding-horizon-planning",
-        "classical-artificial-intelligence/topics/temporal-planning"
-      ]
-    },
-    {
-      "text": "execution monitoring and replanning are essential when the world can change.",
-      "routes": [
-        "classical-artificial-intelligence/topics/contingent-planning",
-        "classical-artificial-intelligence/topics/graphplan",
-        "classical-artificial-intelligence/topics/hierarchical-task-networks",
-        "classical-artificial-intelligence/topics/multi-agent-planning",
-        "classical-artificial-intelligence/topics/planning-under-uncertainty",
-        "classical-artificial-intelligence/topics/receding-horizon-planning",
-        "classical-artificial-intelligence/topics/temporal-planning"
-      ]
-    },
-    {
-      "text": "it operates on a position, legal actions, players or chance events, and a payoff model.",
-      "routes": [
-        "classical-artificial-intelligence/topics/counterfactual-regret-minimization",
-        "classical-artificial-intelligence/topics/self-play",
-        "classical-artificial-intelligence/topics/transposition-tables"
-      ]
-    },
-    {
-      "text": "represent the task using a position, legal actions, players or chance events, and a payoff model.",
-      "routes": [
-        "classical-artificial-intelligence/topics/counterfactual-regret-minimization",
-        "classical-artificial-intelligence/topics/self-play",
-        "classical-artificial-intelligence/topics/transposition-tables"
-      ]
-    },
-    {
-      "text": "evaluation quality and move ordering can dominate nominal search depth.",
-      "routes": [
-        "classical-artificial-intelligence/topics/counterfactual-regret-minimization",
-        "classical-artificial-intelligence/topics/self-play",
-        "classical-artificial-intelligence/topics/transposition-tables"
-      ]
-    },
-    {
-      "text": "do not assume a two-player zero-sum rule applies to stochastic, hidden-information, or multiplayer games.",
-      "routes": [
-        "classical-artificial-intelligence/topics/counterfactual-regret-minimization",
-        "classical-artificial-intelligence/topics/self-play",
-        "classical-artificial-intelligence/topics/transposition-tables"
-      ]
-    },
-    {
-      "text": "always track tensor shapes and distinguish training-time behavior from inference-time behavior.",
-      "routes": [
-        "deep-learning/topics/activation-functions",
-        "deep-learning/topics/backpropagation",
-        "deep-learning/topics/computational-graphs",
-        "deep-learning/topics/multilayer-perceptrons",
-        "deep-learning/topics/normalization",
-        "deep-learning/topics/perceptrons",
-        "deep-learning/topics/regularization",
-        "deep-learning/topics/representation-learning",
-        "deep-learning/topics/residual-connections",
-        "deep-learning/topics/universal-approximation",
-        "deep-learning/topics/weight-initialization"
-      ]
-    },
-    {
-      "text": "compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone.",
-      "routes": [
-        "deep-learning/topics/alexnet",
-        "deep-learning/topics/densenet",
-        "deep-learning/topics/efficientnet",
-        "deep-learning/topics/inception",
-        "deep-learning/topics/lenet",
-        "deep-learning/topics/mobilenet",
-        "deep-learning/topics/resnet",
-        "deep-learning/topics/u-net",
-        "deep-learning/topics/vgg"
-      ]
-    },
-    {
-      "text": "judge the method on held-out data; a lower training loss alone does not show better generalization.",
-      "routes": [
-        "deep-learning/topics/batch-normalization",
-        "deep-learning/topics/data-augmentation",
-        "deep-learning/topics/dropout",
-        "deep-learning/topics/gradient-clipping",
-        "deep-learning/topics/knowledge-distillation",
-        "deep-learning/topics/label-smoothing",
-        "deep-learning/topics/layer-normalization",
-        "deep-learning/topics/rmsnorm",
-        "deep-learning/topics/weight-decay"
-      ]
-    },
-    {
-      "text": "verify spatial sizes, channel counts, and boundary behavior at every stage of the network.",
-      "routes": [
-        "deep-learning/topics/cross-correlation",
-        "deep-learning/topics/depthwise-and-separable-convolutions",
-        "deep-learning/topics/dilation",
-        "deep-learning/topics/discrete-convolution",
-        "deep-learning/topics/encoder-decoder-networks",
-        "deep-learning/topics/padding",
-        "deep-learning/topics/pooling",
-        "deep-learning/topics/receptive-fields",
-        "deep-learning/topics/residual-networks",
-        "deep-learning/topics/stride",
-        "deep-learning/topics/translation-equivariance",
-        "deep-learning/topics/u-net-architectures"
-      ]
-    }
-  ],
+  "repeatedPassages": [],
   "inventory": [
     {
       "slug": "ai-safety-security-privacy-and-governance",
-      "title": "AI Safety, Security, Privacy And Governance",
+      "title": "AI safety, security, privacy and governance",
       "phase": "ai-safety-security-privacy-and-governance",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
-    },
-    {
-      "slug": "ai-systems",
-      "title": "Agents And Tool-Using Systems",
-      "phase": "ai-systems",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "ai-systems/agents-and-tools",
-      "title": "Agents And Tools",
+      "title": "Agents and tools",
       "phase": "ai-systems",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
+    },
+    {
+      "slug": "ai-systems",
+      "title": "AI systems",
+      "phase": "ai-systems",
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "ai-systems-and-infrastructure",
-      "title": "AI Systems And Infrastructure",
+      "title": "AI systems and infrastructure",
       "phase": "ai-systems-and-infrastructure",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "causal-inference",
-      "title": "Causal Inference",
+      "title": "Causal inference",
       "phase": "causal-inference",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/a-star",
@@ -375,12 +65,8 @@
       "slug": "classical-artificial-intelligence/topics/abduction",
       "title": "Abduction",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/ac-3",
@@ -407,12 +93,8 @@
       "slug": "classical-artificial-intelligence/topics/analogy",
       "title": "Analogy",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/arc-consistency",
@@ -425,12 +107,8 @@
       "slug": "classical-artificial-intelligence/topics/automated-theorem-proving",
       "title": "Automated theorem proving",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/backtracking",
@@ -499,12 +177,8 @@
       "slug": "classical-artificial-intelligence/topics/conflict-driven-clause-learning",
       "title": "Conflict-driven clause learning",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/consistent-heuristics",
@@ -531,56 +205,36 @@
       "slug": "classical-artificial-intelligence/topics/contingent-planning",
       "title": "Contingent planning",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/counterfactual-reasoning",
       "title": "Counterfactual reasoning",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/counterfactual-regret-minimization",
       "title": "Counterfactual regret minimization",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/deduction",
       "title": "Deduction",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/default-logic",
       "title": "Default logic",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/degree-heuristic",
@@ -607,12 +261,8 @@
       "slug": "classical-artificial-intelligence/topics/description-logic",
       "title": "Description logic",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/dijkstras-algorithm",
@@ -674,23 +324,15 @@
       "slug": "classical-artificial-intelligence/topics/fuzzy-logic",
       "title": "Fuzzy logic",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/graphplan",
       "title": "Graphplan",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/greedy-best-first-search",
@@ -703,12 +345,8 @@
       "slug": "classical-artificial-intelligence/topics/hierarchical-task-networks",
       "title": "Hierarchical task networks",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/hill-climbing",
@@ -728,23 +366,15 @@
       "slug": "classical-artificial-intelligence/topics/induction",
       "title": "Induction",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/integer-programming",
       "title": "Integer programming",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/iterative-deepening",
@@ -764,12 +394,8 @@
       "slug": "classical-artificial-intelligence/topics/knowledge-bases",
       "title": "Knowledge bases",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/least-constraining-value",
@@ -789,12 +415,8 @@
       "slug": "classical-artificial-intelligence/topics/logic-programming",
       "title": "Logic programming",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/min-conflicts",
@@ -821,23 +443,15 @@
       "slug": "classical-artificial-intelligence/topics/mixed-integer-programming",
       "title": "Mixed-integer programming",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/modal-logic",
       "title": "Modal logic",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/monte-carlo-tree-search",
@@ -850,12 +464,8 @@
       "slug": "classical-artificial-intelligence/topics/multi-agent-planning",
       "title": "Multi-agent planning",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/negamax",
@@ -868,23 +478,15 @@
       "slug": "classical-artificial-intelligence/topics/non-monotonic-reasoning",
       "title": "Non-monotonic reasoning",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/ontologies",
       "title": "Ontologies",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/optimality",
@@ -911,12 +513,8 @@
       "slug": "classical-artificial-intelligence/topics/planning-under-uncertainty",
       "title": "Planning under uncertainty",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/propositional-logic",
@@ -943,12 +541,8 @@
       "slug": "classical-artificial-intelligence/topics/receding-horizon-planning",
       "title": "Receding-horizon planning",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/resolution",
@@ -961,12 +555,8 @@
       "slug": "classical-artificial-intelligence/topics/self-play",
       "title": "Self-play",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/simulated-annealing",
@@ -1007,23 +597,15 @@
       "slug": "classical-artificial-intelligence/topics/temporal-logic",
       "title": "Temporal logic",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/temporal-planning",
       "title": "Temporal planning",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/time-and-memory-complexity",
@@ -1036,12 +618,8 @@
       "slug": "classical-artificial-intelligence/topics/transposition-tables",
       "title": "Transposition tables",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/uct",
@@ -1054,12 +632,8 @@
       "slug": "classical-artificial-intelligence/topics/unification",
       "title": "Unification",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/uniform-cost-search",
@@ -1072,12 +646,8 @@
       "slug": "classical-artificial-intelligence/topics/walksat",
       "title": "WalkSAT",
       "phase": "classical-artificial-intelligence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "classical-artificial-intelligence/topics/weighted-a-star",
@@ -1088,161 +658,101 @@
     },
     {
       "slug": "computer-vision",
-      "title": "Computer Vision",
+      "title": "Computer vision",
       "phase": "computer-vision",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/activation-functions",
       "title": "Activation functions",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/alexnet",
       "title": "AlexNet",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/backpropagation",
       "title": "Backpropagation",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/batch-normalization",
       "title": "Batch normalization",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/computational-graphs",
       "title": "Computational graphs",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/cross-correlation",
       "title": "Cross-correlation",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/data-augmentation",
       "title": "Data augmentation",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning",
-      "title": "Deep Learning Foundations",
+      "title": "Deep learning",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/densenet",
       "title": "DenseNet",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/depthwise-and-separable-convolutions",
       "title": "Depthwise and separable convolutions",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/dilation",
       "title": "Dilation",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/discrete-convolution",
       "title": "Discrete convolution",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/dropout",
       "title": "Dropout",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/early-stopping",
@@ -1255,1088 +765,645 @@
       "slug": "deep-learning/topics/efficientnet",
       "title": "EfficientNet",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/encoder-decoder-networks",
-      "title": "Encoder-decoder networks",
+      "title": "Encoder–decoder networks",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/gradient-clipping",
       "title": "Gradient clipping",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/inception",
       "title": "Inception",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/knowledge-distillation",
       "title": "Knowledge distillation",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/label-smoothing",
       "title": "Label smoothing",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/layer-normalization",
       "title": "Layer normalization",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/lenet",
       "title": "LeNet",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/mobilenet",
       "title": "MobileNet",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/multilayer-perceptrons",
       "title": "Multilayer perceptrons",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/neural-networks",
-      "title": "Neural Networks",
+      "title": "Neural networks",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/normalization",
       "title": "Normalization",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/padding",
       "title": "Padding",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/perceptrons",
       "title": "Perceptrons",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/pooling",
       "title": "Pooling",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/receptive-fields",
       "title": "Receptive fields",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/regularization",
       "title": "Regularization",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/representation-learning",
       "title": "Representation learning",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/residual-connections",
       "title": "Residual connections",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/residual-networks",
       "title": "Residual networks",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/resnet",
       "title": "ResNet",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/rmsnorm",
       "title": "RMSNorm",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/stride",
       "title": "Stride",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/translation-equivariance",
       "title": "Translation equivariance",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/u-net",
       "title": "U-Net",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/u-net-architectures",
       "title": "U-Net architectures",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/universal-approximation",
       "title": "Universal approximation",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/vgg",
       "title": "VGG",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/weight-decay",
       "title": "Weight decay",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "deep-learning/topics/weight-initialization",
       "title": "Weight initialization",
       "phase": "deep-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "foundations",
       "title": "Foundations",
       "phase": "foundations",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "foundations/what-is-ai",
-      "title": "What Is AI?",
+      "title": "What is AI?",
       "phase": "foundations",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
+    },
+    {
+      "slug": "generative-ai",
+      "title": "Generative AI",
+      "phase": "generative-ai",
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-ai/transformers",
       "title": "Transformers",
       "phase": "generative-ai",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
-    },
-    {
-      "slug": "generative-ai",
-      "title": "Transformers And Foundation Models",
-      "phase": "generative-ai",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/autoencoders",
       "title": "Autoencoders",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/autoregressive-flows",
       "title": "Autoregressive flows",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/autoregressive-language-models",
       "title": "Autoregressive language models",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
-    },
-    {
-      "slug": "generative-modelling/topics/beta-vae",
-      "title": "beta-VAE",
-      "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/causal-masking",
       "title": "Causal masking",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/change-of-variables-formula",
-      "title": "Change-of-variables formula",
+      "title": "Change of variables formula",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/classifier-guidance",
       "title": "Classifier guidance",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/classifier-free-guidance",
       "title": "Classifier-free guidance",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/conditional-flow-matching",
       "title": "Conditional flow matching",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/conditional-gan",
       "title": "Conditional GAN",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/consistency-models",
       "title": "Consistency models",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/continuous-normalizing-flows",
       "title": "Continuous normalizing flows",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/contractive-autoencoders",
       "title": "Contractive autoencoders",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/coupling-layers",
       "title": "Coupling layers",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/cyclegan",
       "title": "CycleGAN",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/dcgan",
       "title": "DCGAN",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/denoising-autoencoders",
       "title": "Denoising autoencoders",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/denoising-diffusion-probabilistic-models",
       "title": "Denoising diffusion probabilistic models",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/denoising-score-matching",
       "title": "Denoising score matching",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/diffusion-language-models",
       "title": "Diffusion language models",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/diffusion-transformers",
       "title": "Diffusion transformers",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/distillation-and-fast-sampling",
       "title": "Distillation and fast sampling",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/distillation-to-fewer-steps",
       "title": "Distillation to fewer steps",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/exposure-bias",
       "title": "Exposure bias",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
+    },
+    {
+      "slug": "generative-modelling/topics/training-instability",
+      "title": "GAN training instability",
+      "phase": "generative-modelling",
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/gan",
-      "title": "GAN",
+      "title": "Generative adversarial networks",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling",
-      "title": "Generative Modelling",
+      "title": "Generative modelling",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/glow",
       "title": "Glow",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/gradient-penalty",
       "title": "Gradient penalty",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/latent-diffusion",
       "title": "Latent diffusion",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/latent-variable-models",
       "title": "Latent-variable models",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/mode-collapse",
       "title": "Mode collapse",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/neural-ordinary-differential-equations",
       "title": "Neural ordinary differential equations",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/nice",
       "title": "NICE",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/noise-schedules",
       "title": "Noise schedules",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/ode-solvers",
       "title": "ODE solvers",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/optimal-transport-paths",
-      "title": "Optimal-transport paths",
+      "title": "Optimal transport paths",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/pixelrnn-and-pixelcnn",
       "title": "PixelRNN and PixelCNN",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/probability-paths",
       "title": "Probability paths",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/realnvp",
-      "title": "RealNVP",
+      "title": "Real NVP",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/rectified-flow",
       "title": "Rectified flow",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/score-matching",
       "title": "Score matching",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/score-based-sdes",
       "title": "Score-based SDEs",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/sequence-likelihood",
       "title": "Sequence likelihood",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/sparse-autoencoders",
       "title": "Sparse autoencoders",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/stylegan",
       "title": "StyleGAN",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/teacher-forcing",
       "title": "Teacher forcing",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
-    },
-    {
-      "slug": "generative-modelling/topics/training-instability",
-      "title": "Training instability",
-      "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/variance-preserving-and-variance-exploding-diffusion",
       "title": "Variance-preserving and variance-exploding diffusion",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/variational-autoencoders",
       "title": "Variational autoencoders",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/vector-quantized-vae",
       "title": "Vector-quantized VAE",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/wasserstein-gan",
       "title": "Wasserstein GAN",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "generative-modelling/topics/wavenet",
       "title": "WaveNet",
       "phase": "generative-modelling",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
+    },
+    {
+      "slug": "generative-modelling/topics/beta-vae",
+      "title": "β-VAE",
+      "phase": "generative-modelling",
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "graph-machine-learning",
-      "title": "Graph Machine Learning",
+      "title": "Graph machine learning",
       "phase": "graph-machine-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "interpretability-and-mechanistic-understanding",
-      "title": "Interpretability And Mechanistic Understanding",
+      "title": "Interpretability and mechanistic understanding",
       "phase": "interpretability-and-mechanistic-understanding",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "learning-sequence",
-      "title": "Recommended Learning Sequence",
+      "title": "Learning sequence",
       "phase": "learning-sequence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "logical-and-problem-solving-patterns",
-      "title": "Logical And Problem-Solving Patterns To Recognize",
+      "title": "Logical and problem-solving patterns",
       "phase": "logical-and-problem-solving-patterns",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "machine-learning",
-      "title": "Classical Machine Learning",
+      "title": "Machine learning",
       "phase": "machine-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "machine-learning/training-a-model",
-      "title": "Training A Model",
+      "title": "Training a model",
       "phase": "machine-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "mathematical-foundations/topics/adam-and-rmsprop",
@@ -3355,55 +2422,31 @@
     },
     {
       "slug": "mixture-of-experts-models",
-      "title": "Mixture-Of-Experts Models",
+      "title": "Mixture-of-experts models",
       "phase": "mixture-of-experts-models",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "multimodal-ai",
       "title": "Multimodal AI",
       "phase": "multimodal-ai",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "portfolio/ai-projects",
-      "title": "AI Projects",
+      "title": "AI projects",
       "phase": "portfolio",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "portfolio",
       "title": "Portfolio",
       "phase": "portfolio",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "probabilistic-ai/topics/approximate-inference",
@@ -3617,120 +2660,66 @@
     },
     {
       "slug": "programming-and-systems-foundations",
-      "title": "Programming And Systems Foundations",
+      "title": "Programming and systems foundations",
       "phase": "programming-and-systems-foundations",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "reasoning-models-and-inference-time-computation",
-      "title": "Reasoning Models And Inference-Time Computation",
+      "title": "Reasoning models and inference-time computation",
       "phase": "reasoning-models-and-inference-time-computation",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "reinforcement-learning",
-      "title": "Reinforcement Learning",
+      "title": "Reinforcement learning",
       "phase": "reinforcement-learning",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "representation-learning-and-self-supervision",
-      "title": "Representation Learning And Self-Supervision",
+      "title": "Representation learning and self-supervision",
       "phase": "representation-learning-and-self-supervision",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "representative-research-paper-sequence",
-      "title": "Representative Research-Paper Sequence",
+      "title": "Representative research paper sequence",
       "phase": "representative-research-paper-sequence",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "research-methodology",
-      "title": "Research Methodology",
+      "title": "Research methodology",
       "phase": "research-methodology",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "retrieval-search-and-rag",
-      "title": "Retrieval, Search And RAG",
+      "title": "Retrieval, search and RAG",
       "phase": "retrieval-search-and-rag",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "speech-audio-and-time-series-ai",
-      "title": "Speech, Audio And Time-Series AI",
+      "title": "Speech, audio and time-series AI",
       "phase": "speech-audio-and-time-series-ai",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     },
     {
       "slug": "state-space-models-and-alternative-sequence-architectures",
-      "title": "State-Space Models And Alternative Sequence Architectures",
+      "title": "State-space models and alternative sequence architectures",
       "phase": "state-space-models-and-alternative-sequence-architectures",
-      "reviewStatus": "pending",
-      "issues": [
-        "Factual and source review pending",
-        "Topic-specific calculated or explanatory visual needed",
-        "Worked example needed",
-        "Assumptions and failure modes needed",
-        "Implementation context needed"
-      ]
+      "reviewStatus": "reviewed",
+      "issues": []
     }
   ]
 }

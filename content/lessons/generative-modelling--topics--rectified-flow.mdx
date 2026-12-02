@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Rectified flow learns straighter paths from noise to data to reduce sampling steps.",
+  "hook": "Constant velocity makes one Euler step exact",
+  "overview": "Rectified flow uses regression targets from straight interpolations of paired samples. Its learned ODE can produce different trajectories from the individual interpolants, especially where conditional velocities disagree. Straighter time trajectories can reduce numerical sampling error.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "straight-line transport"
+      "title": "Constant velocity makes one Euler step exact",
+      "explanation": "The derivative stays constant over the entire interval."
     },
     {
-      "title": "Concept",
-      "explanation": "velocity fields"
-    },
-    {
-      "title": "Concept",
-      "explanation": "reflow"
-    },
-    {
-      "title": "Concept",
-      "explanation": "few-step ODE sampling"
+      "title": "Geometric straightness and uniform speed are different",
+      "explanation": "In one spatial dimension both examples trace the same segment. Only the constant-speed path has zero Euler error at every chosen discretization."
     }
   ],
-  "process": [
-    "The model learns a velocity field that maps interpolated noisy-data pairs along simple trajectories. Reflow procedures can iteratively straighten generated paths."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Straight x(t)=t uses v=1. Curved-in-time x(t)=t² uses v=2t.",
+      "meaning": "Both toy trajectories run from zero to one in unit time. Use one, two or eight Euler steps. The comparison illustrates time-varying velocity, and does not train or evaluate a rectified flow."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A rectified-flow image model can sample by integrating a learned ODE from noise to image-like data.",
-    "steps": [],
-    "result": "A rectified-flow image model can sample by integrating a learned ODE from noise to image-like data."
+    "title": "Use one field evaluation",
+    "setup": "Start at t=0 and take h=1.",
+    "steps": [
+      "For v=1 the step ends at one.",
+      "For v=2t the initial derivative is zero, so the step ends at zero."
+    ],
+    "result": "The two exact endpoints agree while the coarse numerical endpoints differ."
   },
   "pitfalls": [
-    "Straight paths may not be optimal for every dataset.",
-    "Repeated reflow adds training complexity."
+    "A model trained on straight interpolants need not be exact with one solver step.",
+    "A straight path between each pair does not imply optimal transport for the chosen coupling."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare sample quality against the field-evaluation budget on the trained model."
+  ],
   "takeaways": [
-    "Rectified flow matters because it connects diffusion-style generation with continuous flows, ODE solvers, and fast deterministic sampling. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The two exact endpoints agree while the coarse numerical endpoints differ.",
+    "Geometric straightness and uniform speed are different"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Rectified flow learns straighter paths from noise to data to reduce sampling steps.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Rectified flow illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Rectified flow uses regression targets from straight interpolations of paired samples. Its learned ODE can produce different trajectories from the individual interpolants, especially where conditional velocities disagree. Straighter time trajectories can reduce numerical sampling error.","Work through “Use one field evaluation”.","Geometric straightness and uniform speed are different","Constant velocity makes one Euler step exact","Straight x(t)=t uses v=1. Curved-in-time x(t)=t² uses v=2t.","Both toy trajectories run from zero to one in unit time. Use one, two or eight Euler steps. The comparison illustrates time-varying velocity, and does not train or evaluate a rectified flow.","The two exact endpoints agree while the coarse numerical endpoints differ."]} />

@@ -1,30 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A field guide to the mechanisms, assumptions, and operating limits of Portfolio.",
+  "hook": "The first run hides variability",
+  "overview": "A technical portfolio should make its claims inspectable. Pair results with a task definition, reproducible inputs and an explanation of known limitations. Showing run variation is more useful than presenting only a favorable run.",
   "concepts": [
     {
-      "title": "Operating note",
-      "explanation": "Project notes and applied work that turn AI learning into visible evidence of skill."
+      "title": "The first run hides variability",
+      "explanation": "A single displayed result cannot reveal how much the score changes across seeds."
+    },
+    {
+      "title": "A reproducible artifact connects the result to its conditions",
+      "explanation": "Include the tested model, data snapshot and settings so others can reconstruct the comparison."
     }
   ],
-  "process": [
-    "Project notes and applied work that turn AI learning into visible evidence of skill."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Mean=Σ score / number of runs.",
+      "meaning": "Three hypothetical accuracies are 82%,78%,83%. Include them in that order. The min and max are descriptive and are not a confidence interval."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Portfolio example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Aggregate all runs",
+    "setup": "Use all three scores.",
+    "steps": [
+      "The sum is 243 percentage points.",
+      "Divide by three and retain the observed range."
+    ],
+    "result": "Mean accuracy is 81%, with observed range 78% to 83%."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "A best seed can misrepresent a typical run.",
+    "A narrow observed range from a few runs need not imply stability."
+  ],
+  "implementation": [
+    "Record seeds, evaluation code, baseline and what changed between experiments."
+  ],
   "takeaways": [
-    "A field guide to the mechanisms, assumptions, and operating limits of Portfolio.",
-    "Project notes and applied work that turn AI learning into visible evidence of skill."
+    "Mean accuracy is 81%, with observed range 78% to 83%.",
+    "A reproducible artifact connects the result to its conditions"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A field guide to the mechanisms, assumptions, and operating limits of Portfolio.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Portfolio illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A technical portfolio should make its claims inspectable. Pair results with a task definition, reproducible inputs and an explanation of known limitations. Showing run variation is more useful than presenting only a favorable run.","Work through “Aggregate all runs”.","A reproducible artifact connects the result to its conditions","The first run hides variability","Mean=Σ score / number of runs.","Three hypothetical accuracies are 82%,78%,83%. Include them in that order. The min and max are descriptive and are not a confidence interval.","Mean accuracy is 81%, with observed range 78% to 83%."]} />

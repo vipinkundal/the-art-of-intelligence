@@ -1,57 +1,56 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A transposition table caches values for positions reached through different move orders.",
+  "hook": "Read the depth and bound flag before using the score.",
+  "overview": "A transposition table caches search evidence for a position reached through different move histories. A compatible exact entry can answer a later query. A lower or upper bound can justify a cutoff when it crosses the current window. Match the state, evaluation perspective and search contract before trusting either kind of entry.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on a position, legal actions, players or chance events, and a payoff model."
+      "title": "State identity includes the rules",
+      "explanation": "The routes share one entry only if they lead to the same future game. Side to move and any rights or history that affect legal moves or draw conditions belong in the key or in an explicit compatibility check."
     },
     {
-      "title": "Core rule",
-      "explanation": "Hash a canonical position and store its searched depth, value, bound type, and often best move."
+      "title": "A bound answers only some windows",
+      "explanation": "A lower bound at or above beta proves the score already meets the caller's cutoff threshold. If the bound lies below beta, it may tighten alpha in a compatible search. The lab instead reopens the full window to show what remains unresolved."
     },
     {
-      "title": "Guarantee or tradeoff",
-      "explanation": "Caching saves repeated work and improves ordering, but collisions and stale shallow entries require careful replacement rules."
+      "title": "Depth describes the evidence",
+      "explanation": "At one ply a heuristic can return 4 for T, while two plies expose a backed-up value of 7. Exactness refers to the search objective and horizon that produced the value. Some engines reuse deeper results under a deliberate policy that can change the nominal fixed-depth result."
     }
   ],
   "process": [
-    "Represent the task using a position, legal actions, players or chance events, and a payoff model.",
-    "Apply the central rule: Hash a canonical position and store its searched depth, value, bound type, and often best move.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: Caching saves repeated work and improves ordering, but collisions and stale shallow entries require careful replacement rules."
+    "Compute a key from the position and rule-relevant context.",
+    "Check the stored depth, score convention and bound flag.",
+    "Return compatible evidence when it answers the window or search the remaining work."
   ],
   "formulas": [
     {
-      "label": "Transposition tables rule",
-      "expression": "entry = table[hash(position)] = (depth,value,bound,best_move)",
-      "meaning": "Caching saves repeated work and improves ordering, but collisions and stale shallow entries require careful replacement rules."
+      "label": "Definition and assumptions",
+      "expression": "LOWER(b) permits cutoff if b ≥ β. UPPER(b) permits cutoff if b ≤ α.",
+      "meaning": "Histories A and B reach the same MAX position T. Its two MIN children have terminal values (6,8) and (9,7). The lab requests depth two and uses exact depth matching because a different horizon can change a heuristic value. The first route has already stored the selected entry. On a probe that cannot answer, this lab starts a fresh full-window search to expose the exact reference value."
     }
   ],
   "example": {
-    "title": "Transposition tables in a small case",
-    "setup": "Reach the same chess position by exchanging the order of two independent moves.",
+    "title": "A cutoff without an exact score",
+    "setup": "Probe T with a depth-two lower bound of 6.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Hash a canonical position and store its searched depth, value, bound type, and often best move.",
-      "Check the outcome against the goal and stated assumptions."
+      "At β=5, six meets the cutoff condition.",
+      "At β=7, the same bound leaves the cutoff unresolved.",
+      "The lab's full-window fallback visits four terminals and returns 7."
     ],
-    "result": "The second path reuses the earlier search result instead of expanding the position again."
+    "result": "The first probe returns a lower bound. The fallback establishes an exact value."
   },
   "pitfalls": [
-    "Zobrist-hash collisions need verification or sufficiently safe handling.",
-    "Evaluation quality and move ordering can dominate nominal search depth.",
-    "Do not assume a two-player zero-sum rule applies to stochastic, hidden-information, or multiplayer games."
+    "Transpositions share a state. Repetition along the current path can require a separate rule check.",
+    "A table index collision can send a lookup to a different position. Verify the stored key before treating a probe as a hit."
   ],
-  "implementation": [],
+  "implementation": [
+    "Store depth, bound type and score from a documented evaluation perspective.",
+    "Measure hits, usable cutoffs and actual node work separately. A compatible cached move can also help order the search."
+  ],
   "takeaways": [
-    "A transposition table caches values for positions reached through different move orders.",
-    "Hash a canonical position and store its searched depth, value, bound type, and often best move.",
-    "Caching saves repeated work and improves ordering, but collisions and stale shallow entries require careful replacement rules.",
-    "The second path reuses the earlier search result instead of expanding the position again."
+    "Depth-two LOWER(6) cuts at β=5. At β=7 the same entry leaves work to do. The stored number still gives useful information about T.",
+    "Distinguish saved evaluation work from the prior cost of filling the table."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A transposition table caches values for positions reached through different move orders.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Transposition tables illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A transposition table caches search evidence for a position reached through different move histories. A compatible exact entry can answer a later query. A lower or upper bound can justify a cutoff when it crosses the current window. Match the state, evaluation perspective and search contract before trusting either kind of entry.","Decide when a cached score satisfies a search window.","Distinguish saved evaluation work from the prior cost of filling the table.","Read the depth and bound flag before using the score.","LOWER(b) permits cutoff if b ≥ β. UPPER(b) permits cutoff if b ≤ α.","Histories A and B reach the same MAX position T. Its two MIN children have terminal values (6,8) and (9,7). The lab requests depth two and uses exact depth matching because a different horizon can change a heuristic value. The first route has already stored the selected entry. On a probe that cannot answer, this lab starts a fresh full-window search to expose the exact reference value.","Depth-two LOWER(6) cuts at β=5. At β=7 the same entry leaves work to do. The stored number still gives useful information about T."]} />

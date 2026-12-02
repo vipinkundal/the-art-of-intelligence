@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Knowledge distillation trains a student model to match a teacher's softened predictions or internal representations.",
+  "hook": "Soft targets carry class structure",
+  "overview": "Distillation trains a student to match information from a teacher. Soft class targets can expose relative scores among alternatives, while an additional hard-label loss can preserve a direct training signal.",
   "concepts": [
     {
-      "title": "Teacher",
-      "explanation": "A stronger model or ensemble that supplies target behavior."
+      "title": "Soft targets carry class structure",
+      "explanation": "At finite temperature the teacher assigns relative mass to nonwinning classes. A hard argmax target drops those ratios."
     },
     {
-      "title": "Student",
-      "explanation": "A usually smaller or faster model optimized to imitate the teacher."
-    },
-    {
-      "title": "Temperature",
-      "explanation": "A scale that softens logits so non-maximal class relationships become visible."
+      "title": "Log-odds are divided by temperature",
+      "explanation": "Taking a probability ratio cancels softmax's common denominator and isolates the logit gap."
     }
   ],
-  "process": [
-    "Run the teacher on training inputs, often without gradient updates.",
-    "Soften teacher and student logits with temperature T.",
-    "Measure their distribution or feature mismatch.",
-    "Combine distillation and ground-truth losses to update the student."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Soft targets",
-      "expression": "p_T = softmax(z/T)",
-      "meaning": "expose relative class preferences with temperature T"
-    },
-    {
-      "label": "Student objective",
-      "expression": "L = alpha L_hard + (1-alpha) T^2 KL(p_teacher,T || p_student,T)",
-      "meaning": "balance labels with teacher imitation"
+      "label": "Definition and assumptions",
+      "expression": "qᵢ(T)=exp(zᵢ/T)/Σⱼexp(zⱼ/T).",
+      "meaning": "Use teacher logits [3,1,0] and T=1,2,4. The lab computes teacher targets and does not fit a student."
     }
   ],
   "example": {
-    "title": "Distill an image classifier",
-    "setup": "A large teacher assigns probabilities (0.70,0.25,0.05) while the label is class 1.",
+    "title": "Compare a logit gap at two temperatures",
+    "setup": "Focus on classes one and two.",
     "steps": [
-      "The hard label says only that class 1 is correct.",
-      "The teacher also signals that class 2 resembles the input more than class 3.",
-      "The student learns from both signals."
+      "Their odds ratio is exp(2) at T=1.",
+      "At T=2 their odds ratio falls to exp(1)."
     ],
-    "result": "The student can inherit useful class structure while using fewer parameters."
+    "result": "The higher temperature softens preferences while preserving class order."
   },
   "pitfalls": [
-    "A biased or incorrect teacher transfers its errors to the student.",
-    "Temperature, loss balance, data coverage, and student capacity strongly affect results.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "A student can copy the teacher's errors and biases.",
+    "Temperature changes how strongly the soft loss contributes to gradients unless its weight is adjusted."
   ],
-  "implementation": [],
+  "implementation": [
+    "Use compatible label order and temperature conventions on both sides of the distillation loss."
+  ],
   "takeaways": [
-    "Knowledge distillation trains a student model to match a teacher's softened predictions or internal representations.",
-    "Student loss combines ordinary supervision with a temperature-scaled divergence from teacher outputs or selected features.",
-    "Distillation supports deployment compression, ensemble transfer, model-family transfer, and self-distillation.",
-    "A biased or incorrect teacher transfers its errors to the student."
+    "The higher temperature softens preferences while preserving class order.",
+    "Soft targets carry class structure"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Knowledge distillation trains a student model to match a teacher's softened predictions or internal representations.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Knowledge distillation illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Distillation trains a student to match information from a teacher. Soft class targets can expose relative scores among alternatives, while an additional hard-label loss can preserve a direct training signal.","Reproduce the calculation in “Compare a logit gap at two temperatures”.","Soft targets carry class structure","Soft targets carry class structure","qᵢ(T)=exp(zᵢ/T)/Σⱼexp(zⱼ/T).","Use teacher logits [3,1,0] and T=1,2,4. The lab computes teacher targets and does not fit a student.","The higher temperature softens preferences while preserving class order."]} />

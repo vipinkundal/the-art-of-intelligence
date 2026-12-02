@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Score matching learns gradients of the data density rather than the density itself.",
+  "hook": "The log gradient points locally uphill",
+  "overview": "A score is the gradient of log density with respect to data coordinates. Score matching learns a field by comparing its values or derivatives under an objective that does not require evaluating a normalizing constant.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "score function"
+      "title": "The log gradient points locally uphill",
+      "explanation": "Scores are positive on the negative side of this Gaussian and negative on the positive side."
     },
     {
-      "title": "Concept",
-      "explanation": "log-density gradients"
-    },
-    {
-      "title": "Concept",
-      "explanation": "unnormalized models"
-    },
-    {
-      "title": "Concept",
-      "explanation": "connection to denoising"
+      "title": "A normalizing constant cancels",
+      "explanation": "A constant shift of log density has derivative zero. Local scores do not by themselves specify normalization across disconnected components."
     }
   ],
-  "process": [
-    "The score is the gradient of log density with respect to the data. Score matching objectives train a model to estimate that vector field without requiring normalized density values."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "s(x)=d log p(x)/dx. For p=N(0,1), s(x)=−x.",
+      "meaning": "Evaluate density and score at x=−2,0,2. The scalar density is standard normal."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A score model around a noisy image predicts the direction that moves the image toward higher data density.",
-    "steps": [],
-    "result": "A score model around a noisy image predicts the direction that moves the image toward higher data density."
+    "title": "Compare both tails",
+    "setup": "Read x=−2 and x=2.",
+    "steps": [
+      "The two density values agree by symmetry.",
+      "The scores are +2 and −2."
+    ],
+    "result": "Equal density does not imply equal slope."
   },
   "pitfalls": [
-    "Raw score matching can be hard in high dimensions.",
-    "Boundary conditions and noise levels matter."
+    "The gradient is with respect to input, not parameters.",
+    "Score-matching identities based on integration by parts need suitable regularity and boundary assumptions."
   ],
-  "implementation": [],
+  "implementation": [
+    "Validate sign and magnitude on an analytic density before training a score network."
+  ],
   "takeaways": [
-    "Score matching matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Equal density does not imply equal slope.",
+    "A normalizing constant cancels"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Score matching learns gradients of the data density rather than the density itself.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Score matching illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A score is the gradient of log density with respect to data coordinates. Score matching learns a field by comparing its values or derivatives under an objective that does not require evaluating a normalizing constant.","Work through “Compare both tails”.","A normalizing constant cancels","The log gradient points locally uphill","s(x)=d log p(x)/dx. For p=N(0,1), s(x)=−x.","Evaluate density and score at x=−2,0,2. The scalar density is standard normal.","Equal density does not imply equal slope."]} />

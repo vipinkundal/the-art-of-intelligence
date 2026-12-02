@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Continuous normalizing flows define transformations through differential equations instead of discrete layers.",
+  "hook": "The trajectory and its density follow different equations",
+  "overview": "A continuous normalizing flow transports a density by solving an ODE. Along a trajectory, the instantaneous log-density change equals the negative divergence of the velocity field. This replaces a finite-step Jacobian determinant with an integral.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "neural ODEs"
+      "title": "The trajectory and its density follow different equations",
+      "explanation": "Position grows exponentially while log density declines linearly."
     },
     {
-      "title": "Concept",
-      "explanation": "instantaneous change of variables"
-    },
-    {
-      "title": "Concept",
-      "explanation": "ODE integration"
-    },
-    {
-      "title": "Concept",
-      "explanation": "FFJORD-style trace estimation"
+      "title": "Divergence measures expansion, not speed",
+      "explanation": "A spatially constant translation field has zero divergence even when it moves samples quickly."
     }
   ],
-  "process": [
-    "A neural ODE specifies dx/dt. The model integrates both the state and the density change, often using trace estimators for scalability."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "dx/dt=v(t,x). d log p_t(x_t)/dt=−∇·v(t,x_t).",
+      "meaning": "Use the scalar field v=x and x(0)=1. Evaluate t=0,0.5,1. There is no numerical approximation in this fixture."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A continuous flow can smoothly warp a Gaussian cloud into a two-moons distribution.",
-    "steps": [],
-    "result": "A continuous flow can smoothly warp a Gaussian cloud into a two-moons distribution."
+    "title": "Evaluate time one",
+    "setup": "Start at x=1.",
+    "steps": [
+      "The state becomes e.",
+      "The integrated divergence is 1."
+    ],
+    "result": "Log density along the trajectory has changed by −1."
   },
   "pitfalls": [
-    "ODE solvers can be slow or numerically sensitive.",
-    "Tolerances affect both speed and accuracy."
+    "The sign is for a forward trajectory paired with the transported density.",
+    "Approximating the divergence or solving the ODE produces numerical error."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check the density correction with an analytically solvable field before using trace estimation."
+  ],
   "takeaways": [
-    "Continuous normalizing flows matters because it shows how exact likelihood, reversible computation, and tractable sampling trade off against architectural constraints. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Log density along the trajectory has changed by −1.",
+    "Divergence measures expansion, not speed"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Continuous normalizing flows define transformations through differential equations instead of discrete layers.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Continuous normalizing flows illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A continuous normalizing flow transports a density by solving an ODE. Along a trajectory, the instantaneous log-density change equals the negative divergence of the velocity field. This replaces a finite-step Jacobian determinant with an integral.","Work through “Evaluate time one”.","Divergence measures expansion, not speed","The trajectory and its density follow different equations","dx/dt=v(t,x). d log p_t(x_t)/dt=−∇·v(t,x_t).","Use the scalar field v=x and x(0)=1. Evaluate t=0,0.5,1. There is no numerical approximation in this fixture.","Log density along the trajectory has changed by −1."]} />

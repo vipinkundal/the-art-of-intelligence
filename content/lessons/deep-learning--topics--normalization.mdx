@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Normalization controls activation or weight statistics to make optimization better conditioned and more predictable.",
+  "hook": "Fit and apply are separate operations",
+  "overview": "Input standardization expresses values on a common scale using statistics fitted to a reference set. Deployment typically applies that same transform so the model sees the feature convention used during training.",
   "concepts": [
     {
-      "title": "Normalization axes",
-      "explanation": "The dimensions used to compute mean or scale determine which examples, tokens, channels, or features interact."
+      "title": "Fit and apply are separate operations",
+      "explanation": "Statistics fitted on held-out data can leak information. Fit on the training partition and apply the saved transform to validation and deployment."
     },
     {
-      "title": "Affine recovery",
-      "explanation": "Learned gamma and beta let the network restore a useful scale and shift after standardization."
-    },
-    {
-      "title": "Training versus inference",
-      "explanation": "Some methods use batch estimates during training and stored running estimates during inference."
+      "title": "A standard score has a reference population",
+      "explanation": "The sign describes which side of the fitted mean a value lies on. Its magnitude counts reference scale units."
     }
   ],
-  "process": [
-    "Choose the axes over which statistics are computed.",
-    "Center and/or scale the values with a stabilizing epsilon.",
-    "Apply learned gain and bias when the method supports them.",
-    "Use the method's correct evaluation-time statistics."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Standard normalization",
-      "expression": "y = gamma * (x - mean)/sqrt(variance + epsilon) + beta",
-      "meaning": "standardize then learn a new scale and offset"
+      "label": "Definition and assumptions",
+      "expression": "z=(x−μ)/σ.",
+      "meaning": "Compare a training mean/scale of 10/3 with an alternate reference of 16/6 for values 4,10,16. These are supplied parameters rather than estimated in the browser."
     }
   ],
   "example": {
-    "title": "Normalize a feature vector",
-    "setup": "Take x=(1,2,3), mean=2, and variance=2/3.",
+    "title": "One value, two interpretations",
+    "setup": "Use x=16.",
     "steps": [
-      "Subtract the mean to get (-1,0,1).",
-      "Divide by sqrt(2/3 + epsilon).",
-      "Apply gamma and beta if learned."
+      "Training statistics give (16−10)/3=2.",
+      "The alternate reference places 16 at its mean, giving 0."
     ],
-    "result": "The normalized coordinates are centered and share a controlled scale."
+    "result": "Changing the reference changes the model input for the same raw value."
   },
   "pitfalls": [
-    "Using the wrong axes changes the model, not just its numerical scale.",
-    "Very small batches can make batch-dependent statistics noisy or biased.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "A zero or tiny scale needs an explicit policy.",
+    "Reordering features without reordering saved statistics applies the wrong transform."
   ],
-  "implementation": [],
+  "implementation": [
+    "Version feature order, means, scales and zero-scale handling alongside the model."
+  ],
   "takeaways": [
-    "Normalization controls activation or weight statistics to make optimization better conditioned and more predictable.",
-    "A normalization rule computes selected statistics, rescales values, and usually restores learned scale and offset parameters.",
-    "Normalization enables larger learning rates, stabilizes deep residual stacks, and reduces sensitivity to parameter scale.",
-    "Using the wrong axes changes the model, not just its numerical scale."
+    "Changing the reference changes the model input for the same raw value.",
+    "Fit and apply are separate operations"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Normalization controls activation or weight statistics to make optimization better conditioned and more predictable.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Normalization illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Input standardization expresses values on a common scale using statistics fitted to a reference set. Deployment typically applies that same transform so the model sees the feature convention used during training.","Reproduce the calculation in “One value, two interpretations”.","Fit and apply are separate operations","Fit and apply are separate operations","z=(x−μ)/σ.","Compare a training mean/scale of 10/3 with an alternate reference of 16/6 for values 4,10,16. These are supplied parameters rather than estimated in the browser.","Changing the reference changes the model input for the same raw value."]} />

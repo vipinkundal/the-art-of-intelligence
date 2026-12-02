@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Latent diffusion runs diffusion in a compressed latent space instead of raw pixels.",
+  "hook": "A smaller side means quadratically fewer sites",
+  "overview": "Latent diffusion runs the denoiser on an autoencoder's spatial representation and decodes after sampling. Compression can reduce spatial computation, while the autoencoder's reconstruction sets a limit on recoverable detail.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "autoencoder compression"
+      "title": "A smaller side means quadratically fewer sites",
+      "explanation": "Downsampling by four per axis leaves one sixteenth as many spatial sites."
     },
     {
-      "title": "Concept",
-      "explanation": "latent-space denoising"
-    },
-    {
-      "title": "Concept",
-      "explanation": "cross-attention conditioning"
-    },
-    {
-      "title": "Concept",
-      "explanation": "decoder artifacts"
+      "title": "The decoder participates in sample quality",
+      "explanation": "Texture or geometry lost during encoding can also be difficult to recover from generated latents."
     }
   ],
-  "process": [
-    "An autoencoder compresses images into latent tensors. The diffusion model denoises those latents, and the decoder converts the final latent back to pixels."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Sites=(S/f)² for image side S and downsampling factor f.",
+      "meaning": "Use image side 64 and factors 2,4,8. Count spatial sites only, regardless of channel widths."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "Stable Diffusion denoises latent image representations before decoding them into pixels.",
-    "steps": [],
-    "result": "Stable Diffusion denoises latent image representations before decoding them into pixels."
+    "title": "Downsample by eight",
+    "setup": "Use the smallest grid.",
+    "steps": [
+      "The latent side is 64/8=8.",
+      "The grid has 64 sites instead of 4096."
+    ],
+    "result": "The site count is 64 times smaller."
   },
   "pitfalls": [
-    "The autoencoder limits final image fidelity.",
-    "Latent artifacts can be hard to distinguish from diffusion artifacts."
+    "The site ratio does not give the end-to-end speedup.",
+    "Mismatch in latent value scaling can break a pretrained sampler."
   ],
-  "implementation": [],
+  "implementation": [
+    "Measure autoencoder reconstruction and verify latent scaling conventions before training a denoiser."
+  ],
   "takeaways": [
-    "Latent diffusion matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The site count is 64 times smaller.",
+    "The decoder participates in sample quality"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Latent diffusion runs diffusion in a compressed latent space instead of raw pixels.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Latent diffusion illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Latent diffusion runs the denoiser on an autoencoder's spatial representation and decodes after sampling. Compression can reduce spatial computation, while the autoencoder's reconstruction sets a limit on recoverable detail.","Work through “Downsample by eight”.","The decoder participates in sample quality","A smaller side means quadratically fewer sites","Sites=(S/f)² for image side S and downsampling factor f.","Use image side 64 and factors 2,4,8. Count spatial sites only, regardless of channel widths.","The site count is 64 times smaller."]} />

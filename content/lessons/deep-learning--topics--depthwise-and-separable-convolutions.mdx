@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Depthwise separable convolution splits spatial filtering from channel mixing to reduce parameters and computation.",
+  "hook": "Pointwise mixing can dominate the remaining cost",
+  "overview": "Depthwise convolution applies separate spatial kernels per input channel. A pointwise convolution can then mix those channel responses. The pair imposes a factorization on the full spatial-channel operator.",
   "concepts": [
     {
-      "title": "Depthwise stage",
-      "explanation": "One or more spatial filters operate independently on each input channel."
+      "title": "Pointwise mixing can dominate the remaining cost",
+      "explanation": "Its cost grows with both input and output channels, while depthwise cost is independent of the requested output width here."
     },
     {
-      "title": "Pointwise stage",
-      "explanation": "A 1x1 convolution forms learned combinations across channels."
-    },
-    {
-      "title": "Depth multiplier",
-      "explanation": "The number of depthwise output maps created per input channel."
+      "title": "One spatial filter is reused in multiple outputs",
+      "explanation": "The pointwise layer can scale and combine depthwise responses, but it cannot give each output an independent spatial kernel for the same input channel."
     }
   ],
-  "process": [
-    "Apply a KxK spatial kernel to each channel separately.",
-    "Keep or expand the per-channel feature maps.",
-    "Apply 1x1 kernels across channels.",
-    "Compare cost and accuracy with a standard convolution."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Standard cost",
-      "expression": "K^2 C_in C_out H W",
-      "meaning": "multiply spatial and channel mixing together"
-    },
-    {
-      "label": "Separable cost",
-      "expression": "K^2 C_in H W + C_in C_out H W",
-      "meaning": "sum depthwise spatial and pointwise channel costs"
+      "label": "Definition and assumptions",
+      "expression": "Dense=k²IO. Depthwise + pointwise=k²I+IO.",
+      "meaning": "Eight input channels, multiplier one, 3×3 kernels, no bias. Vary output channels 8,16,32."
     }
   ],
   "example": {
-    "title": "Compare parameter counts",
-    "setup": "Use K=3, C_in=32, and C_out=64.",
+    "title": "Compare sixteen outputs",
+    "setup": "Set O=16.",
     "steps": [
-      "Standard convolution has 9*32*64=18,432 weights.",
-      "Depthwise stage has 9*32=288 weights.",
-      "Pointwise stage has 32*64=2,048 weights."
+      "The dense convolution uses 9·8·16=1152 weights.",
+      "The factorized pair uses 72+128=200."
     ],
-    "result": "The separable block uses 2,336 weights, far fewer than the standard layer."
+    "result": "The factorization uses fewer weights in this case."
   },
   "pitfalls": [
-    "Reduced channel interaction in the depthwise stage can lower accuracy if the block is too narrow.",
-    "Actual hardware speedup may lag theoretical FLOP reduction because memory access and kernel support matter.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Fewer weights do not guarantee less latency on every backend.",
+    "A single depthwise multiplier limits the independent spatial filters available before mixing."
   ],
-  "implementation": [],
+  "implementation": [
+    "Profile actual activation traffic and grouped-convolution kernels on the target device."
+  ],
   "takeaways": [
-    "Depthwise separable convolution splits spatial filtering from channel mixing to reduce parameters and computation.",
-    "A depthwise kernel filters each input channel independently, then a one-by-one pointwise convolution mixes channels.",
-    "These layers make mobile, edge, and large-resolution models substantially cheaper while preserving useful spatial modeling.",
-    "Reduced channel interaction in the depthwise stage can lower accuracy if the block is too narrow."
+    "The factorization uses fewer weights in this case.",
+    "Pointwise mixing can dominate the remaining cost"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Depthwise separable convolution splits spatial filtering from channel mixing to reduce parameters and computation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Depthwise and separable convolutions illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Depthwise convolution applies separate spatial kernels per input channel. A pointwise convolution can then mix those channel responses. The pair imposes a factorization on the full spatial-channel operator.","Reproduce the calculation in “Compare sixteen outputs”.","Pointwise mixing can dominate the remaining cost","Pointwise mixing can dominate the remaining cost","Dense=k²IO. Depthwise + pointwise=k²I+IO.","Eight input channels, multiplier one, 3×3 kernels, no bias. Vary output channels 8,16,32.","The factorization uses fewer weights in this case."]} />

@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Autoregressive language models generate text one token at a time by predicting the next token from previous context.",
+  "hook": "A token has no single probability across contexts",
+  "overview": "An autoregressive language model assigns a conditional distribution to the next token given earlier tokens. Repeatedly sampling from these conditionals defines a joint sequence model in the chosen order.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "next-token prediction"
+      "title": "A token has no single probability across contexts",
+      "explanation": "The table after BOS differs from the table after A or B."
     },
     {
-      "title": "Concept",
-      "explanation": "context windows"
-    },
-    {
-      "title": "Concept",
-      "explanation": "temperature and top-k or nucleus sampling"
-    },
-    {
-      "title": "Concept",
-      "explanation": "teacher-forced training versus free-running generation"
+      "title": "Decoding chooses a policy over the conditional distribution",
+      "explanation": "Greedy selection and sampling use the same original probabilities differently. A greedy token sequence can differ from the highest-probability complete sequence."
     }
   ],
-  "process": [
-    "Training maximizes next-token likelihood over sequences. At generation time, the model produces a distribution over the next token, a sampler chooses one token, and that token is appended to the context for the next step."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "P(x₁,…,x_T)=∏ₜP(xₜ|x_<ₜ).",
+      "meaning": "The vocabulary is A and B at each displayed prediction. The fixed conditional P(A) is 0.6 after BOS, 0.25 after A and 0.8 after B. The lab models a finite prefix with no stop token."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A small decoder-only model can learn character-level Shakespeare by predicting one character at a time and sampling repeatedly from the predicted distribution.",
-    "steps": [],
-    "result": "A small decoder-only model can learn character-level Shakespeare by predicting one character at a time and sampling repeatedly from the predicted distribution."
+    "title": "Score the prefix AA",
+    "setup": "Read BOS and BOS A.",
+    "steps": [
+      "First A has probability 0.6.",
+      "Second A conditioned on the first has probability 0.25."
+    ],
+    "result": "The joint probability of this two-token prefix is 0.15."
   },
   "pitfalls": [
-    "Errors compound because every sampled token becomes future context.",
-    "High likelihood does not guarantee factuality, usefulness, or controllability."
+    "Truncating or reshaping the distribution changes the generation policy.",
+    "A normalized model over variable-length sequences needs a convention for stopping."
   ],
-  "implementation": [],
+  "implementation": [
+    "Record tokenizer, prompt boundary and decoding configuration when evaluating samples."
+  ],
   "takeaways": [
-    "Autoregressive language models matters because it makes generation measurable with next-step likelihood and gives builders direct control over sampling order. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The joint probability of this two-token prefix is 0.15.",
+    "Decoding chooses a policy over the conditional distribution"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Autoregressive language models generate text one token at a time by predicting the next token from previous context.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Autoregressive language models illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An autoregressive language model assigns a conditional distribution to the next token given earlier tokens. Repeatedly sampling from these conditionals defines a joint sequence model in the chosen order.","Reproduce the calculation in “Score the prefix AA”.","Decoding chooses a policy over the conditional distribution","A token has no single probability across contexts","P(x₁,…,x_T)=∏ₜP(xₜ|x_<ₜ).","The vocabulary is A and B at each displayed prediction. The fixed conditional P(A) is 0.6 after BOS, 0.25 after A and 0.8 after B. The lab models a finite prefix with no stop token.","The joint probability of this two-token prefix is 0.15."]} />

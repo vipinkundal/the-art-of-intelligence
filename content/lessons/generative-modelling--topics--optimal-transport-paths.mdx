@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Optimal-transport paths move probability mass between distributions with transport-inspired geometry.",
+  "hook": "Pairings change path intersections",
+  "overview": "Optimal transport chooses a coupling that minimizes a prescribed transport cost between endpoint laws. Displacement interpolation follows straight lines between paired endpoints. Straight sample lines alone do not make the coupling optimal.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "transport couplings"
+      "title": "Pairings change path intersections",
+      "explanation": "Crossed samples meet and exchange order. Ordered samples move away from zero without crossing."
     },
     {
-      "title": "Concept",
-      "explanation": "Wasserstein geometry"
-    },
-    {
-      "title": "Concept",
-      "explanation": "OT conditional flow matching"
-    },
-    {
-      "title": "Concept",
-      "explanation": "path efficiency"
+      "title": "Expected cost distinguishes the couplings",
+      "explanation": "Each ordered pair moves one unit. Each crossed pair moves three units, giving nine times the squared cost. Any coupling here mixes the two assignments."
     }
   ],
-  "process": [
-    "Transport couplings pair source and target samples. Flow matching can use these couplings to define paths and velocities with better geometry."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "X_t=(1−t)X₀+tX₁. Cost=E[(X₁−X₀)²].",
+      "meaning": "The source puts equal mass at −1 and 1 and the target at −2 and 2. Compare the ordered coupling with the crossed coupling. The cost uses squared displacement."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "An OT path can pair noise and data samples so the learned velocity field moves mass with less crossing.",
-    "steps": [],
-    "result": "An OT path can pair noise and data samples so the learned velocity field moves mass with less crossing."
+    "title": "Compare midpoint positions",
+    "setup": "Set t=0.5.",
+    "steps": [
+      "The ordered pair sits at −1.5 and 1.5.",
+      "The crossed pair sits at 0.5 and −0.5."
+    ],
+    "result": "The same endpoint measures give different intermediate support and transport cost."
   },
   "pitfalls": [
-    "Exact optimal transport can be expensive.",
-    "Approximate couplings may introduce bias or complexity."
+    "Minibatch OT can approximate a full-data problem without solving it exactly.",
+    "Changing the ground cost can change which assignment is optimal."
   ],
-  "implementation": [],
+  "implementation": [
+    "Declare the cost, weighting and scope of the coupling before interpreting a path."
+  ],
   "takeaways": [
-    "Optimal-transport paths matters because it connects diffusion-style generation with continuous flows, ODE solvers, and fast deterministic sampling. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The same endpoint measures give different intermediate support and transport cost.",
+    "Expected cost distinguishes the couplings"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Optimal-transport paths move probability mass between distributions with transport-inspired geometry.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Optimal-transport paths illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Optimal transport chooses a coupling that minimizes a prescribed transport cost between endpoint laws. Displacement interpolation follows straight lines between paired endpoints. Straight sample lines alone do not make the coupling optimal.","Work through “Compare midpoint positions”.","Expected cost distinguishes the couplings","Pairings change path intersections","X_t=(1−t)X₀+tX₁. Cost=E[(X₁−X₀)²].","The source puts equal mass at −1 and 1 and the target at −2 and 2. Compare the ordered coupling with the crossed coupling. The cost uses squared displacement.","The same endpoint measures give different intermediate support and transport cost."]} />

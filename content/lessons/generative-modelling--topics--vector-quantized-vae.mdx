@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Vector-quantized VAEs use discrete latent codes selected from a learned codebook.",
+  "hook": "Nearest-code lookup partitions the latent space",
+  "overview": "A VQ-VAE replaces a continuous encoder output with the nearest learned codebook vector before decoding. Code indices form a discrete representation that can be modeled by a separate prior for generation.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "codebooks"
+      "title": "Nearest-code lookup partitions the latent space",
+      "explanation": "In one dimension the boundaries sit halfway between adjacent code entries."
     },
     {
-      "title": "Concept",
-      "explanation": "nearest-neighbor quantization"
-    },
-    {
-      "title": "Concept",
-      "explanation": "commitment loss"
-    },
-    {
-      "title": "Concept",
-      "explanation": "discrete latent modelling"
+      "title": "Training must address the discrete selection",
+      "explanation": "The original formulation uses a straight-through gradient for the encoder on the reconstruction path and separate terms for codebook and commitment updates."
     }
   ],
-  "process": [
-    "The encoder output is replaced by the nearest codebook vector. The decoder reconstructs from these discrete codes, while commitment and codebook losses keep the dictionary useful."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "k=argmin_j ‖z_e−e_j‖². Decoder receives e_k.",
+      "meaning": "Use a scalar codebook [−1,0,2] and encoder outputs −0.8,0.2,1.6. The lab holds the codebook fixed and only performs lookup."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A VQ-VAE can compress images into discrete tokens that a transformer later models autoregressively.",
-    "steps": [],
-    "result": "A VQ-VAE can compress images into discrete tokens that a transformer later models autoregressively."
+    "title": "Find the code for 1.6",
+    "setup": "Choose the largest encoder output.",
+    "steps": [
+      "Its distance squared to code 2 is 0.16.",
+      "Its distance squared to code 0 is 2.56."
+    ],
+    "result": "The decoder receives code vector 2."
   },
   "pitfalls": [
-    "Codes can collapse or go unused.",
-    "Quantization introduces optimization challenges."
+    "A larger codebook can still leave many entries unused.",
+    "Nearest-code reconstruction does not itself supply code frequencies for generation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect code usage and reconstruction quality before fitting a prior over indices."
+  ],
   "takeaways": [
-    "Vector-quantized VAE matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The decoder receives code vector 2.",
+    "Training must address the discrete selection"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Vector-quantized VAEs use discrete latent codes selected from a learned codebook.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Vector-quantized VAE illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A VQ-VAE replaces a continuous encoder output with the nearest learned codebook vector before decoding. Code indices form a discrete representation that can be modeled by a separate prior for generation.","Reproduce the calculation in “Find the code for 1.6”.","Training must address the discrete selection","Nearest-code lookup partitions the latent space","k=argmin_j ‖z_e−e_j‖². Decoder receives e_k.","Use a scalar codebook [−1,0,2] and encoder outputs −0.8,0.2,1.6. The lab holds the codebook fixed and only performs lookup.","The decoder receives code vector 2."]} />

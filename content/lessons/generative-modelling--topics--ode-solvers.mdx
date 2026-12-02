@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "ODE solvers numerically integrate the learned velocity field during sampling.",
+  "hook": "Euler holds the slope fixed within a step",
+  "overview": "An ODE solver advances a state by approximating the integral of its derivative. Forward Euler uses the derivative from the start of each step. Smaller steps can reduce discretization error, at the cost of more evaluations.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "Euler method"
+      "title": "Euler holds the slope fixed within a step",
+      "explanation": "The derivative changes as the state changes, which the coarse scheme misses."
     },
     {
-      "title": "Concept",
-      "explanation": "Runge-Kutta methods"
-    },
-    {
-      "title": "Concept",
-      "explanation": "step size"
-    },
-    {
-      "title": "Concept",
-      "explanation": "solver error and stability"
+      "title": "Error is distinct from model error",
+      "explanation": "The field in this lab is exact. The gap comes entirely from numerical integration."
     }
   ],
-  "process": [
-    "Solvers such as Euler, midpoint, or Runge-Kutta methods approximate the continuous trajectory with discrete steps. Step size controls speed and accuracy."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "xₖ₊₁=xₖ+h·v(tₖ,xₖ), h=1/N.",
+      "meaning": "Use x′=−x with x(0)=1 and integrate to time one. Compare one, two and eight uniform steps with e⁻¹."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A flow-matching sampler may use 20 Euler steps to move a latent from noise to a generated image.",
-    "steps": [],
-    "result": "A flow-matching sampler may use 20 Euler steps to move a latent from noise to a generated image."
+    "title": "Use two steps",
+    "setup": "Take h=0.5.",
+    "steps": [
+      "The first step gives 0.5.",
+      "The second gives 0.25, while the exact endpoint is about 0.368."
+    ],
+    "result": "Two Euler steps underestimate the endpoint by about 0.118."
   },
   "pitfalls": [
-    "Too few steps can produce artifacts.",
-    "Very accurate solvers may be unnecessarily slow for learned fields."
+    "Smaller steps alone can be inefficient for stiff systems.",
+    "An endpoint difference does not capture all errors along the path."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare step refinement and solver evaluation count while holding the vector field fixed."
+  ],
   "takeaways": [
-    "ODE solvers matters because it connects diffusion-style generation with continuous flows, ODE solvers, and fast deterministic sampling. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Two Euler steps underestimate the endpoint by about 0.118.",
+    "Error is distinct from model error"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["ODE solvers numerically integrate the learned velocity field during sampling.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This ODE solvers illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An ODE solver advances a state by approximating the integral of its derivative. Forward Euler uses the derivative from the start of each step. Smaller steps can reduce discretization error, at the cost of more evaluations.","Work through “Use two steps”.","Error is distinct from model error","Euler holds the slope fixed within a step","xₖ₊₁=xₖ+h·v(tₖ,xₖ), h=1/N.","Use x′=−x with x(0)=1 and integrate to time one. Compare one, two and eight uniform steps with e⁻¹.","Two Euler steps underestimate the endpoint by about 0.118."]} />

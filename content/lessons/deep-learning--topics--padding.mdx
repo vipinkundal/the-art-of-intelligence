@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Padding adds values around an input boundary to control output size and what filters see near edges.",
+  "hook": "Shape preservation does not preserve boundary behavior",
+  "overview": "Padding extends the domain on which a kernel can be evaluated. Zero padding introduces literal zeros outside the image, affecting responses near the border as well as the output shape.",
   "concepts": [
     {
-      "title": "Valid padding",
-      "explanation": "No values are added, so only fully contained windows produce outputs."
+      "title": "Shape preservation does not preserve boundary behavior",
+      "explanation": "The first and last outputs each depend on an artificial zero."
     },
     {
-      "title": "Same padding",
-      "explanation": "Padding is selected so stride-one output usually matches input size."
-    },
-    {
-      "title": "Boundary condition",
-      "explanation": "The chosen values express an assumption about what exists beyond the observed field."
+      "title": "Count both sides",
+      "explanation": "Increasing symmetric padding by one extends the domain by two samples, so a unit-stride layer gains two output positions."
     }
   ],
-  "process": [
-    "Choose desired output size and boundary behavior.",
-    "Compute left, right, top, and bottom pad widths.",
-    "Construct the extended input using the selected rule.",
-    "Apply the convolution and confirm the resulting spatial dimensions."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Output size",
-      "expression": "N_out = floor((N + 2P - K)/S) + 1",
-      "meaning": "relate one-dimensional size, padding, kernel, and stride"
-    },
-    {
-      "label": "Odd same kernel",
-      "expression": "P = (K-1)/2",
-      "meaning": "preserve size for stride one and an odd undilated kernel"
+      "label": "Definition and assumptions",
+      "expression": "Lout = L + 2p − k + 1 for stride and dilation one.",
+      "meaning": "Use input length 7, kernel width 3, and symmetric zero padding. The chart gives padded length and valid window count."
     }
   ],
   "example": {
-    "title": "Preserve a five-pixel signal",
-    "setup": "Use kernel size 3, stride 1, input size 5, and padding 1.",
+    "title": "Preserve spatial length",
+    "setup": "Set p=1.",
     "steps": [
-      "Extend the signal to effective size 7.",
-      "There are 7-3+1 valid window positions.",
-      "Map those positions back to the original coordinate centers."
+      "Padding grows seven samples to nine.",
+      "A width-three window fits at seven starts."
     ],
-    "result": "The output size remains 5."
+    "result": "The output length matches the original."
   },
   "pitfalls": [
-    "Zero padding introduces an artificial edge that may not match the domain.",
-    "Even kernels, dilation, and stride can require asymmetric padding for an intended alignment.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Even kernels and strided layers may need asymmetric padding.",
+    "Changing from zero padding to reflected padding can change edge values without changing shape."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check left and right padding explicitly when matching feature maps."
+  ],
   "takeaways": [
-    "Padding adds values around an input boundary to control output size and what filters see near edges.",
-    "Zero, reflection, replication, circular, or learned values extend the input before the kernel slides.",
-    "Padding lets deep CNNs retain resolution, align skip connections, and predict near image or sequence borders.",
-    "Zero padding introduces an artificial edge that may not match the domain."
+    "The output length matches the original.",
+    "Shape preservation does not preserve boundary behavior"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Padding adds values around an input boundary to control output size and what filters see near edges.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Padding illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Padding extends the domain on which a kernel can be evaluated. Zero padding introduces literal zeros outside the image, affecting responses near the border as well as the output shape.","Reproduce the calculation in “Preserve spatial length”.","Shape preservation does not preserve boundary behavior","Shape preservation does not preserve boundary behavior","Lout = L + 2p − k + 1 for stride and dilation one.","Use input length 7, kernel width 3, and symmetric zero padding. The chart gives padded length and valid window count.","The output length matches the original."]} />

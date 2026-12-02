@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Causal masking prevents a sequence model from using future tokens when predicting the next token.",
+  "hook": "Mask before softmax",
+  "overview": "A causal attention mask blocks later positions so training cannot use future context to predict the next token. The usual inclusive diagonal permits each position to read itself. Targets are shifted so that the current input and next-token target differ.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "attention masks"
+      "title": "Mask before softmax",
+      "explanation": "Disallowed logits are set to a value representing negative infinity so their unnormalized probability is zero."
     },
     {
-      "title": "Concept",
-      "explanation": "decoder-only transformers"
-    },
-    {
-      "title": "Concept",
-      "explanation": "parallel teacher-forced training"
-    },
-    {
-      "title": "Concept",
-      "explanation": "future-token leakage"
+      "title": "The diagonal depends on alignment",
+      "explanation": "With shifted next-token targets, reading the current token is allowed. Masking alone cannot correct a target alignment that leaks the token being predicted."
     }
   ],
-  "process": [
-    "A triangular attention mask blocks attention from each token position to later positions. This allows parallel training while preserving the autoregressive dependency structure."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Allow key j for query i iff j≤i.",
+      "meaning": "Use four self-attention positions. The control selects rows 1,2,3 of the inclusive mask. The grid also displays row 4."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "When predicting token 5, a transformer may attend to tokens 1 through 4 but not tokens 6 or later.",
-    "steps": [],
-    "result": "When predicting token 5, a transformer may attend to tokens 1 through 4 but not tokens 6 or later."
+    "title": "Inspect the second row",
+    "setup": "Choose query position 2.",
+    "steps": [
+      "It may use keys 1 and 2.",
+      "Keys 3 and 4 are future context."
+    ],
+    "result": "The row pattern is 1,1,0,0."
   },
   "pitfalls": [
-    "Incorrect masks can leak labels and inflate validation scores.",
-    "Padding masks and causal masks must be combined carefully."
+    "Boolean mask conventions differ across attention APIs.",
+    "Combining padding with causality can accidentally mask every key in a query row."
   ],
-  "implementation": [],
+  "implementation": [
+    "Confirm the direction of the mask with a future-token perturbation."
+  ],
   "takeaways": [
-    "Causal masking matters because it makes generation measurable with next-step likelihood and gives builders direct control over sampling order. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The row pattern is 1,1,0,0.",
+    "The diagonal depends on alignment"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Causal masking prevents a sequence model from using future tokens when predicting the next token.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Causal masking illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A causal attention mask blocks later positions so training cannot use future context to predict the next token. The usual inclusive diagonal permits each position to read itself. Targets are shifted so that the current input and next-token target differ.","Reproduce the calculation in “Inspect the second row”.","The diagonal depends on alignment","Mask before softmax","Allow key j for query i iff j≤i.","Use four self-attention positions. The control selects rows 1,2,3 of the inclusive mask. The grid also displays row 4.","The row pattern is 1,1,0,0."]} />

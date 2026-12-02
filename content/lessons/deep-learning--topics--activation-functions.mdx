@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Activation functions apply nonlinear transformations that determine which signals pass through a network.",
+  "hook": "Saturation affects local gradients",
+  "overview": "Activations decide how a unit responds to its preactivation. ReLU has a positive linear branch, sigmoid maps to (0,1), and tanh maps to (−1,1). The choice changes both activations and local gradients.",
   "concepts": [
     {
-      "title": "ReLU family",
-      "explanation": "Keeps positive values and suppresses or reduces negative values, enabling sparse piecewise-linear computation."
+      "title": "Saturation affects local gradients",
+      "explanation": "The sigmoid and tanh approach asymptotes. Their derivatives get small far from the origin, while positive ReLU has slope one."
     },
     {
-      "title": "Smooth gates",
-      "explanation": "GELU and SiLU smoothly scale inputs rather than using a hard corner at zero."
-    },
-    {
-      "title": "Saturation",
-      "explanation": "Sigmoid and tanh derivatives become small at extreme inputs, which can slow learning."
+      "title": "Zero separates the response regimes",
+      "explanation": "At zero, tanh and ReLU output zero while sigmoid outputs one half. Centering can therefore change how downstream layers see these activations."
     }
   ],
-  "process": [
-    "Compute a pre-activation z.",
-    "Apply the chosen function phi(z).",
-    "Pass the activated value to later layers.",
-    "During backpropagation, multiply by phi prime evaluated at z."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "ReLU",
-      "expression": "ReLU(x) = max(0, x)",
-      "meaning": "retain positive evidence"
-    },
-    {
-      "label": "SiLU",
-      "expression": "SiLU(x) = x * sigmoid(x)",
-      "meaning": "use a smooth self-gating function"
+      "label": "Definition and assumptions",
+      "expression": "ReLU(x)=max(0,x). σ(x)=1/(1+e⁻ˣ). tanh(x)=2σ(2x)−1.",
+      "meaning": "Evaluate three functions at x=−2, 0 and 2. Outputs are unitless. There are no trainable parameters."
     }
   ],
   "example": {
-    "title": "See why nonlinearity matters",
-    "setup": "Compare two stacked linear layers with the same stack using ReLU.",
+    "title": "Check a negative input",
+    "setup": "Set x=−2.",
     "steps": [
-      "Without ReLU, W2(W1x) equals one matrix times x.",
-      "With ReLU, negative hidden coordinates can be removed.",
-      "Different input regions therefore follow different effective linear maps."
+      "ReLU returns zero.",
+      "Sigmoid returns about 0.119 and tanh about −0.964."
     ],
-    "result": "The activated network forms a piecewise-linear nonlinear function."
+    "result": "The same input can disappear, stay positive, or stay negative under different activations."
   },
   "pitfalls": [
-    "ReLU units can die if their inputs remain negative and receive zero gradient.",
-    "An activation that works well in one scale or architecture may behave poorly without matching initialization.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "A sigmoid output can lie between zero and one without being a calibrated probability.",
+    "The derivative convention at the ReLU kink depends on the implementation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Choose the output activation to match the task and loss. Log activation distributions when debugging saturation."
+  ],
   "takeaways": [
-    "Activation functions apply nonlinear transformations that determine which signals pass through a network.",
-    "An activation is applied elementwise or as a small vector operation after an affine transformation, and its derivative controls backward signal flow.",
-    "Activation choice affects expressiveness, gradient flow, sparsity, compute cost, and the scale of hidden representations.",
-    "ReLU units can die if their inputs remain negative and receive zero gradient."
+    "The same input can disappear, stay positive, or stay negative under different activations.",
+    "Saturation affects local gradients"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Activation functions apply nonlinear transformations that determine which signals pass through a network.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Activation functions illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Activations decide how a unit responds to its preactivation. ReLU has a positive linear branch, sigmoid maps to (0,1), and tanh maps to (−1,1). The choice changes both activations and local gradients.","Reproduce the calculation in “Check a negative input”.","Saturation affects local gradients","Saturation affects local gradients","ReLU(x)=max(0,x). σ(x)=1/(1+e⁻ˣ). tanh(x)=2σ(2x)−1.","Evaluate three functions at x=−2, 0 and 2. Outputs are unitless. There are no trainable parameters.","The same input can disappear, stay positive, or stay negative under different activations."]} />

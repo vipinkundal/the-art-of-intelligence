@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "NICE is an early normalizing-flow model built from additive coupling transformations.",
+  "hook": "Individual layers preserve one coordinate",
+  "overview": "NICE builds flows from additive coupling. Alternating which split is unchanged lets both coordinates change across a stack. Each additive layer preserves volume. NICE can add a separate scaling layer for volume change.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "additive coupling"
+      "title": "Individual layers preserve one coordinate",
+      "explanation": "The second shear changes a coordinate left unchanged by the first."
     },
     {
-      "title": "Concept",
-      "explanation": "unit Jacobian determinant"
-    },
-    {
-      "title": "Concept",
-      "explanation": "invertible neural networks"
-    },
-    {
-      "title": "Concept",
-      "explanation": "early flow design"
+      "title": "A zero log determinant does not mean the mapping is trivial",
+      "explanation": "The shear bends coordinates while preserving area. The output density can still vary because the base density does."
     }
   ],
-  "process": [
-    "Variables are split into partitions. One partition remains unchanged while a neural network predicts an additive update for the other partition, making the inverse simple."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "v=y+x². u=x+v. |det D(u,v)/D(x,y)|=1.",
+      "meaning": "Use x=1,2,3 with corresponding y=0,1,0. The first shear updates y and the second updates x. No final scaling layer is applied in this fixture."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "NICE can map simple noise to more complex data while allowing exact inverse mapping back to noise.",
-    "steps": [],
-    "result": "NICE can map simple noise to more complex data while allowing exact inverse mapping back to noise."
+    "title": "Follow the middle pair",
+    "setup": "Start at (2,1).",
+    "steps": [
+      "The first shear gives v=1+4=5.",
+      "The second gives u=2+5=7."
+    ],
+    "result": "The output is (7,5) and the coupling stack has log determinant zero."
   },
   "pitfalls": [
-    "Additive coupling can be less expressive than affine or more advanced transformations.",
-    "Volume-preserving layers limit density flexibility unless combined carefully."
+    "The zero correction applies to the additive layers, and an extra scaling layer changes it.",
+    "Invert the layers in reverse order."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check the determinant and reconstruction after each partition swap."
+  ],
   "takeaways": [
-    "NICE matters because it shows how exact likelihood, reversible computation, and tractable sampling trade off against architectural constraints. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The output is (7,5) and the coupling stack has log determinant zero.",
+    "A zero log determinant does not mean the mapping is trivial"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["NICE is an early normalizing-flow model built from additive coupling transformations.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This NICE illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["NICE builds flows from additive coupling. Alternating which split is unchanged lets both coordinates change across a stack. Each additive layer preserves volume. NICE can add a separate scaling layer for volume change.","Work through “Follow the middle pair”.","A zero log determinant does not mean the mapping is trivial","Individual layers preserve one coordinate","v=y+x². u=x+v. |det D(u,v)/D(x,y)|=1.","Use x=1,2,3 with corresponding y=0,1,0. The first shear updates y and the second updates x. No final scaling layer is applied in this fixture.","The output is (7,5) and the coupling stack has log determinant zero."]} />

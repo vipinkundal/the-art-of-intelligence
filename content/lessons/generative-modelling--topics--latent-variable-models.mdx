@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Latent-variable models explain observed data through hidden variables that capture underlying structure.",
+  "hook": "Marginal probability is a sum of contributions",
+  "overview": "A latent-variable model defines a joint distribution over observed data and unobserved variables. Predictions sum or integrate over the latent cases. Conditioning on an observation reweights those cases to form a posterior.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "priors"
+      "title": "Marginal probability is a sum of contributions",
+      "explanation": "Each component contributes its prior mass multiplied by its likelihood of the same observation."
     },
     {
-      "title": "Concept",
-      "explanation": "posterior inference"
-    },
-    {
-      "title": "Concept",
-      "explanation": "marginal likelihood"
-    },
-    {
-      "title": "Concept",
-      "explanation": "hidden factors"
+      "title": "Posterior odds use both evidence and prior",
+      "explanation": "The same observed X=1 has a different posterior as the prior changes. The normalization rescales the joint contributions into probabilities."
     }
   ],
-  "process": [
-    "The model defines a prior over latent variables and a likelihood for observations given those variables. Inference estimates which latent values likely produced the observed data."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "P(x)=Σ_z P(x|z)P(z). P(z|x)=P(x|z)P(z)/P(x).",
+      "meaning": "The latent variable is A or B. P(X=1|A)=0.9 and P(X=1|B)=0.3. Select prior mass 0.2, 0.5 or 0.8 for A."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A topic model treats document topics as latent variables that explain observed word counts.",
-    "steps": [],
-    "result": "A topic model treats document topics as latent variables that explain observed word counts."
+    "title": "Infer the component from X=1",
+    "setup": "Choose equal prior mass.",
+    "steps": [
+      "A contributes 0.45 and B contributes 0.15.",
+      "The marginal is 0.60. Divide 0.45 by 0.60."
+    ],
+    "result": "The posterior mass of A is 0.75."
   },
   "pitfalls": [
-    "Latent variables can be unidentifiable.",
-    "Approximate inference can bias learning."
+    "The most probable component is not the marginal probability.",
+    "Latent components need not identify unique physical causes."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check whether exact marginalization is feasible before choosing an approximation."
+  ],
   "takeaways": [
-    "Latent-variable models matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The posterior mass of A is 0.75.",
+    "Posterior odds use both evidence and prior"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Latent-variable models explain observed data through hidden variables that capture underlying structure.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Latent-variable models illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A latent-variable model defines a joint distribution over observed data and unobserved variables. Predictions sum or integrate over the latent cases. Conditioning on an observation reweights those cases to form a posterior.","Reproduce the calculation in “Infer the component from X=1”.","Posterior odds use both evidence and prior","Marginal probability is a sum of contributions","P(x)=Σ_z P(x|z)P(z). P(z|x)=P(x|z)P(z)/P(x).","The latent variable is A or B. P(X=1|A)=0.9 and P(X=1|B)=0.3. Select prior mass 0.2, 0.5 or 0.8 for A.","The posterior mass of A is 0.75."]} />

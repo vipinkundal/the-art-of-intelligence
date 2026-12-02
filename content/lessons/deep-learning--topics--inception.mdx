@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Inception blocks process features through parallel paths with different receptive-field scales and then combine them.",
+  "hook": "A bottleneck changes the information entering the branch",
+  "overview": "The original Inception architecture combines parallel feature branches. A 1×1 projection can reduce the channel width entering a more expensive spatial filter. Branches align spatially and concatenate across channels.",
   "concepts": [
     {
-      "title": "Multi-branch block",
-      "explanation": "Different operations analyze the same input in parallel."
+      "title": "A bottleneck changes the information entering the branch",
+      "explanation": "A narrower intermediate representation limits the feature combinations available to the spatial filter."
     },
     {
-      "title": "1x1 reduction",
-      "explanation": "Pointwise convolutions reduce channels before expensive spatial filters."
-    },
-    {
-      "title": "Concatenation",
-      "explanation": "Branch outputs are joined along the feature dimension rather than added."
+      "title": "The bottleneck has its own cost",
+      "explanation": "A comparison of only the wide and narrow spatial layers would overstate savings because the pointwise projection also has weights."
     }
   ],
-  "process": [
-    "Send the input into several parallel branches.",
-    "Use 1x1 bottlenecks to control branch cost.",
-    "Compute multiple spatial scales and a pooling branch.",
-    "Concatenate all branch outputs along channels."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Branch fusion",
-      "expression": "y = concat(b_1(x), b_2(x), ..., b_m(x))",
-      "meaning": "preserve features learned at several scales"
+      "label": "Definition and assumptions",
+      "expression": "Direct weights=9IO. Reduced weights=IB+9BO.",
+      "meaning": "Isolate one 3×3 branch with I=32 input channels, O=16 output channels, and reduction B=4,8,16. Ignore bias."
     }
   ],
   "example": {
-    "title": "Control a 5x5 branch",
-    "setup": "An input has 192 channels and the branch needs 32 output filters.",
+    "title": "Use eight intermediate channels",
+    "setup": "Set B=8.",
     "steps": [
-      "A direct 5x5 layer would connect all 192 channels.",
-      "First reduce to 16 channels with a 1x1 convolution.",
-      "Apply the 5x5 filters to the smaller representation."
+      "Projection costs 32·8=256 weights.",
+      "Spatial filtering adds 9·8·16=1152, totaling 1408 instead of 4608."
     ],
-    "result": "The bottleneck greatly reduces spatial-convolution cost."
+    "result": "The bottleneck reduces this branch's parameter budget."
   },
   "pitfalls": [
-    "Branch widths and output shapes must be coordinated for concatenation.",
-    "Complex branching can be less hardware-friendly than a theoretically similar sequential block.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "Compare one branch with one branch. The total module also spends resources on its other paths.",
+    "A branch with a different spatial size needs alignment before channel concatenation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check output shapes and channel totals at concatenation."
+  ],
   "takeaways": [
-    "Inception blocks process features through parallel paths with different receptive-field scales and then combine them.",
-    "Parallel 1x1, larger convolution, and pooling branches produce compatible spatial maps that are concatenated along channels.",
-    "Inception showed how multi-scale processing and channel bottlenecks could improve accuracy per computation.",
-    "Branch widths and output shapes must be coordinated for concatenation."
+    "The bottleneck reduces this branch's parameter budget.",
+    "A bottleneck changes the information entering the branch"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Inception blocks process features through parallel paths with different receptive-field scales and then combine them.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Inception illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["The original Inception architecture combines parallel feature branches. A 1×1 projection can reduce the channel width entering a more expensive spatial filter. Branches align spatially and concatenate across channels.","Reproduce the calculation in “Use eight intermediate channels”.","A bottleneck changes the information entering the branch","A bottleneck changes the information entering the branch","Direct weights=9IO. Reduced weights=IB+9BO.","Isolate one 3×3 branch with I=32 input channels, O=16 output channels, and reduction B=4,8,16. Ignore bias.","The bottleneck reduces this branch's parameter budget."]} />

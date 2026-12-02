@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "ResNet is a family of deep CNNs built from residual blocks and identity or projected shortcuts.",
+  "hook": "Bottleneck width affects spatial cost quadratically",
+  "overview": "ResNet introduced residual learning in deep image networks. A bottleneck variant uses pointwise reduction, spatial filtering, and pointwise expansion on the main path before adding a compatible shortcut.",
   "concepts": [
     {
-      "title": "Degradation problem",
-      "explanation": "Deeper plain networks can train worse even when they could represent the shallower solution."
+      "title": "Bottleneck width affects spatial cost quadratically",
+      "explanation": "The 3×3 filter mixes B input with B output channels. The outer projections scale linearly in B at fixed width."
     },
     {
-      "title": "Identity shortcut",
-      "explanation": "A zero-parameter route used when input and output shapes match."
-    },
-    {
-      "title": "Bottleneck",
-      "explanation": "A 1x1-3x3-1x1 pattern used in deeper ResNets for efficiency."
+      "title": "The skip contributes no weights in this example",
+      "explanation": "The input and output both have 128 channels and share a spatial grid, making the identity shortcut compatible."
     }
   ],
-  "process": [
-    "Stem the image into initial feature maps.",
-    "Apply residual blocks at one resolution.",
-    "Use a projected downsampling block to begin the next stage.",
-    "Globally pool the final map and classify."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Residual block",
-      "expression": "y = x + F(x)",
-      "meaning": "learn a residual refinement around the identity"
+      "label": "Definition and assumptions",
+      "expression": "Main path weights = 128B + 9B² + 128B.",
+      "meaning": "A stride-one block starts and ends at 128 channels with an identity shortcut. Compare intermediate widths 16,32,64. Exclude bias and normalization."
     }
   ],
   "example": {
-    "title": "Compare a plain and residual block",
-    "setup": "Suppose the desired mapping for one block is close to identity.",
+    "title": "Work through B=32",
+    "setup": "Select 32 intermediate channels.",
     "steps": [
-      "A plain block must learn H(x) approximately x.",
-      "A residual block only needs F(x) approximately 0.",
-      "The shortcut already carries x exactly."
+      "The two pointwise layers each use 4096 weights.",
+      "The spatial layer uses 9216 weights."
     ],
-    "result": "The residual parameterization makes the near-identity solution easy to express."
+    "result": "The main path uses 17,408 weights."
   },
   "pitfalls": [
-    "ResNet is a family, so depth, block type, stem, and training recipe must be specified.",
-    "Shortcuts help gradient flow but do not guarantee calibration, robustness, or efficient deployment.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "Specific ResNet variants may change shortcut projection, stride placement and activation order.",
+    "If the skip projects to another width, include its weight and compute budgets."
   ],
-  "implementation": [],
+  "implementation": [
+    "Name the exact block variant and measure activation cost alongside weights."
+  ],
   "takeaways": [
-    "ResNet is a family of deep CNNs built from residual blocks and identity or projected shortcuts.",
-    "Basic or bottleneck residual blocks are grouped into stages; downsampling projections connect stages with different shapes.",
-    "ResNet became a foundational visual backbone and generalized the residual design pattern throughout deep learning.",
-    "ResNet is a family, so depth, block type, stem, and training recipe must be specified."
+    "The main path uses 17,408 weights.",
+    "Bottleneck width affects spatial cost quadratically"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["ResNet is a family of deep CNNs built from residual blocks and identity or projected shortcuts.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This ResNet illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["ResNet introduced residual learning in deep image networks. A bottleneck variant uses pointwise reduction, spatial filtering, and pointwise expansion on the main path before adding a compatible shortcut.","Reproduce the calculation in “Work through B=32”.","Bottleneck width affects spatial cost quadratically","Bottleneck width affects spatial cost quadratically","Main path weights = 128B + 9B² + 128B.","A stride-one block starts and ends at 128 channels with an identity shortcut. Compare intermediate widths 16,32,64. Exclude bias and normalization.","The main path uses 17,408 weights."]} />

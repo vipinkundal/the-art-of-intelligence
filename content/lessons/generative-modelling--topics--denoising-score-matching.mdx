@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Denoising score matching trains a model to predict how noisy samples should move toward clean data.",
+  "hook": "The training target uses the clean pair",
+  "overview": "Denoising score matching regresses the score of the corruption kernel given a clean example. For Gaussian noise, the conditional average of this target at the noisy observation is the noisy marginal score.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "noise-conditioned score networks"
+      "title": "The training target uses the clean pair",
+      "explanation": "The network need only receive y and the noise level at inference. Regression averages over clean explanations of y."
     },
     {
-      "title": "Concept",
-      "explanation": "multi-scale perturbations"
-    },
-    {
-      "title": "Concept",
-      "explanation": "denoising objectives"
-    },
-    {
-      "title": "Concept",
-      "explanation": "score estimation"
+      "title": "The noise level changes the target's scale",
+      "explanation": "The same standardized perturbation has a larger target magnitude at smaller σ."
     }
   ],
-  "process": [
-    "Samples are perturbed with noise at one or more scales. The target score can be derived from the corruption process, giving a practical training signal."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Target=−(y−x)/σ². For X∼N(0,1), marginal score=−y/(1+σ²).",
+      "meaning": "Fix clean x=1 and a noise realization of one standard deviation. Use σ=0.5,1,2."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A denoising score model sees a noisy digit and predicts a vector field that points toward cleaner digit images.",
-    "steps": [],
-    "result": "A denoising score model sees a noisy digit and predicts a vector field that points toward cleaner digit images."
+    "title": "Use unit noise",
+    "setup": "Set σ=1 so y=2.",
+    "steps": [
+      "The conditional target is −(2−1)=−1.",
+      "The noisy marginal has variance two, giving score −2/2=−1."
+    ],
+    "result": "These two values happen to agree here. Individual targets need not equal the marginal score."
   },
   "pitfalls": [
-    "Noise scales must cover the data distribution well.",
-    "Low-noise score estimates can be unstable."
+    "Replacing standard deviation with variance in the sampling scale changes the corruption.",
+    "The unweighted loss scale can vary substantially across noise levels."
   ],
-  "implementation": [],
+  "implementation": [
+    "Record noise units and weight the objective according to the chosen parameterization."
+  ],
   "takeaways": [
-    "Denoising score matching matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "These two values happen to agree here. Individual targets need not equal the marginal score.",
+    "The noise level changes the target's scale"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Denoising score matching trains a model to predict how noisy samples should move toward clean data.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Denoising score matching illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Denoising score matching regresses the score of the corruption kernel given a clean example. For Gaussian noise, the conditional average of this target at the noisy observation is the noisy marginal score.","Work through “Use unit noise”.","The noise level changes the target's scale","The training target uses the clean pair","Target=−(y−x)/σ². For X∼N(0,1), marginal score=−y/(1+σ²).","Fix clean x=1 and a noise realization of one standard deviation. Use σ=0.5,1,2.","These two values happen to agree here. Individual targets need not equal the marginal score."]} />

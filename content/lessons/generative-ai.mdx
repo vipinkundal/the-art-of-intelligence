@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "The transformer remains the central architecture for language and many multimodal systems. The Wikipedia transformer article is useful for an introductory structural overview, while original papers and current courses should be used for implementation details.",
+  "hook": "More samples need not add new valid forms",
+  "overview": "Generative AI systems produce outputs such as text, images, or audio under an input condition. An evaluation should capture whether outputs satisfy the task and how varied the valid results are.",
   "concepts": [
     {
-      "title": "7.1 Transformer fundamentals",
-      "explanation": "Token embeddings : Learned vectors that turn discrete tokens into continuous model inputs."
+      "title": "More samples need not add new valid forms",
+      "explanation": "Exact duplicates increase the valid count without increasing diversity."
     },
     {
-      "title": "7.1 Transformer fundamentals",
-      "explanation": "Positional encoding : Adds order information so the model can distinguish token positions."
-    },
-    {
-      "title": "7.1 Transformer fundamentals",
-      "explanation": "Sinusoidal positions : Fixed wave-based position features used in the original transformer."
-    },
-    {
-      "title": "7.1 Transformer fundamentals",
-      "explanation": "Rotary positional embeddings : Rotate query and key features so attention depends on relative positions."
-    },
-    {
-      "title": "7.1 Transformer fundamentals",
-      "explanation": "ALiBi : Adds linear attention biases that favor nearby tokens and can support length extrapolation."
-    },
-    {
-      "title": "7.2 Tokenization",
-      "explanation": "Implementing BPE from scratch is an excellent foundational project."
-    },
-    {
-      "title": "7.2 Tokenization",
-      "explanation": "Character tokenization : Splits text into characters, simple but often inefficient for long contexts."
-    },
-    {
-      "title": "7.2 Tokenization",
-      "explanation": "Word tokenization : Splits by words, intuitive but brittle for rare words and multilingual text."
+      "title": "The rubric is part of the result",
+      "explanation": "Changing which output is accepted can change validity without changing the generator."
     }
   ],
-  "process": [
-    "Token embeddings : Learned vectors that turn discrete tokens into continuous model inputs.",
-    "Positional encoding : Adds order information so the model can distinguish token positions.",
-    "Sinusoidal positions : Fixed wave-based position features used in the original transformer.",
-    "Rotary positional embeddings : Rotate query and key features so attention depends on relative positions.",
-    "ALiBi : Adds linear attention biases that favor nearby tokens and can support length extrapolation."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Validity rate=valid outputs/total outputs.",
+      "meaning": "There are four outputs in two exact answer forms, with two copies per form. Depending on the case both, one, or neither form is valid under a toy rubric."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Transformers And Foundation Models example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Allow one answer form",
+    "setup": "Keep four total outputs.",
+    "steps": [
+      "Two copies of the accepted form are valid.",
+      "They count as one distinct valid form."
+    ],
+    "result": "Validity is 50%, and valid diversity is one form."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Exact uniqueness can overstate meaningful diversity when outputs only differ superficially.",
+    "A large score on one prompt does not generalize without a varied evaluation set."
+  ],
+  "implementation": [
+    "Evaluate task success, diversity and failure examples with a documented sampling policy."
+  ],
   "takeaways": [
-    "The transformer remains the central architecture for language and many multimodal systems. The Wikipedia transformer article is useful for an introductory structural overview, while original papers and current courses should be used for implementation details.",
-    "You should be able to explain transformer blocks, tokenization choices, attention variants, pretraining objectives, post-training methods, parameter-efficient adaptation, and decoding strategies used by modern foundation models."
+    "Validity is 50%, and valid diversity is one form.",
+    "The rubric is part of the result"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["The transformer remains the central architecture for language and many multimodal systems. The Wikipedia transformer article is useful for an introductory structural overview, while original papers and current courses should be used for implementation details.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Transformers And Foundation Models illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Generative AI systems produce outputs such as text, images, or audio under an input condition. An evaluation should capture whether outputs satisfy the task and how varied the valid results are.","Work through “Allow one answer form”.","The rubric is part of the result","More samples need not add new valid forms","Validity rate=valid outputs/total outputs.","There are four outputs in two exact answer forms, with two copies per form. Depending on the case both, one, or neither form is valid under a toy rubric.","Validity is 50%, and valid diversity is one form."]} />

@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Causal inference studies how to reason about cause and effect, separating predictive correlation from interventions, counterfactuals, and decisions that change outcomes.",
+  "hook": "Crude risk depends on group composition",
+  "overview": "Causal inference asks how outcomes would change under intervention. An observational contrast can mix treatment effects with differences in the people or units receiving treatment. Standardization averages stratum-specific contrasts over a common target distribution.",
   "concepts": [
     {
-      "title": "Predictive correlation is not causation",
-      "explanation": "A model can predict an outcome from variables that are only associated with it. Causal inference asks what would happen if an intervention changed one variable while the rest of the system followed the causal structure."
+      "title": "Crude risk depends on group composition",
+      "explanation": "A higher high-risk share elevates treated outcomes even before adding treatment effect."
     },
     {
-      "title": "Learn",
-      "explanation": "Directed acyclic graphs : Represent causal assumptions with arrows and no directed cycles."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Structural causal models : Describe each variable as a function of its direct causes plus noise."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Confounding : Occurs when a common cause influences both the treatment and the outcome."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Colliders : Variables caused by two other variables; conditioning on them can create misleading associations."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Mediators : Variables that transmit part of a treatment effect from cause to outcome."
-    },
-    {
-      "title": "Identification strategies",
-      "explanation": "Randomized experiments : Break confounding by assigning treatment independently of potential outcomes."
-    },
-    {
-      "title": "Identification strategies",
-      "explanation": "Covariate adjustment : Controls for observed confounders that block back-door paths."
+      "title": "Standardization answers a target-population question",
+      "explanation": "Give the treated and untreated predictions the same high-risk share before subtracting."
     }
   ],
-  "process": [
-    "A model can predict an outcome from variables that are only associated with it. Causal inference asks what would happen if an intervention changed one variable while the rest of the system followed the causal structure."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Risk=0.2+0.4·high-risk+0.1·treatment.",
+      "meaning": "Two strata have a constant +0.1 treatment risk difference. The high-risk shares in treated and untreated groups are 0.5+d/2 and 0.5−d/2. Assume no remaining confounding within strata and both treatments occur in both."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Causal Inference example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Standardize the high-imbalance case",
+    "setup": "Set d=0.5.",
+    "steps": [
+      "Composition adds 0.4×0.5=0.2 to the crude contrast.",
+      "Using the same high-risk share leaves the +0.1 treatment effect."
+    ],
+    "result": "The crude difference is 0.3 and the standardized difference is 0.1."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Adjustment requires defensible confounder selection.",
+    "Conditioning on a mediator or collider can change the causal question or introduce bias."
+  ],
+  "implementation": [
+    "Specify the estimand, causal assumptions and target population before comparing adjusted results."
+  ],
   "takeaways": [
-    "Causal inference studies how to reason about cause and effect, separating predictive correlation from interventions, counterfactuals, and decisions that change outcomes.",
-    "You should be able to distinguish prediction from causal effect estimation, read simple DAGs, identify confounders, colliders, mediators, back-door and front-door conditions, explain interventions and counterfactuals, estimate average treatment effects with weighting or doubly robust methods, and recognize when IV, regression discontinuity, difference-in-differences, or causal discovery methods are appropriate."
+    "The crude difference is 0.3 and the standardized difference is 0.1.",
+    "Standardization answers a target-population question"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Causal inference studies how to reason about cause and effect, separating predictive correlation from interventions, counterfactuals, and decisions that change outcomes.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Causal Inference illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Causal inference asks how outcomes would change under intervention. An observational contrast can mix treatment effects with differences in the people or units receiving treatment. Standardization averages stratum-specific contrasts over a common target distribution.","Work through “Standardize the high-imbalance case”.","Standardization answers a target-population question","Crude risk depends on group composition","Risk=0.2+0.4·high-risk+0.1·treatment.","Two strata have a constant +0.1 treatment risk difference. The high-risk shares in treated and untreated groups are 0.5+d/2 and 0.5−d/2. Assume no remaining confounding within strata and both treatments occur in both.","The crude difference is 0.3 and the standardized difference is 0.1."]} />

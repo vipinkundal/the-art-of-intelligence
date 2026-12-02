@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Non-monotonic reasoning permits conclusions to be withdrawn when new information arrives.",
+  "hook": "Absence is evaluated in the chosen rule system",
+  "overview": "A non-monotonic inference regime can withdraw a conclusion when the knowledge base gains information. Stratified negation as failure gives one precise example. First compute the lower-level facts, then evaluate the rules that test what could not be derived there.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "Absence is evaluated in the chosen rule system",
+      "explanation": "Before revoked is derived, not revoked succeeds in this stratified program. This behavior relies on the intended completeness of the revocation predicate."
     },
     {
-      "title": "Core rule",
-      "explanation": "Draw defeasible conclusions from current knowledge while tracking exceptions and preference among rules."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It matches commonsense revision but loses the simple property that adding facts only adds conclusions."
+      "title": "Adding evidence and deleting conclusions can coexist",
+      "explanation": "The fact set grows when revoked is provided, while the derived approval set shrinks. That pair of snapshots witnesses non-monotonicity."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Draw defeasible conclusions from current knowledge while tracking exceptions and preference among rules.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It matches commonsense revision but loses the simple property that adding facts only adds conclusions."
+    "Compute the lower-level facts.",
+    "Evaluate the negative subgoal over that fixed result.",
+    "Recompute dependent conclusions after changes."
   ],
   "formulas": [
     {
-      "label": "Non-monotonic reasoning rule",
-      "expression": "KB entails P but KB union {E} may not entail P",
-      "meaning": "It matches commonsense revision but loses the simple property that adding facts only adds conclusions."
+      "label": "Definition and assumptions",
+      "expression": "approved ← eligible ∧ not revoked.",
+      "meaning": "Eligible is always given. The cases add nothing, add revoked, or add an unrelated audited fact. There is no recursion through negation. The lab recomputes the approval rule after each selection."
     }
   ],
   "example": {
-    "title": "Non-monotonic reasoning in a small case",
-    "setup": "Assume birds fly, infer Tweety flies, then learn Tweety is a penguin.",
+    "title": "One update retracts approval",
+    "setup": "Initially eligible is the only fact.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Draw defeasible conclusions from current knowledge while tracking exceptions and preference among rules.",
-      "Check the outcome against the goal and stated assumptions."
+      "The revoked lookup fails and approval follows.",
+      "Add the revoked fact.",
+      "The negative subgoal now fails."
     ],
-    "result": "The earlier conclusion is retracted when the exception becomes known."
+    "result": "The system no longer derives approved."
   },
   "pitfalls": [
-    "Conflicting defaults need an explicit priority or semantics.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "Database incompleteness can make negation as failure unsafe as a domain assumption.",
+    "Rules with cycles through negation need a different analysis."
   ],
-  "implementation": [],
+  "implementation": [
+    "Make the completeness assumption explicit and invalidate any result that depends on a failed lookup."
+  ],
   "takeaways": [
-    "Non-monotonic reasoning permits conclusions to be withdrawn when new information arrives.",
-    "Draw defeasible conclusions from current knowledge while tracking exceptions and preference among rules.",
-    "It matches commonsense revision but loses the simple property that adding facts only adds conclusions.",
-    "The earlier conclusion is retracted when the exception becomes known."
+    "Adding revoked withdraws approved. Adding audited leaves the derivation unchanged.",
+    "Explain how stratified absence checks cause retraction."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Non-monotonic reasoning permits conclusions to be withdrawn when new information arrives.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Non-monotonic reasoning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A non-monotonic inference regime can withdraw a conclusion when the knowledge base gains information. Stratified negation as failure gives one precise example. First compute the lower-level facts, then evaluate the rules that test what could not be derived there.","Identify a non-monotonic inference from two snapshots.","Explain how stratified absence checks cause retraction.","Absence is evaluated in the chosen rule system","approved ← eligible ∧ not revoked.","Eligible is always given. The cases add nothing, add revoked, or add an unrelated audited fact. There is no recursion through negation. The lab recomputes the approval rule after each selection.","Adding revoked withdraws approved. Adding audited leaves the derivation unchanged."]} />

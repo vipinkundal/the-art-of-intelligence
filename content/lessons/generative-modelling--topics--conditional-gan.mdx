@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Conditional GANs steer generation with labels, text, images, or other conditioning information.",
+  "hook": "Realism and conditional agreement are separate",
+  "overview": "A conditional GAN supplies side information to the generator and discriminator. Generated outputs must look plausible and match the stated condition. An aggregate score can conceal failure on one condition.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "label conditioning"
+      "title": "Realism and conditional agreement are separate",
+      "explanation": "A plausible image can belong to an incorrect requested class."
     },
     {
-      "title": "Concept",
-      "explanation": "conditional discriminators"
-    },
-    {
-      "title": "Concept",
-      "explanation": "class-conditional generation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "control signals"
+      "title": "The discriminator needs the condition",
+      "explanation": "Conditioned discrimination lets it judge pair compatibility rather than unconditional realism alone."
     }
   ],
-  "process": [
-    "The condition is provided to the generator and often to the discriminator. The discriminator judges whether the sample is both realistic and consistent with the condition."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Balanced mean accuracy=(accuracy_A+accuracy_B)/2.",
+      "meaning": "Use equally frequent conditions A and B. Accuracy for each is either zero or one in three illustrative generator behaviors."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A conditional GAN can generate a handwritten digit for a requested digit label.",
-    "steps": [],
-    "result": "A conditional GAN can generate a handwritten digit for a requested digit label."
+    "title": "Ignore B",
+    "setup": "Keep condition A perfect.",
+    "steps": [
+      "A accuracy is 1.",
+      "B accuracy is 0."
+    ],
+    "result": "The overall accuracy is 0.5 and hides the complete failure on B."
   },
   "pitfalls": [
-    "The generator may ignore weak conditioning.",
-    "The discriminator may focus on class shortcuts rather than realism."
+    "Imbalanced conditions can mask a failure in a weighted average.",
+    "A classifier score inherits the evaluator's own errors."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report per-condition fidelity and diversity."
+  ],
   "takeaways": [
-    "Conditional GAN matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The overall accuracy is 0.5 and hides the complete failure on B.",
+    "The discriminator needs the condition"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Conditional GANs steer generation with labels, text, images, or other conditioning information.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Conditional GAN illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A conditional GAN supplies side information to the generator and discriminator. Generated outputs must look plausible and match the stated condition. An aggregate score can conceal failure on one condition.","Work through “Ignore B”.","The discriminator needs the condition","Realism and conditional agreement are separate","Balanced mean accuracy=(accuracy_A+accuracy_B)/2.","Use equally frequent conditions A and B. Accuracy for each is either zero or one in three illustrative generator behaviors.","The overall accuracy is 0.5 and hides the complete failure on B."]} />

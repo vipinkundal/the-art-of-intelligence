@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Gradient clipping limits an update signal when gradient magnitude becomes dangerously large.",
+  "hook": "Norm clipping acts on a collection of parameters",
+  "overview": "Global norm clipping shrinks a gradient vector when its norm exceeds a threshold. All components share one factor, preserving the direction of a nonzero gradient in exact arithmetic.",
   "concepts": [
     {
-      "title": "Global norm",
-      "explanation": "The combined L2 norm across selected parameter gradients."
+      "title": "Norm clipping acts on a collection of parameters",
+      "explanation": "Elementwise clipping can rotate the update. Global norm clipping rescales the whole collection together."
     },
     {
-      "title": "Norm clipping",
-      "explanation": "Preserves direction while reducing the whole vector's magnitude."
-    },
-    {
-      "title": "Value clipping",
-      "explanation": "Caps each coordinate and can alter gradient direction."
+      "title": "Small gradients pass unchanged",
+      "explanation": "At threshold eight the multiplier is one. Clipping alone cannot increase any gradient norm."
     }
   ],
-  "process": [
-    "Backpropagate to compute all gradients.",
-    "Measure the chosen global or per-group norm.",
-    "If it exceeds the threshold, apply the clipping rule.",
-    "Pass the clipped gradients to the optimizer and log clipping frequency."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Global norm clip",
-      "expression": "g_clipped = g * min(1, c/||g||_2)",
-      "meaning": "rescale only when the norm exceeds threshold c"
+      "label": "Definition and assumptions",
+      "expression": "g′=g·min(1,c/‖g‖₂).",
+      "meaning": "Use g=(3,4), whose norm is 5. Compare thresholds 2,4,8. The calculation covers the gradient itself before any optimizer transform."
     }
   ],
   "example": {
-    "title": "Clip an oversized gradient",
-    "setup": "A gradient has norm 20 and the threshold is 5.",
+    "title": "Clip to a norm of two",
+    "setup": "Set c=2.",
     "steps": [
-      "Compute c/||g|| = 5/20 = 0.25.",
-      "Multiply every gradient coordinate by 0.25.",
-      "The direction remains unchanged."
+      "The factor is 2/5.",
+      "The clipped vector is (1.2,1.6) with norm 2."
     ],
-    "result": "The clipped gradient norm is 5."
+    "result": "The component ratio remains 3:4."
   },
   "pitfalls": [
-    "A threshold that is too small suppresses useful learning.",
-    "Clipping hides symptoms but does not fix the source of persistent exploding gradients.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "Momentum and preconditioning can still change the eventual parameter update.",
+    "Per-tensor clipping and clipping the combined gradient generally give different results."
   ],
-  "implementation": [],
+  "implementation": [
+    "Log pre-clip norms and clipping frequency. Unscale mixed-precision gradients before applying a physical threshold."
+  ],
   "takeaways": [
-    "Gradient clipping limits an update signal when gradient magnitude becomes dangerously large.",
-    "Norm clipping rescales the complete gradient vector when its norm exceeds a threshold; value clipping truncates coordinates individually.",
-    "Clipping prevents rare spikes from destroying parameters or overflowing reduced-precision arithmetic.",
-    "A threshold that is too small suppresses useful learning."
+    "The component ratio remains 3:4.",
+    "Norm clipping acts on a collection of parameters"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Gradient clipping limits an update signal when gradient magnitude becomes dangerously large.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Gradient clipping illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Global norm clipping shrinks a gradient vector when its norm exceeds a threshold. All components share one factor, preserving the direction of a nonzero gradient in exact arithmetic.","Reproduce the calculation in “Clip to a norm of two”.","Norm clipping acts on a collection of parameters","Norm clipping acts on a collection of parameters","g′=g·min(1,c/‖g‖₂).","Use g=(3,4), whose norm is 5. Compare thresholds 2,4,8. The calculation covers the gradient itself before any optimizer transform.","The component ratio remains 3:4."]} />

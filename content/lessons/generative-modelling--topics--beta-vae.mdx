@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "beta-VAE increases the KL penalty in a VAE to encourage more disentangled latent factors.",
+  "hook": "β changes the ranking of solutions",
+  "overview": "A β-VAE changes the relative weight of latent KL in a VAE-like objective. Increasing β can favor codes closer to the prior at the cost of reconstruction fidelity. Disentangling particular factors depends on the data and modeling assumptions.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "disentanglement"
+      "title": "β changes the ranking of solutions",
+      "explanation": "A has better reconstruction and B has lower KL. They tie at β=1.25."
     },
     {
-      "title": "Concept",
-      "explanation": "rate-distortion tradeoff"
-    },
-    {
-      "title": "Concept",
-      "explanation": "KL weighting"
-    },
-    {
-      "title": "Concept",
-      "explanation": "latent capacity"
+      "title": "β=1 recovers the standard weighting",
+      "explanation": "Other choices intentionally change the variational training objective. We compare the weighted objective rather than treating it as calibrated model evidence."
     }
   ],
-  "process": [
-    "The VAE objective is modified by multiplying the KL term by beta. Higher beta pressures the latent distribution toward the prior and can reduce capacity."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "J = reconstruction NLL + β·KL.",
+      "meaning": "Compare two candidate encoders and decoders with fixed (NLL,KL) pairs A=(1,1) and B=(2,0.2). Choose β=0.5, 1 or 4. No training is simulated."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "On synthetic shapes, one latent dimension might track rotation while another tracks object size.",
-    "steps": [],
-    "result": "On synthetic shapes, one latent dimension might track rotation while another tracks object size."
+    "title": "Compare β=1 and β=4",
+    "setup": "Start with the standard weighting.",
+    "steps": [
+      "At β=1, A gives 2 and B gives 2.2.",
+      "At β=4, A gives 5 and B gives 2.8."
+    ],
+    "result": "The preferred candidate switches from A to B."
   },
   "pitfalls": [
-    "Higher beta can reduce reconstruction quality.",
-    "Disentanglement is not guaranteed without assumptions or supervision."
+    "A higher β does not guarantee identifiable, human-interpretable factors.",
+    "Strong KL pressure can erase information useful for reconstruction."
   ],
-  "implementation": [],
+  "implementation": [
+    "Track rate and distortion separately across settings."
+  ],
   "takeaways": [
-    "beta-VAE matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The preferred candidate switches from A to B.",
+    "β=1 recovers the standard weighting"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["beta-VAE increases the KL penalty in a VAE to encourage more disentangled latent factors.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This beta-VAE illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A β-VAE changes the relative weight of latent KL in a VAE-like objective. Increasing β can favor codes closer to the prior at the cost of reconstruction fidelity. Disentangling particular factors depends on the data and modeling assumptions.","Reproduce the calculation in “Compare β=1 and β=4”.","β=1 recovers the standard weighting","β changes the ranking of solutions","J = reconstruction NLL + β·KL.","Compare two candidate encoders and decoders with fixed (NLL,KL) pairs A=(1,1) and B=(2,0.2). Choose β=0.5, 1 or 4. No training is simulated.","The preferred candidate switches from A to B."]} />

@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A neural network is a model made of layers that transform input data into useful predictions or generated outputs.",
+  "hook": "An affine map and activation have different roles",
+  "overview": "A neural layer creates features by applying a learned affine map and often an activation. Weights mix incoming features, while biases shift the point where a unit changes behavior.",
   "concepts": [
     {
-      "title": "The simple idea",
-      "explanation": "Each layer changes the data a little. Early layers may detect simple patterns, while later layers combine those patterns into more useful meaning."
+      "title": "An affine map and activation have different roles",
+      "explanation": "The dot product is the learned mixture. ReLU maps every negative preactivation to zero."
     },
     {
-      "title": "You should understand",
-      "explanation": "Inputs and outputs: Inputs are encoded as numbers; outputs are the task result, such as probabilities, values, embeddings, or generated tokens."
-    },
-    {
-      "title": "You should understand",
-      "explanation": "Layers, weights, and activations: Weights control each transformation, while activation functions add non-linearity so the network can model complex patterns."
-    },
-    {
-      "title": "You should understand",
-      "explanation": "Depth: More layers let the network combine simple signals into higher-level features, but also make training stability and data quality more important."
-    },
-    {
-      "title": "Example",
-      "explanation": "In image recognition, one layer might detect edges, another might detect shapes, and a later layer might help identify the object."
-    },
-    {
-      "title": "Why it matters for AI",
-      "explanation": "Neural networks are flexible enough to work with images, audio, text, code, and many other forms of data, which makes them the core building block of modern deep learning."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to explain a neural network as layered transformations from input to output and identify what weights and activations do."
-    },
-    {
-      "title": "For more information",
-      "explanation": "Watch 3Blue1Brown's neural networks lesson to see layers, activations, and handwritten digit recognition animated."
+      "title": "A threshold defines a region",
+      "explanation": "The sign of w·x+b divides feature space into two regions. Moving b shifts this boundary without rotating its normal w."
     }
   ],
-  "process": [
-    "Each layer changes the data a little. Early layers may detect simple patterns, while later layers combine those patterns into more useful meaning."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "z = w·x+b. ReLU(z)=max(0,z).",
+      "meaning": "Input x=(2,−3), weights w=(0.5,0.25), and bias b∈{−1,0,+1}. Track the weighted sum, preactivation and activation."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Neural Networks example",
-    "setup": "In image recognition, one layer might detect edges, another might detect shapes, and a later layer might help identify the object.",
-    "steps": [],
-    "result": ""
+    "title": "Switch a feature on",
+    "setup": "Set b=−1 and then +1.",
+    "steps": [
+      "The dot product is 1−0.75=0.25.",
+      "With b=+1, z=1.25 and ReLU returns 1.25."
+    ],
+    "result": "The bias can activate a unit without changing its incoming weights."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Stacking affine layers without nonlinearities still gives an affine map.",
+    "Broadcasting a bias across the wrong axis can still produce a tensor of the expected shape."
+  ],
+  "implementation": [
+    "Inspect preactivation and postactivation distributions separately."
+  ],
   "takeaways": [
-    "A neural network is a model made of layers that transform input data into useful predictions or generated outputs.",
-    "Watch 3Blue1Brown's neural networks lesson to see layers, activations, and handwritten digit recognition animated."
+    "The bias can activate a unit without changing its incoming weights.",
+    "An affine map and activation have different roles"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A neural network is a model made of layers that transform input data into useful predictions or generated outputs.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Neural Networks illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A neural layer creates features by applying a learned affine map and often an activation. Weights mix incoming features, while biases shift the point where a unit changes behavior.","Reproduce the calculation in “Switch a feature on”.","An affine map and activation have different roles","An affine map and activation have different roles","z = w·x+b. ReLU(z)=max(0,z).","Input x=(2,−3), weights w=(0.5,0.25), and bias b∈{−1,0,+1}. Track the weighted sum, preactivation and activation.","The bias can activate a unit without changing its incoming weights."]} />

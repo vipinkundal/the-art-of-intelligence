@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "EfficientNet scales network depth, width, and input resolution together using a compound rule.",
+  "hook": "A proxy helps plan budgets",
+  "overview": "EfficientNet proposed scaling depth, width and image resolution together. A convolutional compute proxy grows roughly linearly with depth and quadratically with width and image side when the architecture pattern is held fixed.",
   "concepts": [
     {
-      "title": "Compound scaling",
-      "explanation": "One coefficient phi jointly controls depth, width, and resolution."
+      "title": "A proxy helps plan budgets",
+      "explanation": "Actual implementations round widths and repeats and can use operators whose costs scale differently."
     },
     {
-      "title": "MBConv",
-      "explanation": "An inverted residual mobile block forms the baseline network."
-    },
-    {
-      "title": "Squeeze-and-excitation",
-      "explanation": "Channelwise gates recalibrate features using global context."
+      "title": "Spatial work tracks area",
+      "explanation": "Changing each input side by factor r changes the pixel count by r² before any rounding."
     }
   ],
-  "process": [
-    "Start from the baseline EfficientNet-B0 architecture.",
-    "Choose a scale coefficient phi for the compute budget.",
-    "Increase depth, width, and resolution with the learned constants.",
-    "Retrain and benchmark actual latency as well as theoretical compute."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Compound rule",
-      "expression": "depth=alpha^phi, width=beta^phi, resolution=gamma^phi",
-      "meaning": "scale three dimensions in a coordinated way"
-    },
-    {
-      "label": "Compute constraint",
-      "expression": "alpha * beta^2 * gamma^2 approximately 2",
-      "meaning": "roughly double computation for each unit increase in phi"
+      "label": "Definition and assumptions",
+      "expression": "Cost proxy = depth factor × width factor² × resolution factor².",
+      "meaning": "Use illustrative multipliers (1.2,1.1,1.15) raised to exponent 0,1,2. These are toy coefficients, with no rounding or change in operators."
     }
   ],
   "example": {
-    "title": "Scale a baseline",
-    "setup": "Suppose phi increases by one.",
+    "title": "Estimate one scaling step",
+    "setup": "Set exponent one.",
     "steps": [
-      "Add layers according to alpha.",
-      "Increase channels according to beta.",
-      "Increase input resolution according to gamma."
+      "Square width 1.1 and resolution 1.15.",
+      "Multiply by depth 1.2 to get about 1.92 times the proxy."
     ],
-    "result": "The model spends the larger budget across representation depth, capacity, and visual detail."
+    "result": "Small changes to all three axes combine into a substantial increase."
   },
   "pitfalls": [
-    "Higher input resolution can dominate memory and data-pipeline cost.",
-    "FLOPs do not guarantee device latency; operator support and memory movement matter.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "The proxy is not wall-clock latency or a claim about model accuracy.",
+    "Input resolution also changes memory requirements independently of parameter count."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare measured throughput, memory and accuracy at the chosen hardware and image size."
+  ],
   "takeaways": [
-    "EfficientNet scales network depth, width, and input resolution together using a compound rule.",
-    "A searched baseline block is enlarged with fixed coefficients that determine how depth, channels, and resolution grow with a global scale parameter.",
-    "EfficientNet demonstrated strong accuracy-efficiency tradeoffs and made scaling strategy an explicit architecture design question.",
-    "Higher input resolution can dominate memory and data-pipeline cost."
+    "Small changes to all three axes combine into a substantial increase.",
+    "A proxy helps plan budgets"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["EfficientNet scales network depth, width, and input resolution together using a compound rule.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This EfficientNet illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["EfficientNet proposed scaling depth, width and image resolution together. A convolutional compute proxy grows roughly linearly with depth and quadratically with width and image side when the architecture pattern is held fixed.","Reproduce the calculation in “Estimate one scaling step”.","A proxy helps plan budgets","A proxy helps plan budgets","Cost proxy = depth factor × width factor² × resolution factor².","Use illustrative multipliers (1.2,1.1,1.15) raised to exponent 0,1,2. These are toy coefficients, with no rounding or change in operators.","Small changes to all three axes combine into a substantial increase."]} />

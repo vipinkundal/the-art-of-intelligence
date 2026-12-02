@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Ontologies define shared concepts, properties, constraints, and relationships for a domain.",
+  "hook": "Domain axioms constrain the subject",
+  "overview": "An ontology defines domain terms and axioms that constrain their interpretations. A property domain can imply a type for its subject, and class disjointness can expose incompatible assertions. Labels alone supply no such inference.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "Domain axioms constrain the subject",
+      "explanation": "An asserted locatedIn(x,y) gives Room(x) under the supplied domain. It does not imply Room(y), which would require a range axiom or other evidence."
     },
     {
-      "title": "Core rule",
-      "explanation": "Create a controlled vocabulary and axioms so systems can align data and infer classifications."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "They improve semantic interoperability but require governance, versioning, and careful commitment to meaning."
+      "title": "Inconsistency is a modeling signal",
+      "explanation": "A visitor who is located in a room is natural in everyday language. The contradiction reveals that this ontology's domain for locatedIn is too narrow for that use."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Create a controlled vocabulary and axioms so systems can align data and infer classifications.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: They improve semantic interoperability but require governance, versioning, and careful commitment to meaning."
+    "Write the intended meanings as axioms.",
+    "Add concrete instance assertions.",
+    "Check inferred types and whether a common model exists."
   ],
   "formulas": [
     {
-      "label": "Ontologies rule",
-      "expression": "ontology = concepts + relations + axioms",
-      "meaning": "They improve semantic interoperability but require governance, versioning, and careful commitment to meaning."
+      "label": "Definition and assumptions",
+      "expression": "Domain(locatedIn, Room). Disjoint(Room, Visitor).",
+      "meaning": "The fixed ontology declares that subjects of locatedIn are Rooms and that Room and Visitor are disjoint. A named thing x receives a locatedIn assertion in case one and additionally Visitor(x) in case two. The declared domain is deliberately strict."
     }
   ],
   "example": {
-    "title": "Ontologies in a small case",
-    "setup": "Define Vehicle, ElectricVehicle, hasPowerSource, and subclass rules.",
+    "title": "A strict domain catches a mismatch",
+    "setup": "Assert locatedIn(x,y) and Visitor(x).",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Create a controlled vocabulary and axioms so systems can align data and infer classifications.",
-      "Check the outcome against the goal and stated assumptions."
+      "The property domain requires Room(x).",
+      "Visitor(x) is explicitly asserted.",
+      "Disjoint classes prohibit overlap."
     ],
-    "result": "Different datasets can map their labels into one shared conceptual model."
+    "result": "No interpretation satisfies these statements together."
   },
   "pitfalls": [
-    "Do not encode temporary database structure as timeless domain truth.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "A property domain acts as an entailment rule in OWL and can infer a type from data.",
+    "Do not treat answers from an inconsistent ontology as usable facts without an explicit inconsistency policy."
   ],
-  "implementation": [],
+  "implementation": [
+    "Version axioms separately from data and retain short conflict explanations for consistency reports."
+  ],
   "takeaways": [
-    "Ontologies define shared concepts, properties, constraints, and relationships for a domain.",
-    "Create a controlled vocabulary and axioms so systems can align data and infer classifications.",
-    "They improve semantic interoperability but require governance, versioning, and careful commitment to meaning.",
-    "Different datasets can map their labels into one shared conceptual model."
+    "The relationship infers Room(x). Explicitly making x a Visitor then creates an inconsistency.",
+    "Locate an inconsistency caused by class disjointness."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Ontologies define shared concepts, properties, constraints, and relationships for a domain.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Ontologies illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An ontology defines domain terms and axioms that constrain their interpretations. A property domain can imply a type for its subject, and class disjointness can expose incompatible assertions. Labels alone supply no such inference.","Predict a type from a relationship domain.","Locate an inconsistency caused by class disjointness.","Domain axioms constrain the subject","Domain(locatedIn, Room). Disjoint(Room, Visitor).","The fixed ontology declares that subjects of locatedIn are Rooms and that Room and Visitor are disjoint. A named thing x receives a locatedIn assertion in case one and additionally Visitor(x) in case two. The declared domain is deliberately strict.","The relationship infers Room(x). Explicitly making x a Visitor then creates an inconsistency."]} />

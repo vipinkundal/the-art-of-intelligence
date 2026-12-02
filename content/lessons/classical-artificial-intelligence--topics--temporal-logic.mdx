@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Temporal logic adds operators for what is always, eventually, next, or true until another condition.",
+  "hook": "The looping tail makes infinite behavior explicit",
+  "overview": "Linear temporal logic describes propositions along one infinite trace. G requires a statement at every position and F requires it at some position from the current one onward. A finite prefix plus a repeated final state gives an inspectable infinite trace.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on symbols, facts, rules, a vocabulary, and a query."
+      "title": "The looping tail makes infinite behavior explicit",
+      "explanation": "Repeating a state with ack=false cannot add a future acknowledgement. If ack=true there, every earlier request sees that position."
     },
     {
-      "title": "Core rule",
-      "explanation": "Interpret formulas over sequences or branching structures of states and verify traces or transition systems."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It expresses safety and liveness precisely, but semantics and model-checking complexity depend on the temporal logic used."
+      "title": "A response property differs from a deadline",
+      "explanation": "F permits the acknowledgement to arrive arbitrarily late. A guarantee within two steps would need a different formula."
     }
   ],
   "process": [
-    "Represent the task using symbols, facts, rules, a vocabulary, and a query.",
-    "Apply the central rule: Interpret formulas over sequences or branching structures of states and verify traces or transition systems.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It expresses safety and liveness precisely, but semantics and model-checking complexity depend on the temporal logic used."
+    "List each request position.",
+    "Look for an acknowledgement in its suffix, including the loop.",
+    "Fail the global property if any request lacks a witness."
   ],
   "formulas": [
     {
-      "label": "Temporal logic rule",
-      "expression": "G safe; F goal; X next; P U Q",
-      "meaning": "It expresses safety and liveness precisely, but semantics and model-checking complexity depend on the temporal logic used."
+      "label": "Definition and assumptions",
+      "expression": "G(req → F ack).",
+      "meaning": "Requests occur at steps 0 and 2. Step 3 repeats forever. The control changes acknowledgement bits. F includes the current position. The formula has no deadline and allows one later acknowledgement to satisfy multiple pending requests."
     }
   ],
   "example": {
-    "title": "Temporal logic in a small case",
-    "setup": "Specify that a request is eventually followed by a response: G(request => F response).",
+    "title": "An acknowledgement arrives only before the second request",
+    "setup": "Choose the middle trace.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Interpret formulas over sequences or branching structures of states and verify traces or transition systems.",
-      "Check the outcome against the goal and stated assumptions."
+      "The first request sees ack at t=1.",
+      "The second starts at t=2, so t=1 cannot satisfy it.",
+      "The repeated final state has ack=false."
     ],
-    "result": "A model checker finds a violating execution trace or confirms the property for the model."
+    "result": "The response formula fails at the second request."
   },
   "pitfalls": [
-    "Finite logs cannot always establish an infinite-trace liveness claim.",
-    "Syntax alone does not guarantee that the representation matches the intended world semantics.",
-    "Open-world, closed-world, monotonic, and non-monotonic assumptions change what can be concluded."
+    "A finite observed prefix alone cannot rule out a later response.",
+    "This formula does not require one distinct acknowledgement per request."
   ],
-  "implementation": [],
+  "implementation": [
+    "Include the looping portion when showing a liveness counterexample."
+  ],
   "takeaways": [
-    "Temporal logic adds operators for what is always, eventually, next, or true until another condition.",
-    "Interpret formulas over sequences or branching structures of states and verify traces or transition systems.",
-    "It expresses safety and liveness precisely, but semantics and model-checking complexity depend on the temporal logic used.",
-    "A model checker finds a violating execution trace or confirms the property for the model."
+    "If the repeating state never acknowledges the second request, that request witnesses failure of the response property.",
+    "Distinguish eventual response from bounded waiting."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Temporal logic adds operators for what is always, eventually, next, or true until another condition.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Temporal logic illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Linear temporal logic describes propositions along one infinite trace. G requires a statement at every position and F requires it at some position from the current one onward. A finite prefix plus a repeated final state gives an inspectable infinite trace.","Evaluate a response property on a lasso-shaped trace.","Distinguish eventual response from bounded waiting.","The looping tail makes infinite behavior explicit","G(req → F ack).","Requests occur at steps 0 and 2. Step 3 repeats forever. The control changes acknowledgement bits. F includes the current position. The formula has no deadline and allows one later acknowledgement to satisfy multiple pending requests.","If the repeating state never acknowledges the second request, that request witnesses failure of the response property."]} />

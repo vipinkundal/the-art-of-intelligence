@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Glow adds invertible 1x1 convolutions and multi-scale structure to image normalizing flows.",
+  "hook": "Mixing channels does not mix spatial sites",
+  "overview": "Glow uses invertible 1×1 convolutions to mix channels before affine coupling. Each spatial site receives the same invertible linear map. The spatial log determinant sums identical channel log determinants.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "actnorm"
+      "title": "Mixing channels does not mix spatial sites",
+      "explanation": "A 1×1 map acts on the channel vector at each pixel independently."
     },
     {
-      "title": "Concept",
-      "explanation": "invertible 1x1 convolution"
-    },
-    {
-      "title": "Concept",
-      "explanation": "multi-scale factoring"
-    },
-    {
-      "title": "Concept",
-      "explanation": "flow-based image synthesis"
+      "title": "The inverse requires a nonsingular channel matrix",
+      "explanation": "A change of channel basis can be learned as long as the matrix remains invertible."
     }
   ],
-  "process": [
-    "Glow combines actnorm, invertible 1x1 convolutions, and affine coupling. The invertible convolution learns channel permutations rather than using fixed swaps."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "log|det J| = H·W·log|det W_channels|.",
+      "meaning": "Use four sites and a channel matrix with rows [a,1] and [0,1]. Show the output at one input site (1,2), and compare a=0.5,1,2."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "Glow can interpolate between faces in latent space while preserving an exact inverse mapping.",
-    "steps": [],
-    "result": "Glow can interpolate between faces in latent space while preserving an exact inverse mapping."
+    "title": "Apply a scale of two at all sites",
+    "setup": "Take a=2.",
+    "steps": [
+      "The shown site maps to (4,2).",
+      "The determinant at each site is two."
+    ],
+    "result": "The four-site correction is 4 ln 2."
   },
   "pitfalls": [
-    "Memory and compute costs can be high.",
-    "Samples can lag behind diffusion models despite exact likelihood."
+    "Use log absolute determinant for matrices with negative determinant.",
+    "Multiplying by channel count instead of spatial area gives the wrong correction."
   ],
-  "implementation": [],
+  "implementation": [
+    "Track matrix conditioning in addition to the log determinant."
+  ],
   "takeaways": [
-    "Glow matters because it shows how exact likelihood, reversible computation, and tractable sampling trade off against architectural constraints. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The four-site correction is 4 ln 2.",
+    "The inverse requires a nonsingular channel matrix"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Glow adds invertible 1x1 convolutions and multi-scale structure to image normalizing flows.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Glow illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Glow uses invertible 1×1 convolutions to mix channels before affine coupling. Each spatial site receives the same invertible linear map. The spatial log determinant sums identical channel log determinants.","Work through “Apply a scale of two at all sites”.","The inverse requires a nonsingular channel matrix","Mixing channels does not mix spatial sites","log|det J| = H·W·log|det W_channels|.","Use four sites and a channel matrix with rows [a,1] and [0,1]. Show the output at one input site (1,2), and compare a=0.5,1,2.","The four-site correction is 4 ln 2."]} />

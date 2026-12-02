@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Retrieval-augmented generation was proposed as a way to combine a parametric language model with non-parametric external memory.",
+  "hook": "Increasing k can find more evidence along with more noise",
+  "overview": "Retrieval-augmented generation retrieves candidate evidence and conditions a generator on it. Retrieval and answer quality should be evaluated separately. Top-k precision measures how much retrieved material is relevant, while recall measures how much relevant material was found.",
   "concepts": [
     {
-      "title": "8.1 Classical information retrieval",
-      "explanation": "Inverted indexes : Map terms to the documents that contain them, making keyword lookup fast."
+      "title": "Increasing k can find more evidence along with more noise",
+      "explanation": "Including the fourth result reaches both relevant passages. The irrelevant middle results remain in the context."
     },
     {
-      "title": "8.1 Classical information retrieval",
-      "explanation": "Term frequency : Measures how often a query term appears in a document."
-    },
-    {
-      "title": "8.1 Classical information retrieval",
-      "explanation": "Inverse document frequency : Downweights common terms and upweights rarer, more specific terms."
-    },
-    {
-      "title": "8.1 Classical information retrieval",
-      "explanation": "TF-IDF : Scores documents by combining local term frequency with global term rarity."
-    },
-    {
-      "title": "8.1 Classical information retrieval",
-      "explanation": "BM25 : A strong lexical ranking function that normalizes term frequency and document length."
-    },
-    {
-      "title": "8.2 Neural retrieval",
-      "explanation": "Embedding models : Encode queries and documents as vectors so semantic similarity can be searched."
-    },
-    {
-      "title": "8.2 Neural retrieval",
-      "explanation": "Bi-encoders : Encode query and document separately, enabling fast approximate vector search."
-    },
-    {
-      "title": "8.2 Neural retrieval",
-      "explanation": "Cross-encoders : Score query-document pairs together, often more accurate but slower."
+      "title": "Retrieval is only one stage",
+      "explanation": "A generator can ignore a relevant passage or give an unsupported answer even when retrieval succeeds."
     }
   ],
-  "process": [
-    "Inverted indexes : Map terms to the documents that contain them, making keyword lookup fast.",
-    "Term frequency : Measures how often a query term appears in a document.",
-    "Inverse document frequency : Downweights common terms and upweights rarer, more specific terms.",
-    "TF-IDF : Scores documents by combining local term frequency with global term rarity.",
-    "BM25 : A strong lexical ranking function that normalizes term frequency and document length."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Precision@k=hits/k. Recall@k=hits/relevant total.",
+      "meaning": "There are exactly two relevant items. Relevance in the returned order is [1,0,0,1]. Compare retrieving 1,2,4."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Retrieval, Search And RAG example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Retrieve all four candidates",
+    "setup": "Two are relevant.",
+    "steps": [
+      "Precision is 2/4=0.5.",
+      "Recall is 2/2=1."
+    ],
+    "result": "The relevant material is complete and half the retrieved context is irrelevant."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Recall depends on completeness of relevance judgments.",
+    "More context can make evidence harder to use and increase serving cost."
+  ],
+  "implementation": [
+    "Log retrieved document IDs and independently score citations, grounding and final answer quality."
+  ],
   "takeaways": [
-    "Retrieval-augmented generation was proposed as a way to combine a parametric language model with non-parametric external memory.",
-    "You should be able to compare lexical, dense, hybrid, and reranking retrieval systems, explain approximate nearest-neighbour tradeoffs, and design a RAG pipeline that preserves provenance and evaluates faithfulness."
+    "The relevant material is complete and half the retrieved context is irrelevant.",
+    "Retrieval is only one stage"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Retrieval-augmented generation was proposed as a way to combine a parametric language model with non-parametric external memory.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Retrieval, Search And RAG illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Retrieval-augmented generation retrieves candidate evidence and conditions a generator on it. Retrieval and answer quality should be evaluated separately. Top-k precision measures how much retrieved material is relevant, while recall measures how much relevant material was found.","Work through “Retrieve all four candidates”.","Retrieval is only one stage","Increasing k can find more evidence along with more noise","Precision@k=hits/k. Recall@k=hits/relevant total.","There are exactly two relevant items. Relevance in the returned order is [1,0,0,1]. Compare retrieving 1,2,4.","The relevant material is complete and half the retrieved context is irrelevant."]} />

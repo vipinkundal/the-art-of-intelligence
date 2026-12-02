@@ -10,10 +10,12 @@
   },
   {
     "term": "Abduction",
-    "definition": "Abduction proposes the best available explanation for an observation.",
+    "definition": "Abduction searches for hypotheses that would make an observation follow from a background theory. An explanation can be sufficient while having unnecessary assumptions. Subset minimality removes that redundancy while allowing multiple competing explanations.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/abduction/",
-    "tags": []
+    "tags": [
+      "Propositional logic"
+    ]
   },
   {
     "term": "AC-3",
@@ -26,10 +28,12 @@
   },
   {
     "term": "Activation functions",
-    "definition": "Activation functions apply nonlinear transformations that determine which signals pass through a network.",
+    "definition": "Activations decide how a unit responds to its preactivation. ReLU has a positive linear branch, sigmoid maps to (0,1), and tanh maps to (−1,1). The choice changes both activations and local gradients.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/activation-functions/",
-    "tags": []
+    "tags": [
+      "Neural networks"
+    ]
   },
   {
     "term": "Adam and RMSProp",
@@ -51,43 +55,49 @@
     ]
   },
   {
-    "term": "Agents And Tool-Using Systems",
-    "definition": "Agent systems combine models with tools, memory, workflows, recovery policies, permissions, and validation so generated decisions can become reliable actions.",
-    "phase": "AI Systems",
-    "href": "/lessons/ai-systems/",
-    "tags": []
-  },
-  {
-    "term": "Agents And Tools",
-    "definition": "An agent is an AI system that can plan steps, use tools, inspect results, and continue toward a goal.",
+    "term": "Agents and tools",
+    "definition": "A tool-using agent proposes actions and uses tool observations to choose what happens next. The application decides which tools are available, checks arguments and permissions, and enforces limits before execution.",
     "phase": "AI Systems",
     "href": "/lessons/ai-systems/agents-and-tools/",
-    "tags": []
+    "tags": [
+      "AI systems"
+    ]
   },
   {
-    "term": "AI Projects",
-    "definition": "AI projects turn vocabulary and theory into visible skill. A good project explains the problem, the data, the model or system, and how quality was checked.",
+    "term": "AI projects",
+    "definition": "An AI project needs a defined use case, a baseline and acceptance criteria. A candidate can improve quality while failing an operational requirement. State both gates before selecting a winner.",
     "phase": "Portfolio",
     "href": "/lessons/portfolio/ai-projects/",
-    "tags": []
+    "tags": [
+      "Portfolio"
+    ]
   },
   {
-    "term": "AI Safety, Security, Privacy And Governance",
-    "definition": "AI safety, security, privacy, and governance are required engineering knowledge, not an optional ethics appendix. Responsible AI work combines robustness, threat modeling, privacy protection, measurement, documentation, accountability, and risk management.",
+    "term": "AI safety, security, privacy and governance",
+    "definition": "Responsible deployment requires defined harms, tested controls, accountable owners, and a process for monitoring and responding to failures. A threshold is one technical control within that broader system.",
     "phase": "AI Safety, Security, Privacy And Governance",
     "href": "/lessons/ai-safety-security-privacy-and-governance/",
     "tags": []
   },
   {
-    "term": "AI Systems And Infrastructure",
-    "definition": "A modern AI practitioner must understand the system around the model: distributed training, efficient inference, deployment pipelines, monitoring, rollback, data and prompt versioning, and operational reliability.",
-    "phase": "AI Systems And Infrastructure",
-    "href": "/lessons/ai-systems-and-infrastructure/",
+    "term": "AI systems",
+    "definition": "An AI system combines a model with the surrounding request, data and serving workflow. End-to-end behavior depends on how those components interact, including how long requests wait before model evaluation starts.",
+    "phase": "AI Systems",
+    "href": "/lessons/ai-systems/",
     "tags": []
   },
   {
+    "term": "AI systems and infrastructure",
+    "definition": "Serving infrastructure allocates memory and compute, routes requests, and schedules work. Batching can amortize overhead, but it can also increase queueing or total time for a request under load.",
+    "phase": "AI Systems And Infrastructure",
+    "href": "/lessons/ai-systems-and-infrastructure/",
+    "tags": [
+      "AI systems"
+    ]
+  },
+  {
     "term": "AlexNet",
-    "definition": "AlexNet showed that deep GPU-trained CNNs could dominate large-scale image classification.",
+    "definition": "AlexNet demonstrated large-scale image classification with a convolutional network trained using GPUs. ReLUs and dropout in its dense layers were part of its training recipe.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/alexnet/",
     "tags": []
@@ -104,7 +114,7 @@
   },
   {
     "term": "Analogy",
-    "definition": "Analogical reasoning transfers relational structure from a familiar source case to a new target case.",
+    "definition": "Analogical reasoning transfers relational structure from a base domain to a target. A proposed mapping can be judged by whether corresponding objects participate in matching relations. Additional inferred facts still need independent validation.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/analogy/",
     "tags": []
@@ -141,7 +151,7 @@
   },
   {
     "term": "Autoencoders",
-    "definition": "Autoencoders learn to compress data into latent codes and reconstruct the original input.",
+    "definition": "An autoencoder maps an input to a code and decodes it back into the input space. A reconstruction objective measures what information survives. A bottleneck or a suitable regularizer can make copying the input difficult and encourage useful structure.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/autoencoders/",
     "tags": []
@@ -158,10 +168,12 @@
   },
   {
     "term": "Automated theorem proving",
-    "definition": "Automated theorem proving searches for a formal proof from axioms and inference rules.",
+    "definition": "An automated prover searches for a derivation under a specified calculus. In resolution refutation, proving a goal means deriving a contradiction from the premises together with its negation. A short proof can be checked independently of the search that discovered it.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/automated-theorem-proving/",
-    "tags": []
+    "tags": [
+      "Resolution"
+    ]
   },
   {
     "term": "Automatic differentiation",
@@ -174,24 +186,28 @@
   },
   {
     "term": "Autoregressive flows",
-    "definition": "Autoregressive flows use sequential dependencies while preserving tractable density evaluation or sampling.",
+    "definition": "An autoregressive flow transforms each coordinate using earlier coordinates as context. This gives a triangular Jacobian. The computationally convenient direction depends on whether the conditioner consumes data or base coordinates.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/autoregressive-flows/",
-    "tags": []
+    "tags": [
+      "Change of variables formula"
+    ]
   },
   {
     "term": "Autoregressive language models",
-    "definition": "Autoregressive language models generate text one token at a time by predicting the next token from previous context.",
+    "definition": "An autoregressive language model assigns a conditional distribution to the next token given earlier tokens. Repeatedly sampling from these conditionals defines a joint sequence model in the chosen order.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/autoregressive-language-models/",
     "tags": []
   },
   {
     "term": "Backpropagation",
-    "definition": "Backpropagation efficiently computes loss gradients by applying the chain rule from outputs back to parameters.",
+    "definition": "Backpropagation applies the chain rule in reverse through a computational graph. Each intermediate node receives the derivative of the loss with respect to its value and passes contributions to its parents.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/backpropagation/",
-    "tags": []
+    "tags": [
+      "Computational graphs"
+    ]
   },
   {
     "term": "Backtracking",
@@ -215,10 +231,12 @@
   },
   {
     "term": "Batch normalization",
-    "definition": "Batch normalization standardizes activations with mini-batch statistics and learns a new scale and offset.",
+    "definition": "Batch normalization standardizes activations using statistics along the batch and, for common convolutional forms, spatial axes for each channel. Training uses current-batch statistics, while typical inference configurations use stored estimates.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/batch-normalization/",
-    "tags": []
+    "tags": [
+      "Normalization"
+    ]
   },
   {
     "term": "Bayes' theorem",
@@ -286,13 +304,6 @@
       "Probability mass and density functions",
       "Bernoulli"
     ]
-  },
-  {
-    "term": "beta-VAE",
-    "definition": "beta-VAE increases the KL penalty in a VAE to encourage more disentangled latent factors.",
-    "phase": "Generative Modelling",
-    "href": "/lessons/generative-modelling/topics/beta-vae/",
-    "tags": []
   },
   {
     "term": "Bias and variance",
@@ -408,18 +419,20 @@
     ]
   },
   {
-    "term": "Causal Inference",
-    "definition": "Causal inference studies how to reason about cause and effect, separating predictive correlation from interventions, counterfactuals, and decisions that change outcomes.",
+    "term": "Causal inference",
+    "definition": "Causal inference asks how outcomes would change under intervention. An observational contrast can mix treatment effects with differences in the people or units receiving treatment. Standardization averages stratum-specific contrasts over a common target distribution.",
     "phase": "Causal Inference",
     "href": "/lessons/causal-inference/",
     "tags": []
   },
   {
     "term": "Causal masking",
-    "definition": "Causal masking prevents a sequence model from using future tokens when predicting the next token.",
+    "definition": "A causal attention mask blocks later positions so training cannot use future context to predict the next token. The usual inclusive diagonal permits each position to read itself. Targets are shifted so that the current input and next-token target differ.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/causal-masking/",
-    "tags": []
+    "tags": [
+      "Autoregressive language models"
+    ]
   },
   {
     "term": "Central limit theorem",
@@ -443,8 +456,8 @@
     ]
   },
   {
-    "term": "Change-of-variables formula",
-    "definition": "The change-of-variables formula tracks how probability density changes under an invertible transformation.",
+    "term": "Change of variables formula",
+    "definition": "A differentiable invertible transformation moves probability mass. Its Jacobian determinant measures how much local volume changes. When scoring transformed data, the density must compensate for that volume change.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/change-of-variables-formula/",
     "tags": []
@@ -460,25 +473,22 @@
     ]
   },
   {
-    "term": "Classical Machine Learning",
-    "definition": "Classical machine learning covers the supervised models, objectives, losses, calibration methods, and model families that still power many reliable production systems.",
-    "phase": "Machine Learning",
-    "href": "/lessons/machine-learning/",
-    "tags": []
-  },
-  {
     "term": "Classifier guidance",
-    "definition": "Classifier guidance uses an external classifier to steer diffusion samples toward a class.",
+    "definition": "Classifier guidance adds the gradient of log class probability to an unconditional diffusion score. A separate classifier evaluates the noisy state at its current noise level.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/classifier-guidance/",
-    "tags": []
+    "tags": [
+      "Score matching"
+    ]
   },
   {
     "term": "Classifier-free guidance",
-    "definition": "Classifier-free guidance steers generation by mixing conditional and unconditional model predictions.",
+    "definition": "Classifier-free guidance combines conditional and unconditional predictions. Training can provide both modes by randomly dropping the condition. Sampling uses their difference to steer toward the supplied condition.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/classifier-free-guidance/",
-    "tags": []
+    "tags": [
+      "Classifier guidance"
+    ]
   },
   {
     "term": "Coding theory",
@@ -523,14 +533,16 @@
   },
   {
     "term": "Computational graphs",
-    "definition": "A computational graph represents a calculation as values connected by primitive operations and dependencies.",
+    "definition": "A computational graph represents intermediate values and their dependencies. When one input feeds two downstream operations, the derivative with respect to that input adds the contributions from both paths.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/computational-graphs/",
-    "tags": []
+    "tags": [
+      "Neural networks"
+    ]
   },
   {
-    "term": "Computer Vision",
-    "definition": "Computer vision covers classical image processing, recognition, detection, segmentation, geometry, reconstruction, and modern visual generation.",
+    "term": "Computer vision",
+    "definition": "Computer vision models infer information from images or video. Outputs can be class labels, locations, or pixel-level masks. A localization score evaluates a spatial prediction against reference geometry.",
     "phase": "Computer Vision",
     "href": "/lessons/computer-vision/",
     "tags": []
@@ -557,17 +569,21 @@
   },
   {
     "term": "Conditional flow matching",
-    "definition": "Conditional flow matching trains a velocity field along conditional probability paths.",
+    "definition": "Conditional flow matching trains a marginal vector field by regression against velocities from easier conditional paths. At a position and time, the optimal squared-loss prediction is the conditional expectation of those velocities given that position and time.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/conditional-flow-matching/",
-    "tags": []
+    "tags": [
+      "Probability paths"
+    ]
   },
   {
     "term": "Conditional GAN",
-    "definition": "Conditional GANs steer generation with labels, text, images, or other conditioning information.",
+    "definition": "A conditional GAN supplies side information to the generator and discriminator. Generated outputs must look plausible and match the stated condition. An aggregate score can conceal failure on one condition.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/conditional-gan/",
-    "tags": []
+    "tags": [
+      "Generative adversarial networks"
+    ]
   },
   {
     "term": "Conditional independence",
@@ -606,10 +622,13 @@
   },
   {
     "term": "Conflict-driven clause learning",
-    "definition": "CDCL extends SAT search by analyzing conflicts and learning clauses that prevent equivalent failures.",
+    "definition": "Conflict-driven clause learning uses the reasons for propagated assignments to derive a clause when they lead to conflict. The clause remains valid for the original formula and can prevent revisiting the same conflict.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/conflict-driven-clause-learning/",
-    "tags": []
+    "tags": [
+      "DPLL",
+      "Resolution"
+    ]
   },
   {
     "term": "Conjugate priors",
@@ -623,7 +642,7 @@
   },
   {
     "term": "Consistency models",
-    "definition": "Consistency models learn direct mappings that can generate high-quality samples in fewer steps.",
+    "definition": "A consistency model maps points along a probability-flow trajectory to a common near-clean endpoint. It can produce a sample in one evaluation or use extra evaluations in a multistep scheme.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/consistency-models/",
     "tags": []
@@ -660,24 +679,30 @@
   },
   {
     "term": "Contingent planning",
-    "definition": "Contingent planning produces branches whose next action depends on observations or outcomes.",
+    "definition": "A contingent plan includes branches for observations received during execution. The branch condition is information the agent can actually observe. In a strong finite plan, every admissible outcome reaches the goal under the selected branch.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/contingent-planning/",
-    "tags": []
+    "tags": [
+      "State-space planning"
+    ]
   },
   {
     "term": "Continuous normalizing flows",
-    "definition": "Continuous normalizing flows define transformations through differential equations instead of discrete layers.",
+    "definition": "A continuous normalizing flow transports a density by solving an ODE. Along a trajectory, the instantaneous log-density change equals the negative divergence of the velocity field. This replaces a finite-step Jacobian determinant with an integral.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/continuous-normalizing-flows/",
-    "tags": []
+    "tags": [
+      "Change of variables formula"
+    ]
   },
   {
     "term": "Contractive autoencoders",
-    "definition": "Contractive autoencoders penalize sensitivity so nearby inputs map to stable latent codes.",
+    "definition": "A contractive autoencoder penalizes the encoder Jacobian alongside reconstruction loss. The penalty discourages a small input perturbation from making a large change to the code where the Jacobian is evaluated.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/contractive-autoencoders/",
-    "tags": []
+    "tags": [
+      "Autoencoders"
+    ]
   },
   {
     "term": "Convex and non-convex optimization",
@@ -700,28 +725,35 @@
   },
   {
     "term": "Counterfactual reasoning",
-    "definition": "Counterfactual reasoning asks what would have happened under a different action or condition.",
+    "definition": "A structural counterfactual asks what an observed unit would have done under a different intervention. It first uses factual evidence to infer background variables, then replaces the targeted structural equation and propagates the change using those same background variables.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/counterfactual-reasoning/",
-    "tags": []
+    "tags": [
+      "Expectimax"
+    ]
   },
   {
     "term": "Counterfactual regret minimization",
-    "definition": "Counterfactual regret minimization learns imperfect-information strategies by minimizing regret at information sets.",
+    "definition": "Counterfactual regret minimization (CFR) computes local regrets at information sets. An information set groups histories that the acting player cannot distinguish. When computing the local regret, the reach weights include chance and the other players while excluding the updating player's earlier choices. Repeated regret matching updates the strategies at those sets.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/counterfactual-regret-minimization/",
-    "tags": []
+    "tags": [
+      "Self-play",
+      "Conditional expectation"
+    ]
   },
   {
     "term": "Coupling layers",
-    "definition": "Coupling layers split variables so part of the input transforms another part while remaining invertible.",
+    "definition": "A coupling layer preserves part of an input and transforms the rest using that preserved part. The conditioner can be nonlinear because inversion only needs its output at the same preserved value.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/coupling-layers/",
-    "tags": []
+    "tags": [
+      "Change of variables formula"
+    ]
   },
   {
     "term": "Cross-correlation",
-    "definition": "Cross-correlation slides a kernel without flipping it and is the operation most neural-network libraries call convolution.",
+    "definition": "Cross-correlation multiplies aligned signal and kernel entries and sums them as the window moves. Deep-learning layers named convolution commonly implement this operation directly.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/cross-correlation/",
     "tags": []
@@ -746,10 +778,12 @@
   },
   {
     "term": "CycleGAN",
-    "definition": "CycleGAN learns image-to-image translation without paired examples using cycle consistency.",
+    "definition": "CycleGAN regularizes unpaired translation by requiring a forward mapping followed by a backward mapping to recover the input. Adversarial losses match domains. Invertibility alone leaves ambiguity about which content correspondence is correct.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/cyclegan/",
-    "tags": []
+    "tags": [
+      "Generative adversarial networks"
+    ]
   },
   {
     "term": "D-separation",
@@ -763,38 +797,42 @@
   },
   {
     "term": "Data augmentation",
-    "definition": "Data augmentation creates label-preserving training variations that encode desired invariances and increase effective diversity.",
+    "definition": "Augmentation alters inputs using transformations whose target semantics are understood. For classification a class often stays unchanged. For detection, geometric transforms must also update target coordinates.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/data-augmentation/",
     "tags": []
   },
   {
     "term": "DCGAN",
-    "definition": "DCGAN uses convolutional generator and discriminator architectures to stabilize image GAN training.",
+    "definition": "DCGAN uses convolutional architectures for adversarial image generation. Its generator learns spatial upsampling. A transposed convolution's kernel, stride and padding jointly determine its output size.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/dcgan/",
     "tags": []
   },
   {
     "term": "Deduction",
-    "definition": "Deduction derives a conclusion that must be true if its premises and inference rules are true.",
+    "definition": "Deduction establishes conclusions that hold in every model of the premises. A single countermodel is enough to disprove entailment. Truth-table checking gives a direct decision procedure for the tiny propositional examples in this lab.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/deduction/",
-    "tags": []
+    "tags": [
+      "Propositional logic"
+    ]
   },
   {
-    "term": "Deep Learning Foundations",
-    "definition": "Deep learning foundations cover neural network computation, convolutional architectures, and sequence models that underpin modern vision, speech, language, and multimodal systems.",
+    "term": "Deep learning",
+    "definition": "Deep learning composes trainable transformations into a hierarchy. Backpropagation sends loss derivatives through that composition. How those derivatives scale depends on the local Jacobians along the path.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/",
     "tags": []
   },
   {
     "term": "Default logic",
-    "definition": "Default logic formalizes typical assumptions that apply when their justifications remain consistent.",
+    "definition": "Reiter default logic separates hard premises from defeasible inference rules. A default has a prerequisite, a justification tested for consistency relative to an extension, and a conclusion. Interacting defaults can admit multiple extensions.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/default-logic/",
-    "tags": []
+    "tags": [
+      "Deduction"
+    ]
   },
   {
     "term": "Degree heuristic",
@@ -808,28 +846,32 @@
   },
   {
     "term": "Denoising autoencoders",
-    "definition": "Denoising autoencoders reconstruct clean inputs from corrupted inputs.",
+    "definition": "A denoising autoencoder reconstructs a clean target from a deliberately corrupted input. Under squared error the optimal predictor for a specified corruption process is the conditional mean of the clean input.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/denoising-autoencoders/",
-    "tags": []
+    "tags": [
+      "Autoencoders"
+    ]
   },
   {
     "term": "Denoising diffusion probabilistic models",
-    "definition": "DDPMs learn to reverse a gradual noising process step by step.",
+    "definition": "A DDPM adds Gaussian noise in a sequence of forward transitions and learns reverse transitions. The cumulative schedule gives a closed-form noisy observation for training at a chosen timestep.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/denoising-diffusion-probabilistic-models/",
     "tags": []
   },
   {
     "term": "Denoising score matching",
-    "definition": "Denoising score matching trains a model to predict how noisy samples should move toward clean data.",
+    "definition": "Denoising score matching regresses the score of the corruption kernel given a clean example. For Gaussian noise, the conditional average of this target at the noisy observation is the noisy marginal score.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/denoising-score-matching/",
-    "tags": []
+    "tags": [
+      "Score matching"
+    ]
   },
   {
     "term": "DenseNet",
-    "definition": "DenseNet connects each layer to every later layer within a block by concatenating their feature maps.",
+    "definition": "A dense block concatenates features from earlier layers with newly produced channels. Each layer can directly use earlier feature maps. The growth rate controls how many new channels each layer contributes.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/densenet/",
     "tags": []
@@ -855,7 +897,7 @@
   },
   {
     "term": "Depthwise and separable convolutions",
-    "definition": "Depthwise separable convolution splits spatial filtering from channel mixing to reduce parameters and computation.",
+    "definition": "Depthwise convolution applies separate spatial kernels per input channel. A pointwise convolution can then mix those channel responses. The pair imposes a factorization on the full spatial-channel operator.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/depthwise-and-separable-convolutions/",
     "tags": []
@@ -871,21 +913,23 @@
   },
   {
     "term": "Description logic",
-    "definition": "Description logics represent concepts, roles, individuals, and structured class restrictions.",
+    "definition": "Description logics represent classes, relationships and individuals with model-theoretic semantics. In a particular interpretation, an object belongs to an existential restriction when it has at least one related object in the required class.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/description-logic/",
-    "tags": []
+    "tags": [
+      "First-order predicate logic"
+    ]
   },
   {
     "term": "Diffusion language models",
-    "definition": "Diffusion language models adapt denoising generation ideas to discrete or continuous text representations.",
+    "definition": "Discrete diffusion language models can corrupt text using transitions over vocabulary symbols, then learn a reverse reconstruction process. An absorbing mask is one choice of forward process. It differs from adding Gaussian noise directly to token IDs.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/diffusion-language-models/",
     "tags": []
   },
   {
     "term": "Diffusion transformers",
-    "definition": "Diffusion transformers use transformer blocks as the denoising network.",
+    "definition": "Diffusion Transformers use transformer blocks to denoise patch tokens, often in a latent spatial grid. The patch size controls token count and the size of a dense self-attention score matrix.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/diffusion-transformers/",
     "tags": []
@@ -902,10 +946,12 @@
   },
   {
     "term": "Dilation",
-    "definition": "Dilation spaces kernel taps apart so a small kernel covers a larger input region.",
+    "definition": "Dilation spaces learned kernel taps apart. It increases the span of input positions seen by the operator without changing the number of tap weights.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/dilation/",
-    "tags": []
+    "tags": [
+      "Stride"
+    ]
   },
   {
     "term": "Directional derivatives",
@@ -929,10 +975,12 @@
   },
   {
     "term": "Discrete convolution",
-    "definition": "Discrete convolution combines a signal with a shifted, flipped kernel to produce a local weighted response.",
+    "definition": "Mathematical convolution reverses the kernel relative to an aligned correlation window. This difference matters for fixed signal-processing filters and can be absorbed into the learned weights when training a layer from scratch.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/discrete-convolution/",
-    "tags": []
+    "tags": [
+      "Cross-correlation"
+    ]
   },
   {
     "term": "Discrete mathematics and theoretical computer science",
@@ -955,14 +1003,14 @@
   },
   {
     "term": "Distillation and fast sampling",
-    "definition": "Distillation and fast sampling compress slow generative procedures into fewer denoising steps.",
+    "definition": "Fast sampling can come from a better numerical solver, fewer learned denoising evaluations, distillation, or cheaper evaluations. Step count alone can hide multiple model calls per step and downstream decoding.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/distillation-and-fast-sampling/",
     "tags": []
   },
   {
     "term": "Distillation to fewer steps",
-    "definition": "Distillation to fewer steps trains a faster generator to match a slower multi-step process.",
+    "definition": "Progressive distillation trains a larger student step to reproduce a teacher's multi-step outcome. Repeating the process can halve the step count in stages under compatible deterministic sampling.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/distillation-to-fewer-steps/",
     "tags": []
@@ -999,10 +1047,12 @@
   },
   {
     "term": "Dropout",
-    "definition": "Dropout randomly masks activations during training and rescales the surviving paths.",
+    "definition": "Inverted dropout randomly zeros activations at training time. Survivors are divided by the keep probability, preserving the conditional expectation given the input. Standard evaluation disables the mask.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/dropout/",
-    "tags": []
+    "tags": [
+      "Activation functions"
+    ]
   },
   {
     "term": "Duplicate-state detection",
@@ -1044,7 +1094,7 @@
   },
   {
     "term": "EfficientNet",
-    "definition": "EfficientNet scales network depth, width, and input resolution together using a compound rule.",
+    "definition": "EfficientNet proposed scaling depth, width and image resolution together. A convolutional compute proxy grows roughly linearly with depth and quadratically with width and image side when the architecture pattern is held fixed.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/efficientnet/",
     "tags": []
@@ -1075,8 +1125,8 @@
     ]
   },
   {
-    "term": "Encoder-decoder networks",
-    "definition": "A convolutional encoder-decoder compresses spatial input into higher-level features and decodes them into a structured output.",
+    "term": "Encoder–decoder networks",
+    "definition": "An encoder maps input into a representation that a decoder uses to produce an output. The output can reconstruct the input or represent another target. A bottleneck constrains the information that passes through this particular path.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/encoder-decoder-networks/",
     "tags": []
@@ -1154,10 +1204,12 @@
   },
   {
     "term": "Exposure bias",
-    "definition": "Exposure bias is the gap between clean training histories and imperfect model-generated histories.",
+    "definition": "Exposure bias describes a mismatch between histories seen during teacher-forced training and histories encountered in generated rollouts. Once the model deviates, later predictions may depend on a context that was rare or absent during training.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/exposure-bias/",
-    "tags": []
+    "tags": [
+      "Teacher forcing"
+    ]
   },
   {
     "term": "Extended Kalman filter",
@@ -1239,14 +1291,14 @@
   },
   {
     "term": "Foundations",
-    "definition": "A field guide to the mechanisms, assumptions, and operating limits of Foundations.",
+    "definition": "A foundation for evaluating AI is to state the task, choose a baseline, test on defined evidence, and limit conclusions to what that evidence supports. An observed score is meaningful only within that measurement setup.",
     "phase": "Foundations",
     "href": "/lessons/foundations/",
     "tags": []
   },
   {
     "term": "Fuzzy logic",
-    "definition": "Fuzzy logic represents graded membership and truth values between zero and one.",
+    "definition": "Fuzzy sets assign a degree of membership to an input. In one common family of fuzzy operations, conjunction uses the smaller degree and disjunction the larger. Other fuzzy operators can give different answers.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/fuzzy-logic/",
     "tags": []
@@ -1261,10 +1313,10 @@
     ]
   },
   {
-    "term": "GAN",
-    "definition": "A GAN trains a generator to fool a discriminator that distinguishes real samples from generated samples.",
+    "term": "GAN training instability",
+    "definition": "Two-player optimization can rotate around an equilibrium. Gradient descent–ascent need not converge even with exact gradients. This bilinear example isolates interaction between players.",
     "phase": "Generative Modelling",
-    "href": "/lessons/generative-modelling/topics/gan/",
+    "href": "/lessons/generative-modelling/topics/training-instability/",
     "tags": []
   },
   {
@@ -1277,8 +1329,22 @@
     ]
   },
   {
-    "term": "Generative Modelling",
-    "definition": "Generative modelling studies how models learn probability distributions well enough to sample new text, images, audio, latents, or structured data.",
+    "term": "Generative adversarial networks",
+    "definition": "A GAN trains a generator against a discriminator. The generator aims to produce samples that the discriminator scores as real. The original minimax and non-saturating generator losses give different gradient magnitudes when fake samples score poorly.",
+    "phase": "Generative Modelling",
+    "href": "/lessons/generative-modelling/topics/gan/",
+    "tags": []
+  },
+  {
+    "term": "Generative AI",
+    "definition": "Generative AI systems produce outputs such as text, images, or audio under an input condition. An evaluation should capture whether outputs satisfy the task and how varied the valid results are.",
+    "phase": "Generative AI",
+    "href": "/lessons/generative-ai/",
+    "tags": []
+  },
+  {
+    "term": "Generative modelling",
+    "definition": "A generative model describes how observations can arise and supports sampling. Different families learn by likelihood, variational bounds, denoising, or a learned critic. Always identify what the reported training objective measures.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/",
     "tags": []
@@ -1305,17 +1371,21 @@
   },
   {
     "term": "Glow",
-    "definition": "Glow adds invertible 1x1 convolutions and multi-scale structure to image normalizing flows.",
+    "definition": "Glow uses invertible 1×1 convolutions to mix channels before affine coupling. Each spatial site receives the same invertible linear map. The spatial log determinant sums identical channel log determinants.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/glow/",
-    "tags": []
+    "tags": [
+      "Real NVP"
+    ]
   },
   {
     "term": "Gradient clipping",
-    "definition": "Gradient clipping limits an update signal when gradient magnitude becomes dangerously large.",
+    "definition": "Global norm clipping shrinks a gradient vector when its norm exceeds a threshold. All components share one factor, preserving the direction of a nonzero gradient in exact arithmetic.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/gradient-clipping/",
-    "tags": []
+    "tags": [
+      "Backpropagation"
+    ]
   },
   {
     "term": "Gradient descent",
@@ -1329,10 +1399,12 @@
   },
   {
     "term": "Gradient penalty",
-    "definition": "Gradient penalty regularizes discriminator or critic gradients to support stable Wasserstein training.",
+    "definition": "WGAN-GP regularizes critic gradients on interpolated samples. The penalty encourages norm one along the sampled locations as an alternative to weight clipping.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/gradient-penalty/",
-    "tags": []
+    "tags": [
+      "Wasserstein GAN"
+    ]
   },
   {
     "term": "Gradients",
@@ -1345,8 +1417,8 @@
     ]
   },
   {
-    "term": "Graph Machine Learning",
-    "definition": "Graph machine learning studies models that learn from nodes, edges, neighborhoods, paths, communities, and knowledge-graph relations instead of treating examples as independent rows.",
+    "term": "Graph machine learning",
+    "definition": "Graph learning uses relationships to build predictions about nodes, edges or graphs. Message-passing layers gather neighboring information through an aggregation rule, then update a node representation.",
     "phase": "Graph Machine Learning",
     "href": "/lessons/graph-machine-learning/",
     "tags": []
@@ -1362,10 +1434,12 @@
   },
   {
     "term": "Graphplan",
-    "definition": "Graphplan builds alternating proposition and action layers and tracks mutually exclusive choices.",
+    "definition": "Graphplan expands alternating proposition and action layers and tracks mutual exclusions. A proposition can appear in a layer even when it cannot hold jointly with another available proposition. When goals appear without pairwise exclusions, backward extraction still needs to find compatible action support.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/graphplan/",
-    "tags": []
+    "tags": [
+      "STRIPS"
+    ]
   },
   {
     "term": "Greedy best-first search",
@@ -1420,10 +1494,12 @@
   },
   {
     "term": "Hierarchical task networks",
-    "definition": "HTN planning decomposes abstract tasks into smaller tasks until executable primitive actions remain.",
+    "definition": "Hierarchical task network planning uses domain methods to refine compound tasks into ordered or partially ordered subtasks. A refinement succeeds when its primitive actions satisfy their preconditions during execution and respect the task constraints.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/hierarchical-task-networks/",
-    "tags": []
+    "tags": [
+      "STRIPS"
+    ]
   },
   {
     "term": "Hill climbing",
@@ -1466,7 +1542,7 @@
   },
   {
     "term": "Inception",
-    "definition": "Inception blocks process features through parallel paths with different receptive-field scales and then combine them.",
+    "definition": "The original Inception architecture combines parallel feature branches. A 1×1 projection can reduce the channel width entering a more expensive spatial filter. Branches align spatially and concatenate across channels.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/inception/",
     "tags": []
@@ -1482,10 +1558,12 @@
   },
   {
     "term": "Induction",
-    "definition": "Induction generalizes patterns from observed cases to unobserved cases or broader rules.",
+    "definition": "Inductive learning infers a general predictor from examples. Multiple rules can fit the available examples and disagree on an unseen case. A hypothesis class and a preference among candidate rules supply the bias that makes generalization possible.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/induction/",
-    "tags": []
+    "tags": [
+      "Deduction"
+    ]
   },
   {
     "term": "Information bottleneck",
@@ -1508,14 +1586,16 @@
   },
   {
     "term": "Integer programming",
-    "definition": "Integer programming optimizes a linear objective with decision variables restricted to integers.",
+    "definition": "An integer linear program optimizes a linear objective over whole-number decisions constrained by linear inequalities. Dropping integrality gives a linear programming (LP) relaxation with a larger feasible region. For maximization, its optimum bounds the value of any legal integer plan from above.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/integer-programming/",
-    "tags": []
+    "tags": [
+      "Unconstrained and constrained optimization"
+    ]
   },
   {
-    "term": "Interpretability And Mechanistic Understanding",
-    "definition": "Interpretability studies how to explain model behavior, inspect neural representations, and identify internal mechanisms instead of treating an AI system as a black box.",
+    "term": "Interpretability and mechanistic understanding",
+    "definition": "Mechanistic interpretability studies which internal components implement a behavior. Intervening on activations can test a causal hypothesis about a model under a controlled input and a specified intervention.",
     "phase": "Interpretability And Mechanistic Understanding",
     "href": "/lessons/interpretability-and-mechanistic-understanding/",
     "tags": []
@@ -1621,14 +1701,16 @@
   },
   {
     "term": "Knowledge bases",
-    "definition": "A knowledge base stores structured facts, entities, relations, and sometimes rules for query and inference.",
+    "definition": "A knowledge base stores statements in a language with a declared interpretation and inference regime. A query can be supported by a direct assertion, by a derivation, or both. Provenance helps users understand why an answer appears and what changes would invalidate it.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/knowledge-bases/",
-    "tags": []
+    "tags": [
+      "Horn clauses"
+    ]
   },
   {
     "term": "Knowledge distillation",
-    "definition": "Knowledge distillation trains a student model to match a teacher's softened predictions or internal representations.",
+    "definition": "Distillation trains a student to match information from a teacher. Soft class targets can expose relative scores among alternatives, while an additional hard-label loss can preserve a direct training signal.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/knowledge-distillation/",
     "tags": []
@@ -1644,7 +1726,7 @@
   },
   {
     "term": "Label smoothing",
-    "definition": "Label smoothing replaces hard one-hot targets with a mixture of the target and a small reference distribution.",
+    "definition": "Label smoothing mixes a hard target with a reference probability distribution. Uniform smoothing lowers the probability assigned to the labeled class and gives positive target mass to the other classes.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/label-smoothing/",
     "tags": []
@@ -1661,14 +1743,16 @@
   },
   {
     "term": "Latent diffusion",
-    "definition": "Latent diffusion runs diffusion in a compressed latent space instead of raw pixels.",
+    "definition": "Latent diffusion runs the denoiser on an autoencoder's spatial representation and decodes after sampling. Compression can reduce spatial computation, while the autoencoder's reconstruction sets a limit on recoverable detail.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/latent-diffusion/",
-    "tags": []
+    "tags": [
+      "Autoencoders"
+    ]
   },
   {
     "term": "Latent-variable models",
-    "definition": "Latent-variable models explain observed data through hidden variables that capture underlying structure.",
+    "definition": "A latent-variable model defines a joint distribution over observed data and unobserved variables. Predictions sum or integrate over the latent cases. Conditioning on an observation reweights those cases to form a posterior.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/latent-variable-models/",
     "tags": []
@@ -1706,10 +1790,12 @@
   },
   {
     "term": "Layer normalization",
-    "definition": "Layer normalization standardizes features within each individual example or token.",
+    "definition": "Layer normalization centers and scales a chosen feature shape within each example. In a transformer the normalized shape commonly covers a token's feature vector independently of other tokens.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/layer-normalization/",
-    "tags": []
+    "tags": [
+      "Normalization"
+    ]
   },
   {
     "term": "Learning rates and schedules",
@@ -1719,6 +1805,13 @@
     "tags": [
       "Gradient descent"
     ]
+  },
+  {
+    "term": "Learning sequence",
+    "definition": "A study sequence works best when it reflects dependencies and what the learner already knows. Topic order can branch. Use a small exercise to confirm readiness before moving into a dependent lesson.",
+    "phase": "learning sequence",
+    "href": "/lessons/learning-sequence/",
+    "tags": []
   },
   {
     "term": "Least-constraining value",
@@ -1732,10 +1825,12 @@
   },
   {
     "term": "LeNet",
-    "definition": "LeNet is an early convolutional network that demonstrated learned local filters for handwritten-character recognition.",
+    "definition": "LeNet-5 combined learned convolution and subsampling for document recognition. Its spatial path illustrates how valid filters and downsampling progressively reduce the feature grid.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/lenet/",
-    "tags": []
+    "tags": [
+      "Pooling"
+    ]
   },
   {
     "term": "Limits and continuity",
@@ -1807,14 +1902,16 @@
   },
   {
     "term": "Logic programming",
-    "definition": "Logic programming describes facts and rules while an inference engine searches for variable bindings that satisfy queries.",
+    "definition": "Logic programming describes relations using facts and rules. A query can return substitutions that make a relation hold. In finite positive Datalog, a bottom-up evaluator repeatedly derives ground facts until no new facts can be added.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/logic-programming/",
-    "tags": []
+    "tags": [
+      "Forward chaining"
+    ]
   },
   {
-    "term": "Logical And Problem-Solving Patterns To Recognize",
-    "definition": "These reasoning, algorithmic, foundation-model, and scientific patterns recur across nearly every branch of AI. Recognizing them helps you understand papers, design systems, debug failures, and transfer ideas between fields.",
+    "term": "Logical and problem-solving patterns",
+    "definition": "Problem-solving patterns help translate a vague task into states, constraints, evidence and an objective. Compare candidate solutions against the entire objective before committing to a local choice.",
     "phase": "Logical And Problem-Solving Patterns To Recognize",
     "href": "/lessons/logical-and-problem-solving-patterns/",
     "tags": []
@@ -1839,6 +1936,13 @@
       "Singular value decomposition",
       "Norms"
     ]
+  },
+  {
+    "term": "Machine learning",
+    "definition": "Machine learning fits a model from data and checks whether its behavior transfers to cases that were not used to fit it. Training, model selection and final evaluation serve different purposes.",
+    "phase": "Machine Learning",
+    "href": "/lessons/machine-learning/",
+    "tags": []
   },
   {
     "term": "Markov chains",
@@ -2007,35 +2111,39 @@
   },
   {
     "term": "Mixed-integer programming",
-    "definition": "Mixed-integer programming combines discrete integer decisions with continuous quantities.",
+    "definition": "A mixed-integer linear program (MILP) combines integer and continuous variables in the same linear model. Counts, assignments and commitments can be integer. Flows or amounts that can be split can stay continuous. Fixing the integer choices leaves a linear subproblem in the continuous variables.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/mixed-integer-programming/",
-    "tags": []
+    "tags": [
+      "Integer programming"
+    ]
   },
   {
-    "term": "Mixture-Of-Experts Models",
-    "definition": "Mixture-of-experts models scale parameter count by routing each token through a small subset of specialized expert networks.",
+    "term": "Mixture-of-experts models",
+    "definition": "A sparse mixture of experts routes each token to selected subnetworks. Conditional execution can grow capacity without evaluating every expert per token. Routing imbalance can leave some experts idle and others over capacity.",
     "phase": "Mixture-Of-Experts Models",
     "href": "/lessons/mixture-of-experts-models/",
     "tags": []
   },
   {
     "term": "MobileNet",
-    "definition": "MobileNet families use efficient convolutional blocks designed for low-latency and resource-constrained deployment.",
+    "definition": "MobileNetV1 used depthwise-separable convolution to lower compute. A width multiplier changes channel counts and affects depthwise and pointwise parameter costs at different rates.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/mobilenet/",
     "tags": []
   },
   {
     "term": "Modal logic",
-    "definition": "Modal logic qualifies statements with modes such as necessity, possibility, knowledge, belief, or obligation.",
+    "definition": "Modal logic evaluates necessity and possibility relative to an accessibility relation. In normal Kripke semantics, necessity holds when every accessible world satisfies the proposition. Possibility holds when at least one does.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/modal-logic/",
-    "tags": []
+    "tags": [
+      "Propositional logic"
+    ]
   },
   {
     "term": "Mode collapse",
-    "definition": "Mode collapse happens when a generator produces limited variety despite diverse training data.",
+    "definition": "Mode collapse occurs when a generator produces a narrow subset of data outcomes despite plausible individual samples. Coverage metrics ask whether the generator reaches the different data modes at appropriate frequencies.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/mode-collapse/",
     "tags": []
@@ -2072,21 +2180,26 @@
   },
   {
     "term": "Multi-agent planning",
-    "definition": "Multi-agent planning coordinates actions among agents with shared, separate, or competing objectives.",
+    "definition": "Multi-agent planning chooses compatible behavior for agents with interacting actions or responsibilities. In discrete pathfinding, individually legal paths can still collide when agents occupy one vertex or traverse an edge in opposite directions at the same time.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/multi-agent-planning/",
-    "tags": []
+    "tags": [
+      "State-space planning"
+    ]
   },
   {
     "term": "Multilayer perceptrons",
-    "definition": "A multilayer perceptron stacks affine transformations and nonlinear activations to learn complex functions.",
+    "definition": "A multilayer perceptron alternates learned affine transformations with nonlinearity. Hidden features can reshape simple input geometry so the output layer expresses functions that a single linear threshold cannot.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/multilayer-perceptrons/",
-    "tags": []
+    "tags": [
+      "Perceptrons",
+      "Activation functions"
+    ]
   },
   {
     "term": "Multimodal AI",
-    "definition": "Native multimodality is now a core frontier topic, covering combinations of text, image, video, audio, action, and sensor inputs.",
+    "definition": "Multimodal models combine evidence from sources such as text, images and audio. Fusion gives the system a way to resolve conflicting signals. The policy should account for scale, reliability and missing inputs.",
     "phase": "Multimodal AI",
     "href": "/lessons/multimodal-ai/",
     "tags": []
@@ -2151,15 +2264,17 @@
     ]
   },
   {
-    "term": "Neural Networks",
-    "definition": "A neural network is a model made of layers that transform input data into useful predictions or generated outputs.",
+    "term": "Neural networks",
+    "definition": "A neural layer creates features by applying a learned affine map and often an activation. Weights mix incoming features, while biases shift the point where a unit changes behavior.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/neural-networks/",
-    "tags": []
+    "tags": [
+      "Deep learning"
+    ]
   },
   {
     "term": "Neural ordinary differential equations",
-    "definition": "Neural ODEs represent transformations as continuous dynamics parameterized by neural networks.",
+    "definition": "A neural ODE parameterizes the derivative of a state with a neural network. An initial-value solver produces the endpoint. The vector field is the model and numerical steps approximate its continuous dynamics.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/neural-ordinary-differential-equations/",
     "tags": []
@@ -2177,28 +2292,34 @@
   },
   {
     "term": "NICE",
-    "definition": "NICE is an early normalizing-flow model built from additive coupling transformations.",
+    "definition": "NICE builds flows from additive coupling. Alternating which split is unchanged lets both coordinates change across a stack. Each additive layer preserves volume. NICE can add a separate scaling layer for volume change.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/nice/",
-    "tags": []
+    "tags": [
+      "Coupling layers"
+    ]
   },
   {
     "term": "Noise schedules",
-    "definition": "Noise schedules choose how much noise is added at each diffusion timestep.",
+    "definition": "A noise schedule sets how strongly each forward step corrupts the signal. In a DDPM, the cumulative product of signal-retention factors determines the marginal signal and noise coefficients.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/noise-schedules/",
-    "tags": []
+    "tags": [
+      "Denoising diffusion probabilistic models"
+    ]
   },
   {
     "term": "Non-monotonic reasoning",
-    "definition": "Non-monotonic reasoning permits conclusions to be withdrawn when new information arrives.",
+    "definition": "A non-monotonic inference regime can withdraw a conclusion when the knowledge base gains information. Stratified negation as failure gives one precise example. First compute the lower-level facts, then evaluate the rules that test what could not be derived there.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/non-monotonic-reasoning/",
-    "tags": []
+    "tags": [
+      "Logic programming"
+    ]
   },
   {
     "term": "Normalization",
-    "definition": "Normalization controls activation or weight statistics to make optimization better conditioned and more predictable.",
+    "definition": "Input standardization expresses values on a common scale using statistics fitted to a reference set. Deployment typically applies that same transform so the model sees the feature convention used during training.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/normalization/",
     "tags": []
@@ -2244,10 +2365,12 @@
   },
   {
     "term": "ODE solvers",
-    "definition": "ODE solvers numerically integrate the learned velocity field during sampling.",
+    "definition": "An ODE solver advances a state by approximating the integral of its derivative. Forward Euler uses the derivative from the start of each step. Smaller steps can reduce discretization error, at the cost of more evaluations.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/ode-solvers/",
-    "tags": []
+    "tags": [
+      "Neural ordinary differential equations"
+    ]
   },
   {
     "term": "Online algorithms",
@@ -2260,17 +2383,21 @@
   },
   {
     "term": "Ontologies",
-    "definition": "Ontologies define shared concepts, properties, constraints, and relationships for a domain.",
+    "definition": "An ontology defines domain terms and axioms that constrain their interpretations. A property domain can imply a type for its subject, and class disjointness can expose incompatible assertions. Labels alone supply no such inference.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/ontologies/",
-    "tags": []
+    "tags": [
+      "Description logic"
+    ]
   },
   {
-    "term": "Optimal-transport paths",
-    "definition": "Optimal-transport paths move probability mass between distributions with transport-inspired geometry.",
+    "term": "Optimal transport paths",
+    "definition": "Optimal transport chooses a coupling that minimizes a prescribed transport cost between endpoint laws. Displacement interpolation follows straight lines between paired endpoints. Straight sample lines alone do not make the coupling optimal.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/optimal-transport-paths/",
-    "tags": []
+    "tags": [
+      "Probability paths"
+    ]
   },
   {
     "term": "Optimality",
@@ -2334,10 +2461,12 @@
   },
   {
     "term": "Padding",
-    "definition": "Padding adds values around an input boundary to control output size and what filters see near edges.",
+    "definition": "Padding extends the domain on which a kernel can be evaluated. Zero padding introduces literal zeros outside the image, affecting responses near the border as well as the output shape.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/padding/",
-    "tags": []
+    "tags": [
+      "Cross-correlation"
+    ]
   },
   {
     "term": "Parameters and decision variables",
@@ -2382,7 +2511,7 @@
   },
   {
     "term": "Perceptrons",
-    "definition": "A perceptron is a linear binary classifier that thresholds a weighted sum of input features.",
+    "definition": "A perceptron predicts by thresholding an affine score. Its decision boundary is a hyperplane. A single unit can implement linearly separable Boolean functions, including AND, with suitable weights.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/perceptrons/",
     "tags": []
@@ -2398,17 +2527,21 @@
   },
   {
     "term": "PixelRNN and PixelCNN",
-    "definition": "PixelRNN and PixelCNN model images by predicting each pixel from previously generated pixels.",
+    "definition": "PixelRNN and PixelCNN model images as ordered conditional predictions. Recurrent or masked convolutional computation restricts the receptive field to previously generated values, giving a tractable likelihood in the chosen order.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/pixelrnn-and-pixelcnn/",
-    "tags": []
+    "tags": [
+      "Causal masking"
+    ]
   },
   {
     "term": "Planning under uncertainty",
-    "definition": "Planning under uncertainty chooses actions when state, observations, or outcomes are not fully known.",
+    "definition": "Planning under uncertainty evaluates actions across possible outcomes and can adapt later actions as information arrives. Expected return weights outcomes by their probabilities. The lab isolates one decision stage, before any future feedback or belief update.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/planning-under-uncertainty/",
-    "tags": []
+    "tags": [
+      "Expectimax"
+    ]
   },
   {
     "term": "Point estimation",
@@ -2431,7 +2564,7 @@
   },
   {
     "term": "Pooling",
-    "definition": "Pooling summarizes local neighborhoods with a fixed operation such as a maximum or average.",
+    "definition": "Pooling aggregates a neighborhood into a smaller representation when the output grid is coarser. Max pooling preserves the strongest response in each window. Average pooling preserves the mean of included values.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/pooling/",
     "tags": []
@@ -2448,7 +2581,7 @@
   },
   {
     "term": "Portfolio",
-    "definition": "A field guide to the mechanisms, assumptions, and operating limits of Portfolio.",
+    "definition": "A technical portfolio should make its claims inspectable. Pair results with a task definition, reproducible inputs and an explanation of known limitations. Showing run variation is more useful than presenting only a favorable run.",
     "phase": "portfolio",
     "href": "/lessons/portfolio/",
     "tags": []
@@ -2503,7 +2636,7 @@
   },
   {
     "term": "Probability paths",
-    "definition": "Probability paths define a continuous route between a simple noise distribution and the data distribution.",
+    "definition": "A probability path is a time-indexed family of distributions connecting a base and a target. Distribution endpoints alone do not determine what happens between them. Moving paired samples and mixing endpoint laws generally produce different intermediate distributions.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/probability-paths/",
     "tags": []
@@ -2518,8 +2651,8 @@
     ]
   },
   {
-    "term": "Programming And Systems Foundations",
-    "definition": "Before advanced AI, become comfortable with the programming, systems, and implementation details that make model code reliable, efficient, and debuggable.",
+    "term": "Programming and systems foundations",
+    "definition": "Systems performance depends on concrete access patterns and resource limits. A least-recently-used cache keeps recently accessed items and evicts the one used least recently when the capacity is full.",
     "phase": "Programming And Systems Foundations",
     "href": "/lessons/programming-and-systems-foundations/",
     "tags": []
@@ -2609,46 +2742,47 @@
     ]
   },
   {
-    "term": "RealNVP",
-    "definition": "RealNVP extends coupling layers with scaling and translation for expressive density modelling.",
+    "term": "Real NVP",
+    "definition": "Real NVP uses affine coupling. The kept split determines a scale and translation for the other split. Scaling adds the ability to change volume while retaining a straightforward inverse and a triangular Jacobian.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/realnvp/",
-    "tags": []
+    "tags": [
+      "Coupling layers"
+    ]
   },
   {
-    "term": "Reasoning Models And Inference-Time Computation",
-    "definition": "This is another major 2026 addition. Current curricula explicitly include reasoning models, test-time computation, and verifier-guided methods.",
+    "term": "Reasoning models and inference-time computation",
+    "definition": "Inference-time computation can generate alternative candidates, verify interim steps, or search for a stronger answer. More candidates increase coverage under some assumptions. A selector still has to recognize which answer is useful.",
     "phase": "Reasoning Models And Inference-Time Computation",
     "href": "/lessons/reasoning-models-and-inference-time-computation/",
     "tags": []
   },
   {
     "term": "Receding-horizon planning",
-    "definition": "Receding-horizon planning repeatedly optimizes a limited future window, executes the first action, and replans.",
+    "definition": "Receding-horizon planning solves a finite lookahead problem, executes its first action, observes the resulting state, then solves again. The rolling optimization makes an open-loop prediction useful within a feedback controller.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/receding-horizon-planning/",
-    "tags": []
+    "tags": [
+      "State-space planning"
+    ]
   },
   {
     "term": "Receptive fields",
-    "definition": "A unit's receptive field is the region of the original input that can influence that unit.",
+    "definition": "A theoretical receptive field gives the input extent that could affect one output. A layer's stride also changes input-space spacing between adjacent outputs, which determines how much the following layer can expand the field.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/receptive-fields/",
-    "tags": []
-  },
-  {
-    "term": "Recommended Learning Sequence",
-    "definition": "A field guide to the mechanisms, assumptions, and operating limits of Recommended Learning Sequence.",
-    "phase": "learning sequence",
-    "href": "/lessons/learning-sequence/",
-    "tags": []
+    "tags": [
+      "Stride"
+    ]
   },
   {
     "term": "Rectified flow",
-    "definition": "Rectified flow learns straighter paths from noise to data to reduce sampling steps.",
+    "definition": "Rectified flow uses regression targets from straight interpolations of paired samples. Its learned ODE can produce different trajectories from the individual interpolants, especially where conditional velocities disagree. Straighter time trajectories can reduce numerical sampling error.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/rectified-flow/",
-    "tags": []
+    "tags": [
+      "Conditional flow matching"
+    ]
   },
   {
     "term": "Recurrence relations",
@@ -2672,10 +2806,12 @@
   },
   {
     "term": "Regularization",
-    "definition": "Regularization changes training so a model favors solutions expected to generalize beyond the training examples.",
+    "definition": "Regularization adds a preference that can trade fit for a simpler or more stable model. A penalty changes the training objective, and its strength should be selected using data outside the optimization set.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/regularization/",
-    "tags": []
+    "tags": [
+      "Neural networks"
+    ]
   },
   {
     "term": "Regularization and penalties",
@@ -2688,8 +2824,8 @@
     ]
   },
   {
-    "term": "Reinforcement Learning",
-    "definition": "Reinforcement learning studies agents that learn from rewards through bandits, Markov decision processes, value learning, policy gradients, actor-critic methods, model-based RL, offline RL, and imitation.",
+    "term": "Reinforcement learning",
+    "definition": "Reinforcement learning studies how actions influence future observations and rewards. A return combines those rewards into the quantity a policy seeks to maximize. Discounting reduces the influence of later rewards.",
     "phase": "Reinforcement Learning",
     "href": "/lessons/reinforcement-learning/",
     "tags": []
@@ -2706,52 +2842,56 @@
   },
   {
     "term": "Representation learning",
-    "definition": "Representation learning lets a model discover internal features that make useful structure easier to predict or generate.",
+    "definition": "A learned representation changes the features used to compare or predict from inputs. It can preserve distinctions relevant to one task and suppress variation that another task needs.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/representation-learning/",
     "tags": []
   },
   {
-    "term": "Representation Learning And Self-Supervision",
-    "definition": "Representation learning studies how models turn raw inputs into useful embeddings, while self-supervision creates training signals from the data itself.",
+    "term": "Representation learning and self-supervision",
+    "definition": "Self-supervised learning creates targets from the data itself. Masked reconstruction trains a model to predict withheld parts from what remains. Useful representations can emerge when the task rewards extracting patterns that transfer.",
     "phase": "Representation Learning And Self-Supervision",
     "href": "/lessons/representation-learning-and-self-supervision/",
     "tags": []
   },
   {
-    "term": "Representative Research-Paper Sequence",
-    "definition": "This is a curated backbone, not a claim that these are the only important papers. Use it to connect the methods in the roadmap to representative research artifacts, historical turning points, and modern systems work.",
+    "term": "Representative research paper sequence",
+    "definition": "A reading sequence is useful when it connects a research claim to the assumptions and evidence behind it. Compare papers on the same task, data and metric before treating scores as improvements.",
     "phase": "Representative Research-Paper Sequence",
     "href": "/lessons/representative-research-paper-sequence/",
     "tags": []
   },
   {
-    "term": "Research Methodology",
-    "definition": "Research methodology teaches you how to understand AI research rather than merely consume it: read papers critically, reconstruct assumptions, reproduce baselines, and design experiments that can actually test a claim.",
+    "term": "Research methodology",
+    "definition": "Research methodology turns a question into a comparison under documented assumptions. Pairing results on the same examples can isolate the change from example difficulty. Quantify uncertainty in those paired differences.",
     "phase": "Research Methodology",
     "href": "/lessons/research-methodology/",
     "tags": []
   },
   {
     "term": "Residual connections",
-    "definition": "A residual connection adds a block's input to its transformed output, creating a direct information path.",
+    "definition": "A residual connection adds a transformed input to a bypass. With an identity bypass, the derivative of a block is the identity plus the derivative of its residual branch.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/residual-connections/",
     "tags": []
   },
   {
     "term": "Residual networks",
-    "definition": "Residual networks organize convolutional layers into blocks with shortcut additions around learned transformations.",
+    "definition": "Residual networks stack blocks with skip paths. Each block can learn a correction to the signal already passing forward. The end-to-end derivative still depends on the composition of all block Jacobians.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/residual-networks/",
-    "tags": []
+    "tags": [
+      "Residual connections"
+    ]
   },
   {
     "term": "ResNet",
-    "definition": "ResNet is a family of deep CNNs built from residual blocks and identity or projected shortcuts.",
+    "definition": "ResNet introduced residual learning in deep image networks. A bottleneck variant uses pointwise reduction, spatial filtering, and pointwise expansion on the main path before adding a compatible shortcut.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/resnet/",
-    "tags": []
+    "tags": [
+      "Residual networks"
+    ]
   },
   {
     "term": "Resolution",
@@ -2764,18 +2904,20 @@
     ]
   },
   {
-    "term": "Retrieval, Search And RAG",
-    "definition": "Retrieval-augmented generation was proposed as a way to combine a parametric language model with non-parametric external memory.",
+    "term": "Retrieval, search and RAG",
+    "definition": "Retrieval-augmented generation retrieves candidate evidence and conditions a generator on it. Retrieval and answer quality should be evaluated separately. Top-k precision measures how much retrieved material is relevant, while recall measures how much relevant material was found.",
     "phase": "Retrieval, Search And RAG",
     "href": "/lessons/retrieval-search-and-rag/",
     "tags": []
   },
   {
     "term": "RMSNorm",
-    "definition": "RMSNorm rescales a hidden vector by its root mean square without subtracting its mean.",
+    "definition": "RMSNorm rescales a vector by its root mean square and typically applies learned per-feature gains. The standard operation retains the mean component because it contains no subtraction of the mean.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/rmsnorm/",
-    "tags": []
+    "tags": [
+      "Layer normalization"
+    ]
   },
   {
     "term": "Sample spaces and events",
@@ -2793,31 +2935,37 @@
   },
   {
     "term": "Score matching",
-    "definition": "Score matching learns gradients of the data density rather than the density itself.",
+    "definition": "A score is the gradient of log density with respect to data coordinates. Score matching learns a field by comparing its values or derivatives under an objective that does not require evaluating a normalizing constant.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/score-matching/",
     "tags": []
   },
   {
     "term": "Score-based SDEs",
-    "definition": "Score-based SDEs formulate generation as reversing a stochastic differential equation.",
+    "definition": "Score-based diffusion builds a reverse-time stochastic process using the score of each forward marginal. A corresponding probability-flow ODE shares those marginals under the exact field and appropriate assumptions, while individual paths differ.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/score-based-sdes/",
-    "tags": []
+    "tags": [
+      "Score matching"
+    ]
   },
   {
     "term": "Self-play",
-    "definition": "Self-play improves a policy by generating opponents and experience from versions of the same system.",
+    "definition": "Self-play generates experience by putting agents trained within the same system on both sides. Opponents can be copies of the current policy or sampled from saved policies. The opponent selection rule changes the experience the learner sees and can determine whether progress transfers across opponents.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/self-play/",
-    "tags": []
+    "tags": [
+      "Monte Carlo tree search"
+    ]
   },
   {
     "term": "Sequence likelihood",
-    "definition": "Sequence likelihood scores a full sequence by multiplying or summing the conditional likelihoods of its elements.",
+    "definition": "An autoregressive sequence likelihood multiplies conditional probabilities along a specified sequence. Log likelihood turns the product into a sum, avoiding underflow for long sequences. Negative log likelihood measures surprisal.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/sequence-likelihood/",
-    "tags": []
+    "tags": [
+      "Autoregressive language models"
+    ]
   },
   {
     "term": "Sequential Monte Carlo",
@@ -2858,10 +3006,12 @@
   },
   {
     "term": "Sparse autoencoders",
-    "definition": "Sparse autoencoders encourage only a small set of latent units to activate for each input.",
+    "definition": "A sparse autoencoder penalizes latent activity to encourage each input to use a small subset of features. This can allow a code wider than the input while discouraging all features from firing together.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/sparse-autoencoders/",
-    "tags": []
+    "tags": [
+      "Autoencoders"
+    ]
   },
   {
     "term": "Sparse matrices",
@@ -2873,8 +3023,8 @@
     ]
   },
   {
-    "term": "Speech, Audio And Time-Series AI",
-    "definition": "Speech, audio, and time-series AI combine signal processing, sequence modelling, forecasting, recognition, generation, and source separation.",
+    "term": "Speech, audio and time-series AI",
+    "definition": "Audio and time-series models work with ordered observations and a sampling convention. Frame-based features summarize a time span at periodic offsets. A fixed duration maps to a different number of samples when the rate changes.",
     "phase": "Speech, Audio And Time-Series AI",
     "href": "/lessons/speech-audio-and-time-series-ai/",
     "tags": []
@@ -2899,8 +3049,8 @@
     ]
   },
   {
-    "term": "State-Space Models And Alternative Sequence Architectures",
-    "definition": "State-space and convolutional sequence architectures are efficient alternatives and complements to attention for long-context modelling.",
+    "term": "State-space models and alternative sequence architectures",
+    "definition": "A state-space sequence model updates a hidden state from its previous value and inputs, then reads out a prediction. Recurrent state can summarize history without retaining every token, and transition dynamics determine what decays or persists.",
     "phase": "State-Space Models And Alternative Sequence Architectures",
     "href": "/lessons/state-space-models-and-alternative-sequence-architectures/",
     "tags": []
@@ -2958,10 +3108,12 @@
   },
   {
     "term": "Stride",
-    "definition": "Stride is the number of input positions a convolutional window moves between neighboring outputs.",
+    "definition": "Stride is the displacement between adjacent window starts. A larger stride reduces the sampling density and can leave a trailing portion uncovered in a valid layer.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/stride/",
-    "tags": []
+    "tags": [
+      "Padding"
+    ]
   },
   {
     "term": "STRIPS",
@@ -2984,7 +3136,7 @@
   },
   {
     "term": "StyleGAN",
-    "definition": "StyleGAN controls image generation through style-based latent modulation across layers.",
+    "definition": "StyleGAN uses style inputs to control generation at different layers. StyleGAN2 uses weight modulation and demodulation. Modulation changes channel contributions; demodulation rescales each output filter by its effective norm.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/stylegan/",
     "tags": []
@@ -3021,24 +3173,30 @@
   },
   {
     "term": "Teacher forcing",
-    "definition": "Teacher forcing trains sequence models using the true previous token rather than the model's sampled previous token.",
+    "definition": "Teacher forcing supplies the observed previous token while training a sequential model. For maximum-likelihood next-token training, each observed target is scored under its observed prefix. In free-running generation that prefix may instead contain model predictions.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/teacher-forcing/",
-    "tags": []
+    "tags": [
+      "Sequence likelihood"
+    ]
   },
   {
     "term": "Temporal logic",
-    "definition": "Temporal logic adds operators for what is always, eventually, next, or true until another condition.",
+    "definition": "Linear temporal logic describes propositions along one infinite trace. G requires a statement at every position and F requires it at some position from the current one onward. A finite prefix plus a repeated final state gives an inspectable infinite trace.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/temporal-logic/",
-    "tags": []
+    "tags": [
+      "Propositional logic"
+    ]
   },
   {
     "term": "Temporal planning",
-    "definition": "Temporal planning handles action duration, concurrency, deadlines, resources, and time windows.",
+    "definition": "Temporal planning reasons about action durations, overlaps and constraints over time. A schedule can satisfy each action's local timing while violating a shared resource constraint. Makespan is the elapsed time from the start of the schedule until the last action finishes.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/temporal-planning/",
-    "tags": []
+    "tags": [
+      "PDDL"
+    ]
   },
   {
     "term": "Time and memory complexity",
@@ -3071,46 +3229,39 @@
     ]
   },
   {
-    "term": "Training A Model",
-    "definition": "Training is the process of showing a model examples so it can adjust itself and get better at a task.",
+    "term": "Training a model",
+    "definition": "Training updates parameters to reduce a specified objective on observed data. Even an exact gradient can worsen the objective when a step is too large. Validation is a separate check of how updates transfer.",
     "phase": "Machine Learning",
     "href": "/lessons/machine-learning/training-a-model/",
-    "tags": []
-  },
-  {
-    "term": "Training instability",
-    "definition": "GAN training instability occurs because generator and discriminator objectives co-adapt during optimization.",
-    "phase": "Generative Modelling",
-    "href": "/lessons/generative-modelling/topics/training-instability/",
-    "tags": []
+    "tags": [
+      "Machine learning"
+    ]
   },
   {
     "term": "Transformers",
-    "definition": "A transformer is a neural network design that helps models understand relationships across a sequence, such as words in a sentence or tokens in code.",
+    "definition": "Transformer attention compares projected queries and keys to weight projected values. The attention output is a mixture of values, while scores control how those values are selected.",
     "phase": "Generative AI",
     "href": "/lessons/generative-ai/transformers/",
     "tags": []
   },
   {
-    "term": "Transformers And Foundation Models",
-    "definition": "The transformer remains the central architecture for language and many multimodal systems. The Wikipedia transformer article is useful for an introductory structural overview, while original papers and current courses should be used for implementation details.",
-    "phase": "Generative AI",
-    "href": "/lessons/generative-ai/",
-    "tags": []
-  },
-  {
     "term": "Translation equivariance",
-    "definition": "Translation equivariance means shifting an input shifts the resulting feature map in the corresponding way.",
+    "definition": "An equivariant operation transforms its output in a predictable way when its input is transformed. Unit-stride shared filtering commutes with circular shifts when both use the same periodic boundary rule.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/translation-equivariance/",
-    "tags": []
+    "tags": [
+      "Stride"
+    ]
   },
   {
     "term": "Transposition tables",
-    "definition": "A transposition table caches values for positions reached through different move orders.",
+    "definition": "A transposition table caches search evidence for a position reached through different move histories. A compatible exact entry can answer a later query. A lower or upper bound can justify a cutoff when it crosses the current window. Match the state, evaluation perspective and search contract before trusting either kind of entry.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/transposition-tables/",
-    "tags": []
+    "tags": [
+      "Alpha-beta pruning",
+      "Duplicate-state detection"
+    ]
   },
   {
     "term": "Trees and directed acyclic graphs",
@@ -3123,17 +3274,21 @@
   },
   {
     "term": "U-Net",
-    "definition": "U-Net is a specific encoder-decoder architecture originally designed for precise biomedical image segmentation.",
+    "definition": "The original U-Net pairs a contracting encoder with an expanding decoder for segmentation. Skip features supply spatial detail. Its valid convolutions can leave skip maps larger than the corresponding decoder grid, requiring cropping before concatenation.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/u-net/",
-    "tags": []
+    "tags": [
+      "Encoder–decoder networks"
+    ]
   },
   {
     "term": "U-Net architectures",
-    "definition": "U-Net architectures pair a contracting encoder with a symmetric decoder and same-scale skip connections.",
+    "definition": "U-shaped encoder–decoder variants differ in their upsampling, skip fusion, and spatial alignment. A concatenation preserves separate encoder and decoder features at each aligned location and increases channel width.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/u-net-architectures/",
-    "tags": []
+    "tags": [
+      "U-Net"
+    ]
   },
   {
     "term": "UCT",
@@ -3157,10 +3312,12 @@
   },
   {
     "term": "Unification",
-    "definition": "Unification finds substitutions that make symbolic expressions identical.",
+    "definition": "Unification finds substitutions making symbolic terms structurally identical. A most general unifier leaves variables free wherever equality does not constrain them. A finite-term unifier must reject assignments that would place a variable inside its own value.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/unification/",
-    "tags": []
+    "tags": [
+      "First-order predicate logic"
+    ]
   },
   {
     "term": "Uniform",
@@ -3183,10 +3340,12 @@
   },
   {
     "term": "Universal approximation",
-    "definition": "Universal approximation theorems show that sufficiently large neural networks can approximate broad function classes.",
+    "definition": "Universal approximation results give existence guarantees under stated assumptions on domain, function class and activation. A simple one-dimensional ReLU construction represents a piecewise linear interpolant by adding hinge functions.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/universal-approximation/",
-    "tags": []
+    "tags": [
+      "Multilayer perceptrons"
+    ]
   },
   {
     "term": "Unscented Kalman filter",
@@ -3221,17 +3380,19 @@
   },
   {
     "term": "Variance-preserving and variance-exploding diffusion",
-    "definition": "Variance-preserving and variance-exploding diffusion define different ways for signal and noise to scale over time.",
+    "definition": "Variance-preserving (VP) corruption attenuates the signal as it adds noise. Variance-exploding (VE) corruption adds noise without attenuating the clean signal. This distinction determines the forward marginals and how a terminal prior can approximate them.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/variance-preserving-and-variance-exploding-diffusion/",
     "tags": []
   },
   {
     "term": "Variational autoencoders",
-    "definition": "Variational autoencoders learn probabilistic latent variables and generate by sampling from latent space.",
+    "definition": "A variational autoencoder learns a latent generative model and an approximate posterior encoder. Maximizing the evidence lower bound trades expected reconstruction log likelihood against KL divergence to the latent prior.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/variational-autoencoders/",
-    "tags": []
+    "tags": [
+      "Latent-variable models"
+    ]
   },
   {
     "term": "Variational inference",
@@ -3255,14 +3416,16 @@
   },
   {
     "term": "Vector-quantized VAE",
-    "definition": "Vector-quantized VAEs use discrete latent codes selected from a learned codebook.",
+    "definition": "A VQ-VAE replaces a continuous encoder output with the nearest learned codebook vector before decoding. Code indices form a discrete representation that can be modeled by a separate prior for generation.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/vector-quantized-vae/",
-    "tags": []
+    "tags": [
+      "Autoencoders"
+    ]
   },
   {
     "term": "VGG",
-    "definition": "VGG networks use simple repeated 3x3 convolutions to build deep, regular visual feature hierarchies.",
+    "definition": "VGG used regular stacks of small 3×3 filters. Stacking increases the theoretical receptive field and allows nonlinearities between filters, while keeping the spatial-kernel parameter count manageable at fixed width.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/vgg/",
     "tags": []
@@ -3279,35 +3442,41 @@
   },
   {
     "term": "WalkSAT",
-    "definition": "WalkSAT uses stochastic local search over complete truth assignments for CNF formulas.",
+    "definition": "WalkSAT searches complete Boolean assignments by selecting an unsatisfied clause and flipping a variable from it. Variants combine random choices with a score that favors breaking fewer currently true clauses.",
     "phase": "Classical AI",
     "href": "/lessons/classical-artificial-intelligence/topics/walksat/",
-    "tags": []
+    "tags": [
+      "Boolean satisfiability"
+    ]
   },
   {
     "term": "Wasserstein GAN",
-    "definition": "Wasserstein GANs use an earth-mover distance objective to improve GAN training behavior.",
+    "definition": "The Wasserstein GAN critic estimates a difference in expectations over real and generated samples, constrained to be Lipschitz. In the ideal 1-Lipschitz class, the largest gap equals Wasserstein-1 distance.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/wasserstein-gan/",
-    "tags": []
+    "tags": [
+      "Generative adversarial networks"
+    ]
   },
   {
     "term": "WaveNet",
-    "definition": "WaveNet generates raw audio samples autoregressively with dilated causal convolutions.",
+    "definition": "WaveNet models raw audio samples autoregressively. Dilated causal convolution extends the history available to a prediction without requiring a proportional increase in depth or kernel width.",
     "phase": "Generative Modelling",
     "href": "/lessons/generative-modelling/topics/wavenet/",
-    "tags": []
+    "tags": [
+      "Autoregressive language models"
+    ]
   },
   {
     "term": "Weight decay",
-    "definition": "Weight decay shrinks parameters during optimization, discouraging unnecessarily large weights.",
+    "definition": "Decoupled weight decay multiplies a parameter by a shrinkage factor separately from the update derived from the loss gradient. With simple SGD a particular L2 penalty yields the same update, while adaptive preconditioning generally breaks that equivalence.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/weight-decay/",
     "tags": []
   },
   {
     "term": "Weight initialization",
-    "definition": "Weight initialization chooses starting parameter distributions that preserve useful signal and gradient scales.",
+    "definition": "Initialization controls signal scale before learning begins. When independent centered inputs and weights meet in a dot product, adding more terms increases the preactivation variance unless the per-weight variance falls.",
     "phase": "Deep Learning",
     "href": "/lessons/deep-learning/topics/weight-initialization/",
     "tags": []
@@ -3323,10 +3492,21 @@
     ]
   },
   {
-    "term": "What Is AI?",
-    "definition": "Artificial intelligence is software designed to do tasks that normally require human judgment, such as recognizing patterns, understanding language, making predictions, or generating content.",
+    "term": "What is AI?",
+    "definition": "AI is a broad field concerned with computational systems that perform tasks such as perception, reasoning, learning, and action. A useful capability claim names the task, conditions, and ways a result can fail.",
     "phase": "Foundations",
     "href": "/lessons/foundations/what-is-ai/",
-    "tags": []
+    "tags": [
+      "Foundations"
+    ]
+  },
+  {
+    "term": "β-VAE",
+    "definition": "A β-VAE changes the relative weight of latent KL in a VAE-like objective. Increasing β can favor codes closer to the prior at the cost of reconstruction fidelity. Disentangling particular factors depends on the data and modeling assumptions.",
+    "phase": "Generative Modelling",
+    "href": "/lessons/generative-modelling/topics/beta-vae/",
+    "tags": [
+      "Variational autoencoders"
+    ]
   }
 ]

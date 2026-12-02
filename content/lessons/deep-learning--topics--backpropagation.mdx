@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Backpropagation efficiently computes loss gradients by applying the chain rule from outputs back to parameters.",
+  "hook": "Reverse traversal reuses intermediates",
+  "overview": "Backpropagation applies the chain rule in reverse through a computational graph. Each intermediate node receives the derivative of the loss with respect to its value and passes contributions to its parents.",
   "concepts": [
     {
-      "title": "Upstream gradient",
-      "explanation": "The derivative of the final loss with respect to an operation's output."
+      "title": "Reverse traversal reuses intermediates",
+      "explanation": "The residual is computed from the forward prediction. The backward pass reuses that value to evaluate the local derivative."
     },
     {
-      "title": "Local derivative",
-      "explanation": "The operation-specific sensitivity of its output to each input."
-    },
-    {
-      "title": "Vector-Jacobian product",
-      "explanation": "The reverse-mode calculation that avoids materializing a full Jacobian."
+      "title": "Zero residual stops this gradient",
+      "explanation": "When the predicted value equals the target, the derivative of squared error with respect to the prediction is zero."
     }
   ],
-  "process": [
-    "Run the model forward and compute a scalar loss.",
-    "Initialize dL/dL to one.",
-    "Visit operations in reverse topological order.",
-    "Use cached values to compute local gradients and accumulate parameter gradients."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Chain rule",
-      "expression": "dL/dx = dL/dy * dy/dx",
-      "meaning": "propagate sensitivity through one operation"
-    },
-    {
-      "label": "Affine layer gradients",
-      "expression": "dL/dW = delta x^T; dL/db = delta",
-      "meaning": "turn the layer's output gradient into parameter gradients"
+      "label": "Definition and assumptions",
+      "expression": "ŷ=wx. L=½(ŷ−1)². ∂L/∂w=(ŷ−1)x.",
+      "meaning": "Use w=2 and target 1. Vary x across 1, 2 and 3. The loss is for one example without regularization."
     }
   ],
   "example": {
-    "title": "Backpropagate through a sigmoid unit",
-    "setup": "Let z=wx+b, a=sigmoid(z), and L=(a-y)^2/2.",
+    "title": "A gradient of six",
+    "setup": "Use x=2.",
     "steps": [
-      "Compute dL/da=a-y.",
-      "Compute da/dz=a(1-a).",
-      "Multiply by dz/dw=x and dz/db=1."
+      "The prediction is 4 and residual is 3.",
+      "The local derivative ∂ŷ/∂w is 2, so the weight gradient is 6."
     ],
-    "result": "dL/dw=(a-y)a(1-a)x and dL/db=(a-y)a(1-a)."
+    "result": "The gradient includes both the error and the sensitivity of the prediction to the weight."
   },
   "pitfalls": [
-    "Backpropagation computes gradients; the optimizer decides how parameters change.",
-    "Numerically tiny or huge local derivatives can make long chains unstable.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "A gradient is a derivative at the current parameters. It does not specify the optimizer or its step size.",
+    "Summing versus averaging examples changes the loss gradient scale."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare a handwritten derivative with autodiff on a small example before training a complex model."
+  ],
   "takeaways": [
-    "Backpropagation efficiently computes loss gradients by applying the chain rule from outputs back to parameters.",
-    "A forward pass records values; the reverse pass multiplies upstream gradients by local Jacobians and accumulates results at shared ancestors.",
-    "Backpropagation is the practical engine that trains deep networks with millions or billions of parameters using one reverse pass per loss.",
-    "Backpropagation computes gradients; the optimizer decides how parameters change."
+    "The gradient includes both the error and the sensitivity of the prediction to the weight.",
+    "Reverse traversal reuses intermediates"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Backpropagation efficiently computes loss gradients by applying the chain rule from outputs back to parameters.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Backpropagation illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Backpropagation applies the chain rule in reverse through a computational graph. Each intermediate node receives the derivative of the loss with respect to its value and passes contributions to its parents.","Reproduce the calculation in “A gradient of six”.","Reverse traversal reuses intermediates","Reverse traversal reuses intermediates","ŷ=wx. L=½(ŷ−1)². ∂L/∂w=(ŷ−1)x.","Use w=2 and target 1. Vary x across 1, 2 and 3. The loss is for one example without regularization.","The gradient includes both the error and the sensitivity of the prediction to the weight."]} />

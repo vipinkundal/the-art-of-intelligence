@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "StyleGAN controls image generation through style-based latent modulation across layers.",
+  "hook": "Modulation changes both direction and scale",
+  "overview": "StyleGAN uses style inputs to control generation at different layers. StyleGAN2 uses weight modulation and demodulation. Modulation changes channel contributions; demodulation rescales each output filter by its effective norm.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "mapping network"
+      "title": "Modulation changes both direction and scale",
+      "explanation": "Increasing s changes the relative contribution of the first channel."
     },
     {
-      "title": "Concept",
-      "explanation": "style modulation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "progressive visual features"
-    },
-    {
-      "title": "Concept",
-      "explanation": "latent space editing"
+      "title": "Demodulation controls the effective norm",
+      "explanation": "The normalization approximately preserves unit norm while maintaining the changed direction."
     }
   ],
-  "process": [
-    "A mapping network transforms the latent code into style vectors. These vectors modulate generator layers, allowing coarse and fine visual attributes to be controlled at different resolutions."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "w′=[3s,4]. w″=w′/√(‖w′‖²+ε).",
+      "meaning": "Isolate one two-weight output row, modulate only its first channel, and compare s=0.5,1,2. Use ε=10⁻⁸."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "Changing early style vectors can alter face pose, while later styles can affect hair texture or freckles.",
-    "steps": [],
-    "result": "Changing early style vectors can alter face pose, while later styles can affect hair texture or freckles."
+    "title": "Double the first contribution",
+    "setup": "Set s=2.",
+    "steps": [
+      "The weights become [6,4] with norm √52.",
+      "Divide by that norm up to epsilon."
+    ],
+    "result": "The demodulated row has norm approximately one."
   },
   "pitfalls": [
-    "Latent directions can be entangled.",
-    "Generated images can contain subtle artifacts or dataset biases."
+    "Weight normalization is only a proxy for activation variance under assumptions on inputs.",
+    "StyleGAN variants differ in where and how normalization is applied."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect per-layer style effects with controlled latent edits and fixed noise."
+  ],
   "takeaways": [
-    "StyleGAN matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The demodulated row has norm approximately one.",
+    "Demodulation controls the effective norm"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["StyleGAN controls image generation through style-based latent modulation across layers.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This StyleGAN illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["StyleGAN uses style inputs to control generation at different layers. StyleGAN2 uses weight modulation and demodulation. Modulation changes channel contributions; demodulation rescales each output filter by its effective norm.","Work through “Double the first contribution”.","Demodulation controls the effective norm","Modulation changes both direction and scale","w′=[3s,4]. w″=w′/√(‖w′‖²+ε).","Isolate one two-weight output row, modulate only its first channel, and compare s=0.5,1,2. Use ε=10⁻⁸.","The demodulated row has norm approximately one."]} />

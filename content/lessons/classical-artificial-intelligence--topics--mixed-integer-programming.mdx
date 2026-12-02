@@ -1,57 +1,60 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Mixed-integer programming combines discrete integer decisions with continuous quantities.",
+  "hook": "Each legal batch count leaves a continuous interval of allowable bulk quantities.",
+  "overview": "A mixed-integer linear program (MILP) combines integer and continuous variables in the same linear model. Counts, assignments and commitments can be integer. Flows or amounts that can be split can stay continuous. Fixing the integer choices leaves a linear subproblem in the continuous variables.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on variables, domains, constraints, and sometimes an objective."
+      "title": "Continuous choices live inside each integer choice",
+      "explanation": "The feasible region is a union of vertical slices at legal integer x values. Each slice contains every real y from zero to (C−4x)/3. The space between slices becomes feasible only when x is relaxed."
     },
     {
-      "title": "Core rule",
-      "explanation": "Model logical choices using integer or binary variables and flows, amounts, or times using continuous variables."
+      "title": "Positive marginal profit moves the best point to the top",
+      "explanation": "At any fixed x, an extra unit of y raises profit by five, so the upper endpoint maximizes profit within that slice. A model with different signs or constraints would need its own continuous subproblem solution."
     },
     {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It is expressive for real operations and supports optimality bounds, but formulations and big-M constants strongly affect solve time."
+      "title": "Relaxing a domain orders the attainable values",
+      "explanation": "Here the all-integer feasible set is contained in the mixed set, which is contained in the LP triangle. With the same maximization objective, their values are ordered the same way. They can coincide at capacities that are multiples of four."
+    },
+    {
+      "title": "A fractional integer variable gives a branch",
+      "explanation": "At C=6 the LP proposes x=1.5. The two branches x≤1 and x≥2 cover every legal x. The second branch is infeasible. Solving the first branch's LP fills capacity at x=1 and y=2/3, which already meets the mixed domain."
     }
   ],
   "process": [
-    "Represent the task using variables, domains, constraints, and sometimes an objective.",
-    "Apply the central rule: Model logical choices using integer or binary variables and flows, amounts, or times using continuous variables.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It is expressive for real operations and supports optimality bounds, but formulations and big-M constants strongly affect solve time."
+    "Identify choices that must be discrete and quantities that can be split.",
+    "Use the full LP relaxation to get an upper bound and inspect fractional integer variables.",
+    "Compare feasible mixed decisions with the bound, solving or bounding unresolved branches as needed."
   ],
   "formulas": [
     {
-      "label": "Mixed-integer programming rule",
-      "expression": "min c^T x subject to Ax<=b, x_I in Z, x_C in R",
-      "meaning": "It is expressive for real operations and supports optimality bounds, but formulations and big-M constants strongly affect solve time."
+      "label": "Definition and assumptions",
+      "expression": "Maximize 7x + 5y subject to 4x + 3y ≤ C, x ∈ {0,1,2,…}, and real y ≥ 0.",
+      "meaning": "Keep the same capacity and profit coefficients as Integer programming. Batches x still come in whole numbers. Bulk quantity y can now be bought in fractions. For each legal x, the lab solves the continuous one-variable subproblem by taking its largest feasible y. The full LP relaxation also makes x continuous."
     }
   ],
   "example": {
-    "title": "Mixed-integer programming in a small case",
-    "setup": "Decide whether to open warehouses and how much product each open site ships.",
+    "title": "One batch leaves a usable fraction",
+    "setup": "Use capacity six and allow divisible bulk quantity.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Model logical choices using integer or binary variables and flows, amounts, or times using continuous variables.",
-      "Check the outcome against the goal and stated assumptions."
+      "With x=0, the largest y is 2 and total profit is 10.",
+      "With x=1, y=2/3 and profit is 7+10/3=31/3.",
+      "The LP value 21/2 leaves a gap of 21/2−31/3=1/6."
     ],
-    "result": "Binary variables select sites while continuous variables allocate flow at minimum total cost."
+    "result": "The best mixed plan uses one batch and two thirds of a bulk unit."
   },
   "pitfalls": [
-    "Loose big-M values produce weak relaxations and numerical problems.",
-    "A weak model can make an easy real problem hard for the solver.",
-    "Feasibility, optimality, and proof of infeasibility are distinct outcomes."
+    "Marking all decisions continuous can permit fractional commitments. Marking all decisions integer can remove valid split quantities.",
+    "A gap against the initial LP bound can persist even after other reasoning has proved an incumbent optimal."
   ],
-  "implementation": [],
+  "implementation": [
+    "Document integer and continuous domains separately and verify the reported solution against the physical decisions they represent.",
+    "Check solver termination and its bound before labeling an incumbent optimal. Report the gap definition and any relevant numerical tolerances."
+  ],
   "takeaways": [
-    "Mixed-integer programming combines discrete integer decisions with continuous quantities.",
-    "Model logical choices using integer or binary variables and flows, amounts, or times using continuous variables.",
-    "It is expressive for real operations and supports optimality bounds, but formulations and big-M constants strongly affect solve time.",
-    "Binary variables select sites while continuous variables allocate flow at minimum total cost."
+    "At C=6, a batch and 2/3 of a bulk unit earn 31/3. Requiring whole packs instead gives 10. Relaxing the batch count too gives an LP upper bound of 10.5.",
+    "Compare the all-integer, mixed and fully relaxed objectives on shared data."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Mixed-integer programming combines discrete integer decisions with continuous quantities.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Mixed-integer programming illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A mixed-integer linear program (MILP) combines integer and continuous variables in the same linear model. Counts, assignments and commitments can be integer. Flows or amounts that can be split can stay continuous. Fixing the integer choices leaves a linear subproblem in the continuous variables.","Interpret the mixed feasible set as continuous slices indexed by integer decisions.","Compare the all-integer, mixed and fully relaxed objectives on shared data.","Each legal batch count leaves a continuous interval of allowable bulk quantities.","Maximize 7x + 5y subject to 4x + 3y ≤ C, x ∈ {0,1,2,…}, and real y ≥ 0.","Keep the same capacity and profit coefficients as Integer programming. Batches x still come in whole numbers. Bulk quantity y can now be bought in fractions. For each legal x, the lab solves the continuous one-variable subproblem by taking its largest feasible y. The full LP relaxation also makes x continuous.","At C=6, a batch and 2/3 of a bulk unit earn 31/3. Requiring whole packs instead gives 10. Relaxing the batch count too gives an LP upper bound of 10.5."]} />

@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Graph machine learning studies models that learn from nodes, edges, neighborhoods, paths, communities, and knowledge-graph relations instead of treating examples as independent rows.",
+  "hook": "Both aggregators are order independent",
+  "overview": "Graph learning uses relationships to build predictions about nodes, edges or graphs. Message-passing layers gather neighboring information through an aggregation rule, then update a node representation.",
   "concepts": [
     {
-      "title": "Study",
-      "explanation": "Graph terminology : Learn nodes, edges, degree, paths, walks, components, directed graphs, weighted graphs, bipartite graphs, and heterogeneous graphs."
+      "title": "Both aggregators are order independent",
+      "explanation": "Reordering the same neighbor messages leaves their sum and mean unchanged."
     },
     {
-      "title": "Study",
-      "explanation": "Adjacency and Laplacian matrices : Represent graph connectivity with matrices used by spectral methods, diffusion, and graph neural networks."
-    },
-    {
-      "title": "Study",
-      "explanation": "Spectral graph theory : Uses eigenvalues and eigenvectors of graph operators to study smoothness, cuts, clustering, and convolution-like filters."
-    },
-    {
-      "title": "Study",
-      "explanation": "Random walks : Sample local graph neighborhoods and define transition processes used by ranking, embeddings, and diffusion methods."
-    },
-    {
-      "title": "Study",
-      "explanation": "PageRank : Scores nodes by stationary importance under a random-surfer model with teleportation."
-    },
-    {
-      "title": "Important algorithms",
-      "explanation": "PageRank : Ranks pages, papers, accounts, or entities by recursive importance in a link graph."
-    },
-    {
-      "title": "Important algorithms",
-      "explanation": "Node2vec : Learns node embeddings from biased random walks that trade off breadth-first and depth-first exploration."
-    },
-    {
-      "title": "Important algorithms",
-      "explanation": "DeepWalk : Learns node embeddings by treating random walks like sentences and optimizing a skip-gram objective."
+      "title": "The mean normalizes away count",
+      "explanation": "Repeating an entire neighborhood doubles its sum but preserves its mean."
     }
   ],
-  "process": [
-    "Graph terminology : Learn nodes, edges, degree, paths, walks, components, directed graphs, weighted graphs, bipartite graphs, and heterogeneous graphs.",
-    "Adjacency and Laplacian matrices : Represent graph connectivity with matrices used by spectral methods, diffusion, and graph neural networks.",
-    "Spectral graph theory : Uses eigenvalues and eigenvectors of graph operators to study smoothness, cuts, clustering, and convolution-like filters.",
-    "Random walks : Sample local graph neighborhoods and define transition processes used by ranking, embeddings, and diffusion methods.",
-    "PageRank : Scores nodes by stationary importance under a random-surfer model with teleportation."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "sum=Σm_i. mean=Σm_i/degree.",
+      "meaning": "Messages are scalar 2,4,8. Include the first one, two or three. Exclude self-messages, edge weights and nonlinear layers."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Graph Machine Learning example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Include all three neighbors",
+    "setup": "Aggregate 2,4,8.",
+    "steps": [
+      "The sum is 14.",
+      "Divide by degree three."
+    ],
+    "result": "The mean is 14/3, about 4.67."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Isolated nodes require a defined aggregation policy.",
+    "Repeated aggregation can wash out useful node differences."
+  ],
+  "implementation": [
+    "Check edge direction, self-edges and degree handling on a small known graph."
+  ],
   "takeaways": [
-    "Graph machine learning studies models that learn from nodes, edges, neighborhoods, paths, communities, and knowledge-graph relations instead of treating examples as independent rows.",
-    "You should be able to represent graph data with adjacency and Laplacian matrices, explain random-walk and spectral methods, compare PageRank, Node2vec, DeepWalk, GCN, GraphSAGE, GAT, GIN, R-GCN, graph transformers, and knowledge-graph embeddings, and choose graph-learning methods for node, edge, graph, link-prediction, retrieval, and knowledge-graph tasks."
+    "The mean is 14/3, about 4.67.",
+    "The mean normalizes away count"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Graph machine learning studies models that learn from nodes, edges, neighborhoods, paths, communities, and knowledge-graph relations instead of treating examples as independent rows.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Graph Machine Learning illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Graph learning uses relationships to build predictions about nodes, edges or graphs. Message-passing layers gather neighboring information through an aggregation rule, then update a node representation.","Work through “Include all three neighbors”.","The mean normalizes away count","Both aggregators are order independent","sum=Σm_i. mean=Σm_i/degree.","Messages are scalar 2,4,8. Include the first one, two or three. Exclude self-messages, edge weights and nonlinear layers.","The mean is 14/3, about 4.67."]} />

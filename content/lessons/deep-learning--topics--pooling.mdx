@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Pooling summarizes local neighborhoods with a fixed operation such as a maximum or average.",
+  "hook": "Aggregation discards within-window location",
+  "overview": "Pooling aggregates a neighborhood into a smaller representation when the output grid is coarser. Max pooling preserves the strongest response in each window. Average pooling preserves the mean of included values.",
   "concepts": [
     {
-      "title": "Max pooling",
-      "explanation": "Keeps the strongest activation in each window."
+      "title": "Aggregation discards within-window location",
+      "explanation": "Swapping the two values changes neither output."
     },
     {
-      "title": "Average pooling",
-      "explanation": "Keeps the mean response and preserves aggregate signal."
-    },
-    {
-      "title": "Global pooling",
-      "explanation": "Reduces an entire spatial map to one value per channel."
+      "title": "Means respond to all samples",
+      "explanation": "Replacing a nonmaximum sample can change the average while leaving the maximum fixed."
     }
   ],
-  "process": [
-    "Choose window size, stride, and padding.",
-    "Extract one local window per channel.",
-    "Apply max, mean, or another pooling statistic.",
-    "Repeat across the map and propagate gradients through the selected statistic."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Average pool",
-      "expression": "y[i] = (1/|R_i|) sum_(j in R_i) x[j]",
-      "meaning": "average values in pooling region R_i"
-    },
-    {
-      "label": "Max pool",
-      "expression": "y[i] = max_(j in R_i) x[j]",
-      "meaning": "keep the strongest local value"
+      "label": "Definition and assumptions",
+      "expression": "max(a,b) versus (a+b)/2.",
+      "meaning": "Evaluate one two-element window at a time. Both methods use the same two real samples without padding."
     }
   ],
   "example": {
-    "title": "Pool a two-by-two patch",
-    "setup": "The patch contains [[1,4],[2,3]].",
+    "title": "A single strong response",
+    "setup": "Use [1,5].",
     "steps": [
-      "List the four values.",
-      "Max pooling selects 4.",
-      "Average pooling computes (1+4+2+3)/4."
+      "The maximum is 5.",
+      "The mean is (1+5)/2=3."
     ],
-    "result": "Max output is 4 and average output is 2.5."
+    "result": "Max and average pooling preserve different aspects of the window."
   },
   "pitfalls": [
-    "Aggressive pooling discards precise position and small-object detail.",
-    "Max pooling routes gradient only through selected maxima, which can make optimization sparse.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Overlapping windows and edge padding affect which samples contribute.",
+    "A sharp maximum can be dominated by an outlier."
   ],
-  "implementation": [],
+  "implementation": [
+    "Verify the averaging divisor at padded boundaries."
+  ],
   "takeaways": [
-    "Pooling summarizes local neighborhoods with a fixed operation such as a maximum or average.",
-    "A window slides over each channel independently and replaces its covered values with one statistic.",
-    "Pooling reduces compute and creates tolerance to small local translations in classic CNNs.",
-    "Aggressive pooling discards precise position and small-object detail."
+    "Max and average pooling preserve different aspects of the window.",
+    "Aggregation discards within-window location"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Pooling summarizes local neighborhoods with a fixed operation such as a maximum or average.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Pooling illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Pooling aggregates a neighborhood into a smaller representation when the output grid is coarser. Max pooling preserves the strongest response in each window. Average pooling preserves the mean of included values.","Reproduce the calculation in “A single strong response”.","Aggregation discards within-window location","Aggregation discards within-window location","max(a,b) versus (a+b)/2.","Evaluate one two-element window at a time. Both methods use the same two real samples without padding.","Max and average pooling preserve different aspects of the window."]} />

@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "WaveNet generates raw audio samples autoregressively with dilated causal convolutions.",
+  "hook": "Dilation spaces input taps",
+  "overview": "WaveNet models raw audio samples autoregressively. Dilated causal convolution extends the history available to a prediction without requiring a proportional increase in depth or kernel width.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "causal convolution"
+      "title": "Dilation spaces input taps",
+      "explanation": "A width-two dilation-four layer reads activations separated by four samples. Earlier layers contribute their own offsets to that span."
     },
     {
-      "title": "Concept",
-      "explanation": "dilated convolution"
-    },
-    {
-      "title": "Concept",
-      "explanation": "sample-level audio likelihood"
-    },
-    {
-      "title": "Concept",
-      "explanation": "conditioning for speech synthesis"
+      "title": "Causality constrains what the span can include",
+      "explanation": "The model uses known samples and never reads the target sample it is predicting. Exact support depends on the dilation schedule and padding."
     }
   ],
-  "process": [
-    "Causal convolutions preserve time order, and dilation lets each prediction use a wider audio history without a deep recurrent loop. Conditioning can steer speech identity, text, or acoustic features."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Span = 1 + Σ_l (k_l−1)d_l for a stride-one stack.",
+      "meaning": "Use width-two layers with dilations 1,2,4 and select a prefix of the stack. Compare with the same depth at dilation one. Inputs are shifted for next-sample prediction."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A speech system can condition WaveNet on linguistic features and generate a natural-sounding waveform sample by sample.",
-    "steps": [],
-    "result": "A speech system can condition WaveNet on linguistic features and generate a natural-sounding waveform sample by sample."
+    "title": "Finish the three-layer stack",
+    "setup": "Add strides in input space from dilations 1,2,4.",
+    "steps": [
+      "The full span is 1+1+2+4=8 samples.",
+      "Without dilation the span would be 1+3=4."
+    ],
+    "result": "The doubling schedule grows the available history faster in this fixture."
   },
   "pitfalls": [
-    "Raw sample generation can be computationally expensive.",
-    "Small timing errors can become audible artifacts."
+    "A larger receptive field does not make sample-by-sample generation parallel.",
+    "Span counts positions in samples. Convert using the sample rate when reporting time duration."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check the input shift, left padding and output alignment before comparing likelihoods."
+  ],
   "takeaways": [
-    "WaveNet matters because it makes generation measurable with next-step likelihood and gives builders direct control over sampling order. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The doubling schedule grows the available history faster in this fixture.",
+    "Causality constrains what the span can include"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["WaveNet generates raw audio samples autoregressively with dilated causal convolutions.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This WaveNet illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["WaveNet models raw audio samples autoregressively. Dilated causal convolution extends the history available to a prediction without requiring a proportional increase in depth or kernel width.","Reproduce the calculation in “Finish the three-layer stack”.","Causality constrains what the span can include","Dilation spaces input taps","Span = 1 + Σ_l (k_l−1)d_l for a stride-one stack.","Use width-two layers with dilations 1,2,4 and select a prefix of the stack. Compare with the same depth at dilation one. Inputs are shifted for next-sample prediction.","The doubling schedule grows the available history faster in this fixture."]} />

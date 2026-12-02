@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Score-based SDEs formulate generation as reversing a stochastic differential equation.",
+  "hook": "The score correction is twice as large in the reverse SDE drift",
+  "overview": "Score-based diffusion builds a reverse-time stochastic process using the score of each forward marginal. A corresponding probability-flow ODE shares those marginals under the exact field and appropriate assumptions, while individual paths differ.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "forward SDE"
+      "title": "The score correction is twice as large in the reverse SDE drift",
+      "explanation": "The probability-flow ODE has no stochastic increment."
     },
     {
-      "title": "Concept",
-      "explanation": "reverse-time SDE"
-    },
-    {
-      "title": "Concept",
-      "explanation": "probability-flow ODE"
-    },
-    {
-      "title": "Concept",
-      "explanation": "predictor-corrector sampling"
+      "title": "Sharing marginals is a distribution claim",
+      "explanation": "Samples under the two dynamics can trace very different paths."
     }
   ],
-  "process": [
-    "The model learns time-dependent scores for noisy distributions. Sampling solves a reverse-time SDE or probability-flow ODE using those scores."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Reverse drift=f−g²s. Probability-flow drift=f−½g²s.",
+      "meaning": "Freeze forward drift f=−1 and diffusion magnitude g=2 at a chosen time and state. Compare scores −1,0,1. Both reverse sampling equations use decreasing time when integrating from noise."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A score-based SDE sampler alternates prediction steps with correction steps to produce an image from Gaussian noise.",
-    "steps": [],
-    "result": "A score-based SDE sampler alternates prediction steps with correction steps to produce an image from Gaussian noise."
+    "title": "Use score +1",
+    "setup": "Keep f and g fixed.",
+    "steps": [
+      "Reverse SDE drift is −1−4=−5.",
+      "Probability-flow drift is −1−2=−3."
+    ],
+    "result": "The coefficients differ even though the constructions target the same marginal laws."
   },
   "pitfalls": [
-    "Numerical solvers and score scaling strongly affect quality.",
-    "Implementation errors in time conventions are common."
+    "A reverse-time step has a negative time increment in this convention.",
+    "An approximate score or discretization can break exact marginal agreement."
   ],
-  "implementation": [],
+  "implementation": [
+    "Document the time orientation and verify whether a solver includes the stochastic term."
+  ],
   "takeaways": [
-    "Score-based SDEs matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The coefficients differ even though the constructions target the same marginal laws.",
+    "Sharing marginals is a distribution claim"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Score-based SDEs formulate generation as reversing a stochastic differential equation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Score-based SDEs illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Score-based diffusion builds a reverse-time stochastic process using the score of each forward marginal. A corresponding probability-flow ODE shares those marginals under the exact field and appropriate assumptions, while individual paths differ.","Work through “Use score +1”.","Sharing marginals is a distribution claim","The score correction is twice as large in the reverse SDE drift","Reverse drift=f−g²s. Probability-flow drift=f−½g²s.","Freeze forward drift f=−1 and diffusion magnitude g=2 at a chosen time and state. Compare scores −1,0,1. Both reverse sampling equations use decreasing time when integrating from noise.","The coefficients differ even though the constructions target the same marginal laws."]} />

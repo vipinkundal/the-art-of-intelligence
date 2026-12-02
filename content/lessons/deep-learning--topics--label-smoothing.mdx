@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Label smoothing replaces hard one-hot targets with a mixture of the target and a small reference distribution.",
+  "hook": "The alternative-class probabilities sum to ε(K−1)/K here",
+  "overview": "Label smoothing mixes a hard target with a reference probability distribution. Uniform smoothing lowers the probability assigned to the labeled class and gives positive target mass to the other classes.",
   "concepts": [
     {
-      "title": "Hard target",
-      "explanation": "A one-hot vector assigns all target mass to one class."
+      "title": "The alternative-class probabilities sum to ε(K−1)/K here",
+      "explanation": "Another convention distributes the smoothing mass only among incorrect classes and gives different numbers."
     },
     {
-      "title": "Smoothed target",
-      "explanation": "The correct class keeps most mass while alternatives receive a small share."
-    },
-    {
-      "title": "Confidence effect",
-      "explanation": "The optimum no longer requires an infinite gap between correct and incorrect logits."
+      "title": "The target stays normalized",
+      "explanation": "The uniform component redistributes mass while keeping the total one."
     }
   ],
-  "process": [
-    "Choose smoothing coefficient epsilon.",
-    "Construct the reference distribution over classes.",
-    "Mix it with the one-hot target.",
-    "Compute ordinary cross-entropy against the resulting soft target."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Smoothed target",
-      "expression": "q' = (1-epsilon) one_hot(y) + epsilon/K",
-      "meaning": "spread a small amount of mass across K classes"
-    },
-    {
-      "label": "Cross-entropy",
-      "expression": "L = -sum_k q'_k log p_k",
-      "meaning": "train predictions against the soft target"
+      "label": "Definition and assumptions",
+      "expression": "q=(1−ε)·one_hot(y)+ε·Uniform(K).",
+      "meaning": "There are three classes and ε∈{0,0.15,0.30}. Uniform mass is spread over all classes, including the correct one."
     }
   ],
   "example": {
-    "title": "Smooth a three-class target",
-    "setup": "The true class is class 1, K=3, and epsilon=0.1.",
+    "title": "Mix in 15% uniform mass",
+    "setup": "Set ε=0.15.",
     "steps": [
-      "Uniform reference mass per class is 0.1/3.",
-      "Add 0.9 to the true class coordinate.",
-      "Use the soft vector in cross-entropy."
+      "Each class receives 0.05 from the uniform term.",
+      "The correct class also receives 0.85."
     ],
-    "result": "The target is approximately (0.933,0.033,0.033)."
+    "result": "The target becomes [0.90,0.05,0.05]."
   },
   "pitfalls": [
-    "It can hurt tasks that need sharply calibrated probabilities or meaningful dark knowledge between classes.",
-    "Library conventions differ on whether smoothing mass includes the correct class.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "Smoothing does not guarantee calibrated probabilities in deployment.",
+    "Padding or ignored labels should stay outside the loss reduction."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check how your loss defines ε and how it interacts with soft labels or distillation."
+  ],
   "takeaways": [
-    "Label smoothing replaces hard one-hot targets with a mixture of the target and a small reference distribution.",
-    "A smoothing coefficient moves probability mass from the correct class to the other classes before cross-entropy is computed.",
-    "Label smoothing can improve generalization and reduce pathological overconfidence in large classifiers.",
-    "It can hurt tasks that need sharply calibrated probabilities or meaningful dark knowledge between classes."
+    "The target becomes [0.90,0.05,0.05].",
+    "The alternative-class probabilities sum to ε(K−1)/K here"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Label smoothing replaces hard one-hot targets with a mixture of the target and a small reference distribution.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Label smoothing illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Label smoothing mixes a hard target with a reference probability distribution. Uniform smoothing lowers the probability assigned to the labeled class and gives positive target mass to the other classes.","Reproduce the calculation in “Mix in 15% uniform mass”.","The alternative-class probabilities sum to ε(K−1)/K here","The alternative-class probabilities sum to ε(K−1)/K here","q=(1−ε)·one_hot(y)+ε·Uniform(K).","There are three classes and ε∈{0,0.15,0.30}. Uniform mass is spread over all classes, including the correct one.","The target becomes [0.90,0.05,0.05]."]} />

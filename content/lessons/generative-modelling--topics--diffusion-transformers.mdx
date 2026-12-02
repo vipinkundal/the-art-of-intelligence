@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Diffusion transformers use transformer blocks as the denoising network.",
+  "hook": "Patch size has a fourth-power effect on score count",
+  "overview": "Diffusion Transformers use transformer blocks to denoise patch tokens, often in a latent spatial grid. The patch size controls token count and the size of a dense self-attention score matrix.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "patch tokens"
+      "title": "Patch size has a fourth-power effect on score count",
+      "explanation": "Doubling the patch side quarters token count and divides score entries by sixteen."
     },
     {
-      "title": "Concept",
-      "explanation": "timestep conditioning"
-    },
-    {
-      "title": "Concept",
-      "explanation": "adaptive normalization"
-    },
-    {
-      "title": "Concept",
-      "explanation": "scaling laws for denoisers"
+      "title": "Conditioning can enter separately from tokens",
+      "explanation": "A denoiser can inject time and class information into each block without treating every condition as a spatial token."
     }
   ],
-  "process": [
-    "Inputs are patchified into tokens, timestep and conditioning information are embedded, and transformer layers predict noise or velocity for each token."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "N=(S/p)². A dense score matrix has N² entries per head.",
+      "meaning": "A 16×16 grid is divided into nonoverlapping square patches of side 2,4,8. Ignore special tokens and count one attention matrix."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A DiT model denoises latent image patches using transformer attention rather than a U-Net.",
-    "steps": [],
-    "result": "A DiT model denoises latent image patches using transformer attention rather than a U-Net."
+    "title": "Use side four",
+    "setup": "Split the grid into 4×4 patches.",
+    "steps": [
+      "There are four patches per side, giving 16 tokens.",
+      "Dense attention compares 16×16 ordered pairs."
+    ],
+    "result": "The score matrix has 256 entries per head."
   },
   "pitfalls": [
-    "Transformers can require substantial compute.",
-    "Patch size and conditioning design strongly affect quality."
+    "Score entries alone are neither total FLOPs nor latency.",
+    "Larger patches change the spatial granularity of the representation."
   ],
-  "implementation": [],
+  "implementation": [
+    "Measure attention memory separately from patch projection and feed-forward costs."
+  ],
   "takeaways": [
-    "Diffusion transformers matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The score matrix has 256 entries per head.",
+    "Conditioning can enter separately from tokens"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Diffusion transformers use transformer blocks as the denoising network.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Diffusion transformers illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Diffusion Transformers use transformer blocks to denoise patch tokens, often in a latent spatial grid. The patch size controls token count and the size of a dense self-attention score matrix.","Work through “Use side four”.","Conditioning can enter separately from tokens","Patch size has a fourth-power effect on score count","N=(S/p)². A dense score matrix has N² entries per head.","A 16×16 grid is divided into nonoverlapping square patches of side 2,4,8. Ignore special tokens and count one attention matrix.","The score matrix has 256 entries per head."]} />

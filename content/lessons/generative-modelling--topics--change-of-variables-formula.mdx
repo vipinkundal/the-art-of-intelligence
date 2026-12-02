@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "The change-of-variables formula tracks how probability density changes under an invertible transformation.",
+  "hook": "Doubling length halves the density height",
+  "overview": "A differentiable invertible transformation moves probability mass. Its Jacobian determinant measures how much local volume changes. When scoring transformed data, the density must compensate for that volume change.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "Jacobian determinant"
+      "title": "Doubling length halves the density height",
+      "explanation": "The same probability mass is spread over twice the length."
     },
     {
-      "title": "Concept",
-      "explanation": "density transformation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "invertibility"
-    },
-    {
-      "title": "Concept",
-      "explanation": "log-likelihood computation"
+      "title": "Summing probability density requires a volume element",
+      "explanation": "Density can exceed one after compression. Probability is the integral over a region."
     }
   ],
-  "process": [
-    "For an invertible function, the transformed density equals the base density plus the log absolute determinant of the Jacobian. Flows use transformations with tractable Jacobians."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "p_X(x)=p_Z(f⁻¹(x))·|det Df⁻¹(x)|.",
+      "meaning": "Base Z is uniform on [0,1]. Transform X=aZ with a=0.5,1,2. The density shown is inside the transformed support and zero outside."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A one-dimensional variable transformed by scaling has its density adjusted by the inverse scale factor.",
-    "steps": [],
-    "result": "A one-dimensional variable transformed by scaling has its density adjusted by the inverse scale factor."
+    "title": "Stretch to width two",
+    "setup": "Choose a=2.",
+    "steps": [
+      "The support is [0,2].",
+      "The inverse derivative is 1/2 everywhere on the interior."
+    ],
+    "result": "Density 0.5 over width two gives total mass one."
   },
   "pitfalls": [
-    "Jacobian determinants are expensive for arbitrary transformations.",
-    "The formula requires invertibility and careful dimension handling."
+    "Keep the sampling map and scoring-map directions explicit.",
+    "A zero determinant invalidates the local inverse correction."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare forward and reverse log determinants at paired points and check that they cancel."
+  ],
   "takeaways": [
-    "Change-of-variables formula matters because it shows how exact likelihood, reversible computation, and tractable sampling trade off against architectural constraints. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Density 0.5 over width two gives total mass one.",
+    "Summing probability density requires a volume element"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["The change-of-variables formula tracks how probability density changes under an invertible transformation.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Change-of-variables formula illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A differentiable invertible transformation moves probability mass. Its Jacobian determinant measures how much local volume changes. When scoring transformed data, the density must compensate for that volume change.","Work through “Stretch to width two”.","Summing probability density requires a volume element","Doubling length halves the density height","p_X(x)=p_Z(f⁻¹(x))·|det Df⁻¹(x)|.","Base Z is uniform on [0,1]. Transform X=aZ with a=0.5,1,2. The density shown is inside the transformed support and zero outside.","Density 0.5 over width two gives total mass one."]} />

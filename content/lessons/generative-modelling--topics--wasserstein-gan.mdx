@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Wasserstein GANs use an earth-mover distance objective to improve GAN training behavior.",
+  "hook": "A linear critic attains the distance here",
+  "overview": "The Wasserstein GAN critic estimates a difference in expectations over real and generated samples, constrained to be Lipschitz. In the ideal 1-Lipschitz class, the largest gap equals Wasserstein-1 distance.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "Wasserstein distance"
+      "title": "A linear critic attains the distance here",
+      "explanation": "The real score is zero and the fake score is −a, so the gap is a."
     },
     {
-      "title": "Concept",
-      "explanation": "critic versus discriminator"
-    },
-    {
-      "title": "Concept",
-      "explanation": "Lipschitz constraints"
-    },
-    {
-      "title": "Concept",
-      "explanation": "weight clipping and gradient penalty"
+      "title": "A restricted or poorly optimized critic can underestimate distance",
+      "explanation": "The constant critic gives zero for every shift despite satisfying the Lipschitz constraint."
     }
   ],
-  "process": [
-    "The discriminator becomes a critic that scores samples rather than classifying them. A Lipschitz constraint is required so the Wasserstein objective is valid."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "W₁(δ₀,δ_a)=a for a≥0. Gap=E_real f−E_fake f.",
+      "meaning": "Put the real sample at zero and generated sample at a=0,1,3. Compare critic f(x)=−x with a constant critic."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A WGAN critic can provide smoother training signals even when generated and real image distributions do not overlap much.",
-    "steps": [],
-    "result": "A WGAN critic can provide smoother training signals even when generated and real image distributions do not overlap much."
+    "title": "Move the generated point three units",
+    "setup": "Set a=3.",
+    "steps": [
+      "The only transport moves unit mass by three.",
+      "The chosen linear critic returns the same gap."
+    ],
+    "result": "The ideal distance and linear critic gap are both three."
   },
   "pitfalls": [
-    "Poor Lipschitz enforcement can break the objective.",
-    "WGANs can still be sensitive to architecture and optimization."
+    "The critic output is a real-valued score rather than a probability.",
+    "An estimated training gap depends on critic capacity and optimization."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect constraint enforcement and evaluate coverage separately from critic values."
+  ],
   "takeaways": [
-    "Wasserstein GAN matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The ideal distance and linear critic gap are both three.",
+    "A restricted or poorly optimized critic can underestimate distance"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Wasserstein GANs use an earth-mover distance objective to improve GAN training behavior.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Wasserstein GAN illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["The Wasserstein GAN critic estimates a difference in expectations over real and generated samples, constrained to be Lipschitz. In the ideal 1-Lipschitz class, the largest gap equals Wasserstein-1 distance.","Work through “Move the generated point three units”.","A restricted or poorly optimized critic can underestimate distance","A linear critic attains the distance here","W₁(δ₀,δ_a)=a for a≥0. Gap=E_real f−E_fake f.","Put the real sample at zero and generated sample at a=0,1,3. Compare critic f(x)=−x with a constant critic.","The ideal distance and linear critic gap are both three."]} />

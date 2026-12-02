@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Planning under uncertainty chooses actions when state, observations, or outcomes are not fully known.",
+  "hook": "Outcome probabilities weight payoffs",
+  "overview": "Planning under uncertainty evaluates actions across possible outcomes and can adapt later actions as information arrives. Expected return weights outcomes by their probabilities. The lab isolates one decision stage, before any future feedback or belief update.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time."
+      "title": "Outcome probabilities weight payoffs",
+      "explanation": "At 70% success, a +10 outcome contributes 7 and a −6 outcome contributes −1.8. Their sum 5.2 exceeds 4."
     },
     {
-      "title": "Core rule",
-      "explanation": "Maintain a belief distribution and optimize expected cumulative utility while accounting for information gained by actions."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "The framework is realistic but belief spaces are continuous and exact solutions are often intractable."
+      "title": "Policies use whatever information is available",
+      "explanation": "A multistep fully observable model can choose actions from state and time. With hidden state, observations update a belief or another information state before the next action."
     }
   ],
   "process": [
-    "Represent the task using an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-    "Apply the central rule: Maintain a belief distribution and optimize expected cumulative utility while accounting for information gained by actions.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: The framework is realistic but belief spaces are continuous and exact solutions are often intractable."
+    "List possible outcomes and the action-dependent probabilities.",
+    "Compute expected return under the specified payoff criterion.",
+    "Compare alternative actions and retain their outcome risks."
   ],
   "formulas": [
     {
-      "label": "Planning under uncertainty rule",
-      "expression": "b'(s') proportional O(o|s',a) sum_s T(s'|s,a)b(s)",
-      "meaning": "The framework is realistic but belief spaces are continuous and exact solutions are often intractable."
+      "label": "Definition and assumptions",
+      "expression": "E[Express] = 10p − 6(1−p). E[Local] = 4.",
+      "meaning": "Express succeeds with probability p, paying 10 on success and −6 on failure. Local pays 4 with certainty. The three probability cases are 0.40, 0.70 and 0.90. A risk-neutral decision maker maximizes expected payoff."
     }
   ],
   "example": {
-    "title": "Planning under uncertainty in a small case",
-    "setup": "A maintenance agent chooses whether to inspect a machine before replacing a component.",
+    "title": "Solve the probability threshold",
+    "setup": "Set the two expected payoffs equal.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Maintain a belief distribution and optimize expected cumulative utility while accounting for information gained by actions.",
-      "Check the outcome against the goal and stated assumptions."
+      "Expand express return to 16p−6.",
+      "Solve 16p−6=4 to obtain p=0.625.",
+      "At p=0.70, express return is 5.2."
     ],
-    "result": "Inspection can be valuable because its observation improves later decisions, not because it directly repairs the machine."
+    "result": "Express wins by expected payoff in the 70% case."
   },
   "pitfalls": [
-    "Expected value depends on calibrated transition, observation, and reward models.",
-    "A plan is only as reliable as its action model and observations.",
-    "Execution monitoring and replanning are essential when the world can change."
+    "A high expectation does not guarantee a favorable realized outcome.",
+    "The result is sensitive to the estimated probability near the crossover."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report payoff units and the decision criterion, and inspect sensitivity across plausible transition estimates."
+  ],
   "takeaways": [
-    "Planning under uncertainty chooses actions when state, observations, or outcomes are not fully known.",
-    "Maintain a belief distribution and optimize expected cumulative utility while accounting for information gained by actions.",
-    "The framework is realistic but belief spaces are continuous and exact solutions are often intractable.",
-    "Inspection can be valuable because its observation improves later decisions, not because it directly repairs the machine."
+    "The express option overtakes the sure payoff above p=0.625. Even above the threshold it can still return −6.",
+    "Distinguish expected return from a guarantee."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Planning under uncertainty chooses actions when state, observations, or outcomes are not fully known.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Planning under uncertainty illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Planning under uncertainty evaluates actions across possible outcomes and can adapt later actions as information arrives. Expected return weights outcomes by their probabilities. The lab isolates one decision stage, before any future feedback or belief update.","Compute the expected value of discrete outcomes.","Distinguish expected return from a guarantee.","Outcome probabilities weight payoffs","E[Express] = 10p − 6(1−p). E[Local] = 4.","Express succeeds with probability p, paying 10 on success and −6 on failure. Local pays 4 with certainty. The three probability cases are 0.40, 0.70 and 0.90. A risk-neutral decision maker maximizes expected payoff.","The express option overtakes the sure payoff above p=0.625. Even above the threshold it can still return −6."]} />

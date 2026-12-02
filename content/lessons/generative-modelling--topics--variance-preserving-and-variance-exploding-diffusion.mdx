@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Variance-preserving and variance-exploding diffusion define different ways for signal and noise to scale over time.",
+  "hook": "Unit variance stays constant for VP in this example",
+  "overview": "Variance-preserving (VP) corruption attenuates the signal as it adds noise. Variance-exploding (VE) corruption adds noise without attenuating the clean signal. This distinction determines the forward marginals and how a terminal prior can approximate them.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "VP SDE"
+      "title": "Unit variance stays constant for VP in this example",
+      "explanation": "The signal variance falls by exactly the added noise variance."
     },
     {
-      "title": "Concept",
-      "explanation": "VE SDE"
-    },
-    {
-      "title": "Concept",
-      "explanation": "sub-VP SDE"
-    },
-    {
-      "title": "Concept",
-      "explanation": "noise scale parameterization"
+      "title": "VE grows the marginal variance",
+      "explanation": "The signal contribution stays constant while independent noise adds variance."
     }
   ],
-  "process": [
-    "Variance-preserving processes keep total variance controlled while signal fades. Variance-exploding processes add increasing noise scale. Both can be described with SDEs and reversed for sampling."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "VP variance=(1−q)Var(X₀)+q. VE variance=Var(X₀)+q.",
+      "meaning": "Start with unit variance. Compare q=0,0.5,1 using matched injected variance. VP multiplies the clean input by √(1−q)."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A score-based image model may use a VE SDE with very large terminal noise before reversing the process.",
-    "steps": [],
-    "result": "A score-based image model may use a VE SDE with very large terminal noise before reversing the process."
+    "title": "Inject variance 0.5",
+    "setup": "Read the middle case.",
+    "steps": [
+      "VP contributes 0.5 of signal variance and 0.5 noise.",
+      "VE retains all unit signal variance and adds 0.5."
+    ],
+    "result": "The total variances are 1 and 1.5."
   },
   "pitfalls": [
-    "Mixing parameterizations without care causes sampler and loss mistakes.",
-    "Different processes need different numerical solvers and scaling conventions."
+    "VP does not keep arbitrary unnormalized data variance constant.",
+    "The terminal VE variance in a practical schedule can be much larger than this toy's."
   ],
-  "implementation": [],
+  "implementation": [
+    "Match the terminal distribution and preconditioning to the chosen family."
+  ],
   "takeaways": [
-    "Variance-preserving and variance-exploding diffusion matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The total variances are 1 and 1.5.",
+    "VE grows the marginal variance"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Variance-preserving and variance-exploding diffusion define different ways for signal and noise to scale over time.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Variance-preserving and variance-exploding diffusion illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Variance-preserving (VP) corruption attenuates the signal as it adds noise. Variance-exploding (VE) corruption adds noise without attenuating the clean signal. This distinction determines the forward marginals and how a terminal prior can approximate them.","Work through “Inject variance 0.5”.","VE grows the marginal variance","Unit variance stays constant for VP in this example","VP variance=(1−q)Var(X₀)+q. VE variance=Var(X₀)+q.","Start with unit variance. Compare q=0,0.5,1 using matched injected variance. VP multiplies the clean input by √(1−q).","The total variances are 1 and 1.5."]} />

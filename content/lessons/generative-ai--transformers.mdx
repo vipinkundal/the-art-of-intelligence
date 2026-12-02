@@ -1,58 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A transformer is a neural network design that helps models understand relationships across a sequence, such as words in a sentence or tokens in code.",
+  "hook": "Scores and values are distinct",
+  "overview": "Transformer attention compares projected queries and keys to weight projected values. The attention output is a mixture of values, while scores control how those values are selected.",
   "concepts": [
     {
-      "title": "The simple idea",
-      "explanation": "Transformers use attention to decide which parts of the input are most relevant to each other. This helps the model connect context across long text."
+      "title": "Scores and values are distinct",
+      "explanation": "Changing a score changes the mixture even though the underlying values stay fixed."
     },
     {
-      "title": "You should understand",
-      "explanation": "Tokens and sequences : Models process ordered token streams, so tokenization and context length shape what the model can represent."
-    },
-    {
-      "title": "You should understand",
-      "explanation": "Attention : Attention lets each token weigh other tokens, which helps the model resolve references, dependencies, and long-range context."
-    },
-    {
-      "title": "You should understand",
-      "explanation": "Foundation-model reach : The same architecture can process language, code, retrieval context, images, and audio when those inputs are represented as tokens or embeddings."
-    },
-    {
-      "title": "Example",
-      "explanation": "In the sentence \"The robot picked up the cup because it was empty,\" attention helps the model reason about what \"it\" refers to."
-    },
-    {
-      "title": "Why it matters for AI",
-      "explanation": "Modern language models rely on transformers because they can process context, generate coherent text, write code, summarize documents, and power assistants."
-    },
-    {
-      "title": "Learning target",
-      "explanation": "You should be able to explain attention as a mechanism for relating tokens and describe why transformers are central to generative AI."
-    },
-    {
-      "title": "For more information",
-      "explanation": "Study The Illustrated Transformer for a diagram-heavy walkthrough of attention, encoders, decoders, and token flow."
+      "title": "Softmax makes relative scores matter",
+      "explanation": "An equal offset to both scores leaves the weights unchanged."
     }
   ],
-  "process": [
-    "Transformers use attention to decide which parts of the input are most relevant to each other. This helps the model connect context across long text."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "softmax([a,0])=[σ(a),1−σ(a)].",
+      "meaning": "Use already-scaled logits [a,0] with a=0,1,2. Values are scalar 3 and 1. There is no mask in the fixture."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Transformers example",
-    "setup": "In the sentence \"The robot picked up the cup because it was empty,\" attention helps the model reason about what \"it\" refers to.",
-    "steps": [],
-    "result": ""
+    "title": "Compare equal and unequal scores",
+    "setup": "Start from a=0.",
+    "steps": [
+      "Equal scores give weights one half each, output two.",
+      "At a=1 the first weight is about 0.731."
+    ],
+    "result": "The output rises to about 2.462 as the larger value receives more weight."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Attention weights alone do not explain the complete network output.",
+    "Masks and score scaling must be applied consistently."
+  ],
+  "implementation": [
+    "Verify projection shapes and mask conventions before diagnosing attention behavior."
+  ],
   "takeaways": [
-    "A transformer is a neural network design that helps models understand relationships across a sequence, such as words in a sentence or tokens in code.",
-    "Study The Illustrated Transformer for a diagram-heavy walkthrough of attention, encoders, decoders, and token flow."
+    "The output rises to about 2.462 as the larger value receives more weight.",
+    "Softmax makes relative scores matter"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A transformer is a neural network design that helps models understand relationships across a sequence, such as words in a sentence or tokens in code.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Transformers illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Transformer attention compares projected queries and keys to weight projected values. The attention output is a mixture of values, while scores control how those values are selected.","Work through “Compare equal and unequal scores”.","Softmax makes relative scores matter","Scores and values are distinct","softmax([a,0])=[σ(a),1−σ(a)].","Use already-scaled logits [a,0] with a=0,1,2. Values are scalar 3 and 1. There is no mask in the fixture.","The output rises to about 2.462 as the larger value receives more weight."]} />

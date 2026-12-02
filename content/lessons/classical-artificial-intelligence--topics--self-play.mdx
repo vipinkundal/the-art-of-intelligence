@@ -1,57 +1,56 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Self-play improves a policy by generating opponents and experience from versions of the same system.",
+  "hook": "Watch a policy win each update while its worst-case payoff stays flat.",
+  "overview": "Self-play generates experience by putting agents trained within the same system on both sides. Opponents can be copies of the current policy or sampled from saved policies. The opponent selection rule changes the experience the learner sees and can determine whether progress transfers across opponents.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on a position, legal actions, players or chance events, and a payoff model."
+      "title": "The opponent defines the training distribution",
+      "explanation": "A learner focused on one checkpoint may improve against that checkpoint while losing to another. Here each deterministic best response shifts the weakness to another move."
     },
     {
-      "title": "Core rule",
-      "explanation": "Repeatedly play current or historical policies against one another and update from outcomes, search targets, or regret."
+      "title": "Sampling a saved policy can change robustness",
+      "explanation": "The chart gives equal weight to each checkpoint, so repeated checkpoints receive repeated weight. At three checkpoints the action probabilities are all one third. The opponent has zero expected advantage against that mixture."
     },
     {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It can create an automatic curriculum, but nontransitive strategies, forgetting, and population collapse require management."
+      "title": "A larger system uses a different update rule",
+      "explanation": "AlphaZero uses search-informed action targets and game outcomes to train a policy and value network. This lab isolates the opponent effect with exact best responses in a three-action game."
     }
   ],
   "process": [
-    "Represent the task using a position, legal actions, players or chance events, and a payoff model.",
-    "Apply the central rule: Repeatedly play current or historical policies against one another and update from outcomes, search targets, or regret.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It can create an automatic curriculum, but nontransitive strategies, forgetting, and population collapse require management."
+    "Fix a game, payoff convention and opponent selection rule.",
+    "Generate experience or evaluate a response using that opponent policy.",
+    "Compare new checkpoints against a frozen opponent pool and report the matchup distribution."
   ],
   "formulas": [
     {
-      "label": "Self-play rule",
-      "expression": "experience ~ games(policy_i, policy_j)",
-      "meaning": "It can create an automatic curriculum, but nontransitive strategies, forgetting, and population collapse require management."
+      "label": "Definition and assumptions",
+      "expression": "πₜ₊₁ = best response to πₜ. Worst-case value = min over opponent moves of expected payoff.",
+      "meaning": "Rock–paper–scissors has win/draw/loss payoffs +1/0/−1. Start with Rock. Each round computes an exact pure best response to the latest saved policy. Compare that latest policy with a uniform mixture of policies saved so far, including the initial policy. Opponents know the mixture but choose before seeing its sampled move."
     }
   ],
   "example": {
-    "title": "Self-play in a small case",
-    "setup": "Train a board-game agent against a pool of its past checkpoints.",
+    "title": "Three checkpoints expose the cycle",
+    "setup": "Start with a policy that always chooses Rock.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Repeatedly play current or historical policies against one another and update from outcomes, search targets, or regret.",
-      "Check the outcome against the goal and stated assumptions."
+      "Paper beats Rock. Scissors then beats Paper.",
+      "A policy that always chooses Scissors loses to Rock.",
+      "Mix all three checkpoints equally. Each opponent move now wins, draws and loses with equal probability."
     ],
-    "result": "As play strengthens, the generated data becomes harder and exposes new strategic weaknesses."
+    "result": "The latest policy has worst-case payoff −1. The mixture has worst-case expected payoff zero."
   },
   "pitfalls": [
-    "Evaluate against fixed external baselines so simultaneous self-improvement is not mistaken for absolute progress.",
-    "Evaluation quality and move ordering can dominate nominal search depth.",
-    "Do not assume a two-player zero-sum rule applies to stochastic, hidden-information, or multiplayer games."
+    "Win rate against a copy of the same policy can hide weaknesses in a symmetric game.",
+    "The toy mixture's equilibrium follows from this game's symmetry. Larger games can require weighted mixtures or other solution methods."
   ],
-  "implementation": [],
+  "implementation": [
+    "Log checkpoint identities, side assignments and opponent sampling weights.",
+    "Keep tournament opponents stable when comparing runs and report variation when games are sampled."
+  ],
   "takeaways": [
-    "Self-play improves a policy by generating opponents and experience from versions of the same system.",
-    "Repeatedly play current or historical policies against one another and update from outcomes, search targets, or regret.",
-    "It can create an automatic curriculum, but nontransitive strategies, forgetting, and population collapse require management.",
-    "As play strengthens, the generated data becomes harder and exposes new strategic weaknesses."
+    "Rock → Paper → Scissors produces three successive saved policies. Their equal mixture guarantees expected payoff zero while the latest pure policy can still lose every game against its counter.",
+    "Compare a checkpoint's performance with the worst-case value of an explicit mixture."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Self-play improves a policy by generating opponents and experience from versions of the same system.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Self-play illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Self-play generates experience by putting agents trained within the same system on both sides. Opponents can be copies of the current policy or sampled from saved policies. The opponent selection rule changes the experience the learner sees and can determine whether progress transfers across opponents.","Explain cycling under latest-policy best responses.","Compare a checkpoint's performance with the worst-case value of an explicit mixture.","Watch a policy win each update while its worst-case payoff stays flat.","πₜ₊₁ = best response to πₜ. Worst-case value = min over opponent moves of expected payoff.","Rock–paper–scissors has win/draw/loss payoffs +1/0/−1. Start with Rock. Each round computes an exact pure best response to the latest saved policy. Compare that latest policy with a uniform mixture of policies saved so far, including the initial policy. Opponents know the mixture but choose before seeing its sampled move.","Rock → Paper → Scissors produces three successive saved policies. Their equal mixture guarantees expected payoff zero while the latest pure policy can still lose every game against its counter."]} />

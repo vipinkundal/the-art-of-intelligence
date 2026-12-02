@@ -1,30 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A field guide to the mechanisms, assumptions, and operating limits of Foundations.",
+  "hook": "Small samples yield coarse evidence",
+  "overview": "A foundation for evaluating AI is to state the task, choose a baseline, test on defined evidence, and limit conclusions to what that evidence supports. An observed score is meaningful only within that measurement setup.",
   "concepts": [
     {
-      "title": "Operating note",
-      "explanation": "Beginner concepts that make AI vocabulary, systems, and learning paths easier to understand."
+      "title": "Small samples yield coarse evidence",
+      "explanation": "Even a perfect four-example score leaves large uncertainty about performance on a broader population."
+    },
+    {
+      "title": "A reference score needs a matching protocol",
+      "explanation": "Compare two evaluated results on the same examples and with the same target definitions before interpreting the difference."
     }
   ],
-  "process": [
-    "Beginner concepts that make AI vocabulary, systems, and learning paths easier to understand."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Accuracy=(N−errors)/N.",
+      "meaning": "Use four labeled examples and a fixed reference score of 3/4 on the same evaluation set. Vary the new classifier's error count from zero through two."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Foundations example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "A single mistake erases the observed advantage",
+    "setup": "Compare zero and one error.",
+    "steps": [
+      "Zero errors gives 4/4.",
+      "One error gives 3/4, tying the reference."
+    ],
+    "result": "Each example moves the score by 25 percentage points."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Improvement on a chosen demonstration may disappear with a representative sample.",
+    "An aggregate score can hide which examples the two systems disagree on."
+  ],
+  "implementation": [
+    "Report sample size, test split, baseline assumptions and uncertainty."
+  ],
   "takeaways": [
-    "A field guide to the mechanisms, assumptions, and operating limits of Foundations.",
-    "Beginner concepts that make AI vocabulary, systems, and learning paths easier to understand."
+    "Each example moves the score by 25 percentage points.",
+    "Small samples yield coarse evidence"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A field guide to the mechanisms, assumptions, and operating limits of Foundations.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Foundations illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A foundation for evaluating AI is to state the task, choose a baseline, test on defined evidence, and limit conclusions to what that evidence supports. An observed score is meaningful only within that measurement setup.","Reproduce the calculation in “A single mistake erases the observed advantage”.","Small samples yield coarse evidence","Small samples yield coarse evidence","Accuracy=(N−errors)/N.","Use four labeled examples and a fixed reference score of 3/4 on the same evaluation set. Vary the new classifier's error count from zero through two.","Each example moves the score by 25 percentage points."]} />

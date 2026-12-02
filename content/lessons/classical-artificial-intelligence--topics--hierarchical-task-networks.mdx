@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "HTN planning decomposes abstract tasks into smaller tasks until executable primitive actions remain.",
+  "hook": "Methods restrict the search space",
+  "overview": "Hierarchical task network planning uses domain methods to refine compound tasks into ordered or partially ordered subtasks. A refinement succeeds when its primitive actions satisfy their preconditions during execution and respect the task constraints.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time."
+      "title": "Methods restrict the search space",
+      "explanation": "Deliver can refine to a bicycle or foot method. A planner using these methods only considers decompositions described by the domain."
     },
     {
-      "title": "Core rule",
-      "explanation": "Select a method whose conditions hold and replace a compound task with its ordered or partially ordered subtasks."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "Domain knowledge can make planning efficient and natural, but methods may exclude valid plans outside the encoded hierarchy."
+      "title": "Check action preconditions during the replay",
+      "explanation": "An available bicycle does not make Ride executable before Pack. Refinement can impose order and execution also checks state."
     }
   ],
   "process": [
-    "Represent the task using an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-    "Apply the central rule: Select a method whose conditions hold and replace a compound task with its ordered or partially ordered subtasks.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: Domain knowledge can make planning efficient and natural, but methods may exclude valid plans outside the encoded hierarchy."
+    "Select an applicable method for the compound task.",
+    "Refine until only primitive tasks remain.",
+    "Replay the proposed order against action preconditions."
   ],
   "formulas": [
     {
-      "label": "Hierarchical task networks rule",
-      "expression": "compound_task -> method -> subtasks -> primitive actions",
-      "meaning": "Domain knowledge can make planning efficient and natural, but methods may exclude valid plans outside the encoded hierarchy."
+      "label": "Definition and assumptions",
+      "expression": "Deliver ⇒ Pack then Ride, or Pack then Walk.",
+      "meaning": "The task is Deliver. The case supplies a bicycle with the riding method or no bicycle with the walking method. A third case tests an invalid reorder even though a bicycle is available. Both travel actions require packing first, and Ride also requires a bicycle."
     }
   ],
   "example": {
-    "title": "Hierarchical task networks in a small case",
-    "setup": "Decompose 'organize trip' into book transport, reserve lodging, and prepare documents.",
+    "title": "Walking works without a bicycle",
+    "setup": "Select the foot method.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Select a method whose conditions hold and replace a compound task with its ordered or partially ordered subtasks.",
-      "Check the outcome against the goal and stated assumptions."
+      "Pack succeeds and sets packed.",
+      "Walk observes packed and needs no bicycle.",
+      "The final state records arrival."
     ],
-    "result": "Further methods refine each subtask into executable service calls and checks."
+    "result": "The foot refinement executes completely."
   },
   "pitfalls": [
-    "Check method termination and avoid recursive decompositions without progress.",
-    "A plan is only as reliable as its action model and observations.",
-    "Execution monitoring and replanning are essential when the world can change."
+    "A domain with incomplete methods can exclude physically possible plans.",
+    "Compound task labels do not determine primitive action effects."
   ],
-  "implementation": [],
+  "implementation": [
+    "Log the chosen refinement tree and report failures at the primitive task where they arise."
+  ],
   "takeaways": [
-    "HTN planning decomposes abstract tasks into smaller tasks until executable primitive actions remain.",
-    "Select a method whose conditions hold and replace a compound task with its ordered or partially ordered subtasks.",
-    "Domain knowledge can make planning efficient and natural, but methods may exclude valid plans outside the encoded hierarchy.",
-    "Further methods refine each subtask into executable service calls and checks."
+    "An allowed method supplies the structure. Primitive preconditions still determine whether its action order can run.",
+    "Validate a primitive refinement against its preconditions."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["HTN planning decomposes abstract tasks into smaller tasks until executable primitive actions remain.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Hierarchical task networks illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Hierarchical task network planning uses domain methods to refine compound tasks into ordered or partially ordered subtasks. A refinement succeeds when its primitive actions satisfy their preconditions during execution and respect the task constraints.","Distinguish compound tasks, methods and operators.","Validate a primitive refinement against its preconditions.","Methods restrict the search space","Deliver ⇒ Pack then Ride, or Pack then Walk.","The task is Deliver. The case supplies a bicycle with the riding method or no bicycle with the walking method. A third case tests an invalid reorder even though a bicycle is available. Both travel actions require packing first, and Ride also requires a bicycle.","An allowed method supplies the structure. Primitive preconditions still determine whether its action order can run."]} />

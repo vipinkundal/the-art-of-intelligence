@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Sparse autoencoders encourage only a small set of latent units to activate for each input.",
+  "hook": "An L1 norm measures magnitude",
+  "overview": "A sparse autoencoder penalizes latent activity to encourage each input to use a small subset of features. This can allow a code wider than the input while discouraging all features from firing together.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "sparsity penalties"
+      "title": "An L1 norm measures magnitude",
+      "explanation": "Three unit values have L1 norm 3. A single value of magnitude two has L1 norm 2."
     },
     {
-      "title": "Concept",
-      "explanation": "feature specialization"
-    },
-    {
-      "title": "Concept",
-      "explanation": "overcomplete representations"
-    },
-    {
-      "title": "Concept",
-      "explanation": "interpretability uses"
+      "title": "Sparsity and bottleneck width differ",
+      "explanation": "Width limits the number of available coordinates. Activity penalties change which coordinates are attractive for an input."
     }
   ],
-  "process": [
-    "A sparsity penalty is added to the reconstruction objective. This encourages latent units to specialize and can make representations easier to inspect."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "J = reconstruction loss + λ‖z‖₁.",
+      "meaning": "Compare fixed candidate codes [1,1,1] and [2,0,0], with reconstruction costs 0.5 and 1.2. Use λ=0,0.5,2. The fixture compares an L1 activity penalty."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A sparse autoencoder on neural activations may learn units that correspond to recurring concepts or directions.",
-    "steps": [],
-    "result": "A sparse autoencoder on neural activations may learn units that correspond to recurring concepts or directions."
+    "title": "Compare the costs at λ=2",
+    "setup": "Apply the same λ to both candidates.",
+    "steps": [
+      "The dense code gives 0.5+6=6.5.",
+      "The sparse code gives 1.2+4=5.2."
+    ],
+    "result": "In this comparison the sparse code wins despite worse reconstruction."
   },
   "pitfalls": [
-    "Too much sparsity hurts reconstruction.",
-    "Sparse units can still be entangled or hard to interpret."
+    "L1 penalizes amplitude and can favor many small values in some settings.",
+    "With an unconstrained decoder, scale can trade off between the code and decoder weights."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect active features and control decoder scale when comparing sparsity settings."
+  ],
   "takeaways": [
-    "Sparse autoencoders matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "In this comparison the sparse code wins despite worse reconstruction.",
+    "Sparsity and bottleneck width differ"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Sparse autoencoders encourage only a small set of latent units to activate for each input.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Sparse autoencoders illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A sparse autoencoder penalizes latent activity to encourage each input to use a small subset of features. This can allow a code wider than the input while discouraging all features from firing together.","Reproduce the calculation in “Compare the costs at λ=2”.","Sparsity and bottleneck width differ","An L1 norm measures magnitude","J = reconstruction loss + λ‖z‖₁.","Compare fixed candidate codes [1,1,1] and [2,0,0], with reconstruction costs 0.5 and 1.2. Use λ=0,0.5,2. The fixture compares an L1 activity penalty.","In this comparison the sparse code wins despite worse reconstruction."]} />

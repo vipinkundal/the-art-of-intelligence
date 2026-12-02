@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Universal approximation theorems show that sufficiently large neural networks can approximate broad function classes.",
+  "hook": "A hinge represents a change in slope",
+  "overview": "Universal approximation results give existence guarantees under stated assumptions on domain, function class and activation. A simple one-dimensional ReLU construction represents a piecewise linear interpolant by adding hinge functions.",
   "concepts": [
     {
-      "title": "Approximation class",
-      "explanation": "The theorem specifies which target functions and domains are covered."
+      "title": "A hinge represents a change in slope",
+      "explanation": "Each interior knot can be represented by an added ReLU term weighted by the jump in adjacent slopes."
     },
     {
-      "title": "Capacity",
-      "explanation": "Enough hidden units or depth must be available to reach the desired approximation error."
-    },
-    {
-      "title": "Existence versus learnability",
-      "explanation": "A representation may exist even when gradient descent cannot find it or data cannot identify it."
+      "title": "The knots control the local error",
+      "explanation": "Uniform refinement halves the longest segment, which divides the quadratic interpolation error by four."
     }
   ],
-  "process": [
-    "Choose a target function and compact input domain.",
-    "Select a qualifying non-polynomial activation.",
-    "Combine enough hidden responses to reduce approximation error.",
-    "Separate the existence claim from optimization and generalization claims."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Approximation statement",
-      "expression": "sup_x |f(x) - f_hat(x)| < epsilon",
-      "meaning": "make the maximum error on the domain smaller than a chosen tolerance"
+      "label": "Definition and assumptions",
+      "expression": "For uniform intervals of width 1/m, max |linear interpolation of x²−x²|=1/(4m²).",
+      "meaning": "Interpolate x² on [0,1] with uniform knots and compare against the endpoint secant y=x. The displayed worst error is exact for this quadratic."
     }
   ],
   "example": {
-    "title": "Approximate a curved function",
-    "setup": "Use ReLU units to approximate x squared on a bounded interval.",
+    "title": "Four intervals",
+    "setup": "Take m=4.",
     "steps": [
-      "Choose breakpoints across the interval.",
-      "Build linear segments between neighboring target values.",
-      "Represent slope changes with shifted ReLU units."
+      "The local chord error peaks halfway between its knots.",
+      "At interval width 1/4, the peak error is 1/64."
     ],
-    "result": "More breakpoints reduce the piecewise-linear approximation error."
+    "result": "More pieces improve this approximation on the specified domain."
   },
   "pitfalls": [
-    "The theorem does not guarantee good sample efficiency, robustness, or trainability.",
-    "The required width may be impractically large without useful architecture or compositional structure.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "An existence theorem does not give a universal sample size, training algorithm, or required width at a fixed error.",
+    "Accuracy on a compact interval does not constrain extrapolation outside it."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report approximation, estimation and optimization effects separately when presenting empirical performance."
+  ],
   "takeaways": [
-    "Universal approximation theorems show that sufficiently large neural networks can approximate broad function classes.",
-    "Nonlinear hidden units combine many simple basis-like responses to approximate a continuous target on a bounded domain.",
-    "The theorem explains why simple neural ingredients can represent complex mappings, supporting their use as flexible function estimators.",
-    "The theorem does not guarantee good sample efficiency, robustness, or trainability."
+    "More pieces improve this approximation on the specified domain.",
+    "A hinge represents a change in slope"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Universal approximation theorems show that sufficiently large neural networks can approximate broad function classes.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Universal approximation illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Universal approximation results give existence guarantees under stated assumptions on domain, function class and activation. A simple one-dimensional ReLU construction represents a piecewise linear interpolant by adding hinge functions.","Reproduce the calculation in “Four intervals”.","A hinge represents a change in slope","A hinge represents a change in slope","For uniform intervals of width 1/m, max |linear interpolation of x²−x²|=1/(4m²).","Interpolate x² on [0,1] with uniform knots and compare against the endpoint secant y=x. The displayed worst error is exact for this quadratic.","More pieces improve this approximation on the specified domain."]} />

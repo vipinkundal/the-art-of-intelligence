@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Autoregressive flows use sequential dependencies while preserving tractable density evaluation or sampling.",
+  "hook": "The observed prefix is available for scoring",
+  "overview": "An autoregressive flow transforms each coordinate using earlier coordinates as context. This gives a triangular Jacobian. The computationally convenient direction depends on whether the conditioner consumes data or base coordinates.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "MAF"
+      "title": "The observed prefix is available for scoring",
+      "explanation": "When all x values are given, a masked network can produce conditioners for multiple positions in parallel."
     },
     {
-      "title": "Concept",
-      "explanation": "IAF"
-    },
-    {
-      "title": "Concept",
-      "explanation": "masked autoregressive networks"
-    },
-    {
-      "title": "Concept",
-      "explanation": "sampling-density tradeoff"
+      "title": "Generation must reconstruct the data prefix",
+      "explanation": "Given z, start with x₁=z₁ before computing x₂=2z₂+x₁. Other flow directions can swap the computational tradeoff."
     }
   ],
-  "process": [
-    "Each variable's transformation parameters depend on earlier variables. Different designs trade off fast density evaluation against fast sampling."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "z₁=x₁. z₂=(x₂−x₁)/2.",
+      "meaning": "This two-coordinate map runs from data x to base z. Fix x₂=4 and vary x₁ from 1 to 3. The first coordinate is unchanged."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "Masked autoregressive flow can transform a base Gaussian into a complex tabular distribution with exact log likelihood.",
-    "steps": [],
-    "result": "Masked autoregressive flow can transform a base Gaussian into a complex tabular distribution with exact log likelihood."
+    "title": "Score the pair (2,4)",
+    "setup": "Take x₁=2.",
+    "steps": [
+      "The first base coordinate is 2.",
+      "The second base coordinate is (4−2)/2=1."
+    ],
+    "result": "The data-to-base log determinant is −ln 2."
   },
   "pitfalls": [
-    "Some variants are slow to sample.",
-    "Ordering choices affect modelling behavior."
+    "An autoregressive conditioner must not read future coordinates.",
+    "The faster direction depends on the parameterization."
   ],
-  "implementation": [],
+  "implementation": [
+    "Benchmark log-density evaluation and generation separately."
+  ],
   "takeaways": [
-    "Autoregressive flows matters because it shows how exact likelihood, reversible computation, and tractable sampling trade off against architectural constraints. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The data-to-base log determinant is −ln 2.",
+    "Generation must reconstruct the data prefix"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Autoregressive flows use sequential dependencies while preserving tractable density evaluation or sampling.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Autoregressive flows illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["An autoregressive flow transforms each coordinate using earlier coordinates as context. This gives a triangular Jacobian. The computationally convenient direction depends on whether the conditioner consumes data or base coordinates.","Work through “Score the pair (2,4)”.","Generation must reconstruct the data prefix","The observed prefix is available for scoring","z₁=x₁. z₂=(x₂−x₁)/2.","This two-coordinate map runs from data x to base z. Fix x₂=4 and vary x₁ from 1 to 3. The first coordinate is unchanged.","The data-to-base log determinant is −ln 2."]} />

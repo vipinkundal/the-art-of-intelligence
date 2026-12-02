@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "A multilayer perceptron stacks affine transformations and nonlinear activations to learn complex functions.",
+  "hook": "Hidden width supplies multiple pieces",
+  "overview": "A multilayer perceptron alternates learned affine transformations with nonlinearity. Hidden features can reshape simple input geometry so the output layer expresses functions that a single linear threshold cannot.",
   "concepts": [
     {
-      "title": "Hidden layer",
-      "explanation": "An intermediate representation learned for the task rather than supplied as a target."
+      "title": "Hidden width supplies multiple pieces",
+      "explanation": "The hinge at s=1 lets the final slope change sign. One affine map could not create that peak."
     },
     {
-      "title": "Width and depth",
-      "explanation": "Width controls units per layer; depth controls how many transformations are composed."
-    },
-    {
-      "title": "Output head",
-      "explanation": "The final layer converts the last representation into logits, values, or other task-specific outputs."
+      "title": "Positive and negative output weights shape the peak",
+      "explanation": "The second hidden feature is subtracted twice, cancelling the increasing first feature at sum two."
     }
   ],
-  "process": [
-    "Feed the input into the first affine layer.",
-    "Apply a nonlinear activation to its outputs.",
-    "Repeat through all hidden layers.",
-    "Compute a task loss and update every layer by backpropagation."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Layer",
-      "expression": "h_l = phi(W_l h_(l-1) + b_l)",
-      "meaning": "transform the previous representation and apply nonlinearity"
-    },
-    {
-      "label": "Classifier",
-      "expression": "p(y|x) = softmax(W_o h_L + b_o)",
-      "meaning": "convert the last hidden state into class probabilities"
+      "label": "Definition and assumptions",
+      "expression": "y=ReLU(s)−2ReLU(s−1), s=x₁+x₂.",
+      "meaning": "Use two fixed hidden units and binary inputs. The sums 0, 1 and 2 cover all four inputs by symmetry. This is a constructed network with no training."
     }
   ],
   "example": {
-    "title": "Learn XOR",
-    "setup": "Use two inputs, a small hidden layer, and one output.",
+    "title": "Only the middle sum survives",
+    "setup": "Compare s=1 and s=2.",
     "steps": [
-      "Hidden units learn different half-space tests.",
-      "The activation turns those tests into nonlinear features.",
-      "The output combines the features to isolate the two XOR-positive corners."
+      "At s=1, hidden values (1,0) give output 1.",
+      "At s=2, values (2,1) cancel in the output."
     ],
-    "result": "A two-layer network represents a decision pattern that one perceptron cannot."
+    "result": "The network returns one exactly when one bit is active."
   },
   "pitfalls": [
-    "Removing nonlinear activations collapses the entire stack into one linear transformation.",
-    "More layers and parameters increase capacity but do not guarantee useful generalization.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "Exact construction on Boolean corners says nothing about what gradient descent will learn from sparse data.",
+    "Replacing both nonlinear layers with affine operations collapses the construction to an affine map."
   ],
-  "implementation": [],
+  "implementation": [
+    "Track hidden shapes and nonlinearities explicitly when translating an architecture into code."
+  ],
   "takeaways": [
-    "A multilayer perceptron stacks affine transformations and nonlinear activations to learn complex functions.",
-    "Each layer computes an affine map followed by an activation; backpropagation supplies gradients for every weight and bias.",
-    "MLPs are the basic feed-forward building block behind classifiers, transformer feed-forward blocks, tabular models, and learned projection heads.",
-    "Removing nonlinear activations collapses the entire stack into one linear transformation."
+    "The network returns one exactly when one bit is active.",
+    "Hidden width supplies multiple pieces"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["A multilayer perceptron stacks affine transformations and nonlinear activations to learn complex functions.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Multilayer perceptrons illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A multilayer perceptron alternates learned affine transformations with nonlinearity. Hidden features can reshape simple input geometry so the output layer expresses functions that a single linear threshold cannot.","Reproduce the calculation in “Only the middle sum survives”.","Hidden width supplies multiple pieces","Hidden width supplies multiple pieces","y=ReLU(s)−2ReLU(s−1), s=x₁+x₂.","Use two fixed hidden units and binary inputs. The sums 0, 1 and 2 cover all four inputs by symmetry. This is a constructed network with no training.","The network returns one exactly when one bit is active."]} />

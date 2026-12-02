@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Coupling layers split variables so part of the input transforms another part while remaining invertible.",
+  "hook": "The inverse still has the context it needs",
+  "overview": "A coupling layer preserves part of an input and transforms the rest using that preserved part. The conditioner can be nonlinear because inversion only needs its output at the same preserved value.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "additive coupling"
+      "title": "The inverse still has the context it needs",
+      "explanation": "Because x does not change, both directions can evaluate the same translation."
     },
     {
-      "title": "Concept",
-      "explanation": "affine coupling"
-    },
-    {
-      "title": "Concept",
-      "explanation": "partition masks"
-    },
-    {
-      "title": "Concept",
-      "explanation": "tractable inverse"
+      "title": "A triangular Jacobian simplifies the volume term",
+      "explanation": "The fixed coordinate gives one diagonal entry of one, and the translation contributes another. Off-diagonal derivatives do not change the determinant here."
     }
   ],
-  "process": [
-    "A coupling layer computes scale and shift parameters from one partition and applies them to the other partition. This keeps the inverse and Jacobian determinant cheap."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "F(x,y)=(x,y+2x). F⁻¹(x,v)=(x,v−2x).",
+      "meaning": "Keep x at −1,0,1 and set original y=2. A fixed additive conditioner gives the translation 2x."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "RealNVP uses affine coupling layers to transform image-like tensors while keeping log likelihood tractable.",
-    "steps": [],
-    "result": "RealNVP uses affine coupling layers to transform image-like tensors while keeping log likelihood tractable."
+    "title": "Map x=1 and y=2",
+    "setup": "Use translation 2x.",
+    "steps": [
+      "The forward second coordinate is 4.",
+      "Subtract 2 from 4 on the inverse pass."
+    ],
+    "result": "The inverse recovers y=2."
   },
   "pitfalls": [
-    "Each layer only transforms part of the variables directly.",
-    "Many layers and permutations may be needed for expressive mixing."
+    "One unchanged split cannot transform all coordinates by itself.",
+    "Using the transformed coordinate when recomputing the conditioner can break inversion."
   ],
-  "implementation": [],
+  "implementation": [
+    "Alternate partitions or mix channels between layers and verify numerical round trips."
+  ],
   "takeaways": [
-    "Coupling layers matters because it shows how exact likelihood, reversible computation, and tractable sampling trade off against architectural constraints. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The inverse recovers y=2.",
+    "A triangular Jacobian simplifies the volume term"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Coupling layers split variables so part of the input transforms another part while remaining invertible.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Coupling layers illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A coupling layer preserves part of an input and transforms the rest using that preserved part. The conditioner can be nonlinear because inversion only needs its output at the same preserved value.","Work through “Map x=1 and y=2”.","A triangular Jacobian simplifies the volume term","The inverse still has the context it needs","F(x,y)=(x,y+2x). F⁻¹(x,v)=(x,v−2x).","Keep x at −1,0,1 and set original y=2. A fixed additive conditioner gives the translation 2x.","The inverse recovers y=2."]} />

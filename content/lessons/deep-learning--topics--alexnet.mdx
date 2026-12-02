@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "AlexNet showed that deep GPU-trained CNNs could dominate large-scale image classification.",
+  "hook": "Historical architectures depend on their training stack",
+  "overview": "AlexNet demonstrated large-scale image classification with a convolutional network trained using GPUs. ReLUs and dropout in its dense layers were part of its training recipe.",
   "concepts": [
     {
-      "title": "GPU training",
-      "explanation": "The model was split across GPUs to make large-scale convolution practical at the time."
+      "title": "Historical architectures depend on their training stack",
+      "explanation": "Hardware, data and training choices matter when interpreting a reported result."
     },
     {
-      "title": "ReLU",
-      "explanation": "Non-saturating activations accelerated optimization compared with tanh-like alternatives."
-    },
-    {
-      "title": "Training recipe",
-      "explanation": "Augmentation, momentum, weight decay, and dropout were essential parts of the result."
+      "title": "Dropout operates after a nonlinear activation here",
+      "explanation": "A zero ReLU output remains zero under every mask, while a nonzero output can be suppressed or amplified."
     }
   ],
-  "process": [
-    "Resize and augment an RGB image.",
-    "Apply large early filters followed by deeper convolutional stages.",
-    "Pool selected feature maps and flatten the representation.",
-    "Classify through dense layers with dropout during training."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "ReLU activation",
-      "expression": "h = max(0, z)",
-      "meaning": "introduce fast piecewise-linear nonlinearity"
+      "label": "Definition and assumptions",
+      "expression": "ReLU(−2)=0. Inverted dropout on x=2 retains 2/q with probability q.",
+      "meaning": "The lab isolates two ingredients using a modern inverted-dropout convention. It does not replay the historical training recipe or the full architecture."
     }
   ],
   "example": {
-    "title": "Understand the breakthrough",
-    "setup": "Train on the 1,000-class ImageNet dataset.",
+    "title": "Half keep probability",
+    "setup": "Select dropout 50%.",
     "steps": [
-      "GPUs make repeated convolution feasible at scale.",
-      "Augmentation expands image variation.",
-      "The deep hierarchy learns object-discriminative features."
+      "The negative ReLU example maps to zero.",
+      "The positive example returns four if kept and averages two."
     ],
-    "result": "AlexNet dramatically reduced ImageNet error and triggered broad adoption of deep vision models."
+    "result": "The mask changes individual activations even though their mean stays fixed."
   },
   "pitfalls": [
-    "Attributing success to architecture alone ignores the dataset, GPU implementation, and training recipe.",
-    "Its large dense layers and early kernels are inefficient by modern standards.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "A layer-level toy cannot establish how much of AlexNet's result came from a single ingredient.",
+    "Historical grouping, normalization and crop choices vary across reproductions."
   ],
-  "implementation": [],
+  "implementation": [
+    "Match preprocessing and named architecture variants before comparing checkpoints."
+  ],
   "takeaways": [
-    "AlexNet showed that deep GPU-trained CNNs could dominate large-scale image classification.",
-    "Five convolutional stages learn visual hierarchies, followed by large dense layers that produce ImageNet class predictions.",
-    "AlexNet marks the modern deep-learning breakthrough in computer vision and highlighted the joint role of data, compute, architecture, and optimization.",
-    "Attributing success to architecture alone ignores the dataset, GPU implementation, and training recipe."
+    "The mask changes individual activations even though their mean stays fixed.",
+    "Historical architectures depend on their training stack"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["AlexNet showed that deep GPU-trained CNNs could dominate large-scale image classification.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This AlexNet illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["AlexNet demonstrated large-scale image classification with a convolutional network trained using GPUs. ReLUs and dropout in its dense layers were part of its training recipe.","Reproduce the calculation in “Half keep probability”.","Historical architectures depend on their training stack","Historical architectures depend on their training stack","ReLU(−2)=0. Inverted dropout on x=2 retains 2/q with probability q.","The lab isolates two ingredients using a modern inverted-dropout convention. It does not replay the historical training recipe or the full architecture.","The mask changes individual activations even though their mean stays fixed."]} />

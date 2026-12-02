@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Residual networks organize convolutional layers into blocks with shortcut additions around learned transformations.",
+  "hook": "Residual architecture changes the factors in the product",
+  "overview": "Residual networks stack blocks with skip paths. Each block can learn a correction to the signal already passing forward. The end-to-end derivative still depends on the composition of all block Jacobians.",
   "concepts": [
     {
-      "title": "Basic block",
-      "explanation": "Typically two 3x3 convolutions with a shortcut."
+      "title": "Residual architecture changes the factors in the product",
+      "explanation": "In wide networks each block has a Jacobian matrix. Skip paths alone do not constrain its entire spectrum."
     },
     {
-      "title": "Bottleneck block",
-      "explanation": "Uses 1x1, 3x3, and 1x1 layers to reduce then restore channel width."
-    },
-    {
-      "title": "Projection shortcut",
-      "explanation": "A strided or 1x1 layer aligns resolution and channels when stages change shape."
+      "title": "An identical local change compounds",
+      "explanation": "The gap between the two scalar products widens with depth because the factors lie on opposite sides of one."
     }
   ],
-  "process": [
-    "Transform x through the residual branch.",
-    "Keep x or project it to the branch output shape.",
-    "Add the two paths elementwise.",
-    "Stack blocks into stages with occasional downsampling."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Residual network block",
-      "expression": "y = shortcut(x) + F(x)",
-      "meaning": "combine preserved information with a learned refinement"
+      "label": "Definition and assumptions",
+      "expression": "Plain derivative=0.2ᴸ. Identity-residual derivative=1.2ᴸ.",
+      "meaning": "Compare a scalar chain y=0.2x at each layer with y=x+0.2x. Use one to three blocks and no activation after summation."
     }
   ],
   "example": {
-    "title": "Change channels safely",
-    "setup": "A block changes 64 channels to 128 while halving resolution.",
+    "title": "Three blocks amplify one chain and shrink the other",
+    "setup": "Set L=3.",
     "steps": [
-      "The residual branch uses stride 2 and produces 128 channels.",
-      "The shortcut applies a stride-2 1x1 projection.",
-      "Both outputs now have equal shape and can be added."
+      "The plain chain multiplies to 0.008.",
+      "The residual chain multiplies to 1.728."
     ],
-    "result": "The stage transition preserves a direct learned shortcut despite changing dimensions."
+    "result": "An identity path changes the product. This example also shows that growth can persist."
   },
   "pitfalls": [
-    "A mismatched shortcut cannot be added without alignment.",
-    "Depth alone does not improve a model if optimization, data, regularization, and compute are inadequate.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "An identity skip does not guarantee stable gradients at every depth.",
+    "A compatible skip at one resolution does not eliminate the need to handle stage transitions."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect initial residual-branch scales and gradient norms as depth increases."
+  ],
   "takeaways": [
-    "Residual networks organize convolutional layers into blocks with shortcut additions around learned transformations.",
-    "Each block computes F(x), adds an identity or projected shortcut, then applies the architecture's activation and normalization pattern.",
-    "Residual networks made hundred-layer CNNs trainable and established a design pattern used across modern deep learning.",
-    "A mismatched shortcut cannot be added without alignment."
+    "An identity path changes the product. This example also shows that growth can persist.",
+    "Residual architecture changes the factors in the product"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Residual networks organize convolutional layers into blocks with shortcut additions around learned transformations.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Residual networks illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Residual networks stack blocks with skip paths. Each block can learn a correction to the signal already passing forward. The end-to-end derivative still depends on the composition of all block Jacobians.","Reproduce the calculation in “Three blocks amplify one chain and shrink the other”.","Residual architecture changes the factors in the product","Residual architecture changes the factors in the product","Plain derivative=0.2ᴸ. Identity-residual derivative=1.2ᴸ.","Compare a scalar chain y=0.2x at each layer with y=x+0.2x. Use one to three blocks and no activation after summation.","An identity path changes the product. This example also shows that growth can persist."]} />

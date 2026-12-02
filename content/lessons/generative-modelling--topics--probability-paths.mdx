@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Probability paths define a continuous route between a simple noise distribution and the data distribution.",
+  "hook": "The two paths share their endpoint laws",
+  "overview": "A probability path is a time-indexed family of distributions connecting a base and a target. Distribution endpoints alone do not determine what happens between them. Moving paired samples and mixing endpoint laws generally produce different intermediate distributions.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "source and target distributions"
+      "title": "The two paths share their endpoint laws",
+      "explanation": "Both begin at N(0,1) and end at N(2,4)."
     },
     {
-      "title": "Concept",
-      "explanation": "interpolants"
-    },
-    {
-      "title": "Concept",
-      "explanation": "time-dependent marginals"
-    },
-    {
-      "title": "Concept",
-      "explanation": "transport dynamics"
+      "title": "Mixture variance includes between-component variation",
+      "explanation": "Changes in the component means add 4t(1−t) beyond the average component variance. The displacement path stays Gaussian."
     }
   ],
-  "process": [
-    "A path specifies intermediate distributions over time. A model learns dynamics that carry samples through those distributions toward data."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Move X_t=(1+t)Z+2t. Mix X_t∼(1−t)N(0,1)+t N(2,4).",
+      "meaning": "Use standard normal Z. Compare correlated endpoints Z and 2Z+2 by linear interpolation, and a mixture of the two endpoint distributions. Read values at t=0,0.5,1."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A linear interpolation path can connect Gaussian noise to data samples while a model learns velocities along the path.",
-    "steps": [],
-    "result": "A linear interpolation path can connect Gaussian noise to data samples while a model learns velocities along the path."
+    "title": "Compare midpoint variances",
+    "setup": "Set t=0.5.",
+    "steps": [
+      "The displacement scale is 1.5, giving variance 2.25.",
+      "The mixture gives within-component variance 2.5 plus between-component variance 1."
+    ],
+    "result": "The midpoint variances differ even though both midpoint means equal 1."
   },
   "pitfalls": [
-    "Path choice affects training difficulty and sampling behavior.",
-    "Simple paths may not match the geometry of real data."
+    "Interpolating samples is not equivalent to interpolating densities.",
+    "Specifying a displacement path requires a pairing or coupling."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check endpoint laws and statistics at intermediate times."
+  ],
   "takeaways": [
-    "Probability paths matters because it connects diffusion-style generation with continuous flows, ODE solvers, and fast deterministic sampling. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The midpoint variances differ even though both midpoint means equal 1.",
+    "Mixture variance includes between-component variation"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Probability paths define a continuous route between a simple noise distribution and the data distribution.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Probability paths illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A probability path is a time-indexed family of distributions connecting a base and a target. Distribution endpoints alone do not determine what happens between them. Moving paired samples and mixing endpoint laws generally produce different intermediate distributions.","Work through “Compare midpoint variances”.","Mixture variance includes between-component variation","The two paths share their endpoint laws","Move X_t=(1+t)Z+2t. Mix X_t∼(1−t)N(0,1)+t N(2,4).","Use standard normal Z. Compare correlated endpoints Z and 2Z+2 by linear interpolation, and a mixture of the two endpoint distributions. Read values at t=0,0.5,1.","The midpoint variances differ even though both midpoint means equal 1."]} />

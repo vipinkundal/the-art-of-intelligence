@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "VGG networks use simple repeated 3x3 convolutions to build deep, regular visual feature hierarchies.",
+  "hook": "Extra layers insert extra nonlinearities",
+  "overview": "VGG used regular stacks of small 3×3 filters. Stacking increases the theoretical receptive field and allows nonlinearities between filters, while keeping the spatial-kernel parameter count manageable at fixed width.",
   "concepts": [
     {
-      "title": "3x3 stack",
-      "explanation": "Two 3x3 layers cover a 5x5 receptive field while inserting an extra nonlinearity."
+      "title": "Extra layers insert extra nonlinearities",
+      "explanation": "That changes the functions the architecture can express even when the field sizes agree."
     },
     {
-      "title": "Stage pattern",
-      "explanation": "Resolution decreases and channels increase across regular blocks."
-    },
-    {
-      "title": "VGG-16 and VGG-19",
-      "explanation": "Common variants named by their number of learned layers."
+      "title": "Receptive field parity follows odd kernels",
+      "explanation": "An odd 3×3 kernel with stride one adds two positions to a side at every layer."
     }
   ],
-  "process": [
-    "Apply several 3x3 convolutions at the current resolution.",
-    "Use ReLU after each convolution.",
-    "Downsample with max pooling between stages.",
-    "Classify from the deepest features using the original dense head or a modern replacement."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Two-layer receptive field",
-      "expression": "3 + (3-1) = 5",
-      "meaning": "two stride-one 3x3 layers span five pixels per axis"
+      "label": "Definition and assumptions",
+      "expression": "L 3×3 layers cover side 2L+1. At constant channel width C they use 9LC² weights.",
+      "meaning": "Use equal widths for all layers, no biases, no dilation, and stride one. Compare only interior span and weight counts divided by C²."
     }
   ],
   "example": {
-    "title": "Replace one 5x5 layer",
-    "setup": "Compare C input and C output channels.",
+    "title": "Three layers versus one large layer",
+    "setup": "Set L=3.",
     "steps": [
-      "A 5x5 layer uses 25 C^2 weights.",
-      "Two 3x3 layers use 18 C^2 weights.",
-      "The two-layer version also adds an intermediate activation."
+      "The stack spans side seven.",
+      "Compare 27 weights per channel pair across the stack to 49 in one 7×7 layer."
     ],
-    "result": "Stacked small kernels are more parameter-efficient and more nonlinear."
+    "result": "Matching span does not make the two transformations equivalent."
   },
   "pitfalls": [
-    "VGG is compute- and memory-heavy, especially its original dense classifier.",
-    "A simple architecture does not mean a cheap architecture.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "The cost comparison changes when intermediate widths differ.",
+    "Parameter counts alone ignore the cost of retaining intermediate feature maps."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report widths and feature-map sizes along with filter counts."
+  ],
   "takeaways": [
-    "VGG networks use simple repeated 3x3 convolutions to build deep, regular visual feature hierarchies.",
-    "Convolutional blocks repeat 3x3 layers at one resolution, then pooling reduces size while channel width increases.",
-    "VGG established a clear, reusable design style and its pretrained features became a standard backbone and perceptual-loss network.",
-    "VGG is compute- and memory-heavy, especially its original dense classifier."
+    "Matching span does not make the two transformations equivalent.",
+    "Extra layers insert extra nonlinearities"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["VGG networks use simple repeated 3x3 convolutions to build deep, regular visual feature hierarchies.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This VGG illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["VGG used regular stacks of small 3×3 filters. Stacking increases the theoretical receptive field and allows nonlinearities between filters, while keeping the spatial-kernel parameter count manageable at fixed width.","Reproduce the calculation in “Three layers versus one large layer”.","Extra layers insert extra nonlinearities","Extra layers insert extra nonlinearities","L 3×3 layers cover side 2L+1. At constant channel width C they use 9LC² weights.","Use equal widths for all layers, no biases, no dilation, and stride one. Compare only interior span and weight counts divided by C².","Matching span does not make the two transformations equivalent."]} />

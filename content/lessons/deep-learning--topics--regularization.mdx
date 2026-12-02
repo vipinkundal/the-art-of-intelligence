@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Regularization changes training so a model favors solutions expected to generalize beyond the training examples.",
+  "hook": "A penalty encodes a preference",
+  "overview": "Regularization adds a preference that can trade fit for a simpler or more stable model. A penalty changes the training objective, and its strength should be selected using data outside the optimization set.",
   "concepts": [
     {
-      "title": "Explicit penalty",
-      "explanation": "A term such as an L2 norm is added directly to the loss."
+      "title": "A penalty encodes a preference",
+      "explanation": "The data term prefers w=2 and the squared penalty favors smaller magnitude. Changing λ changes the comparison."
     },
     {
-      "title": "Stochastic regularization",
-      "explanation": "Noise, dropout, or augmentation changes the examples or computation observed during training."
-    },
-    {
-      "title": "Implicit regularization",
-      "explanation": "Architecture, optimizer, batch size, and early stopping can bias which solution is found without an explicit penalty."
+      "title": "The two candidates tie at λ=0.5",
+      "explanation": "The first candidate's objective grows at rate one in λ. The second grows at rate four, so their initial gap closes at one half."
     }
   ],
-  "process": [
-    "Identify the observed generalization failure.",
-    "Choose a regularizer whose bias matches the desired behavior.",
-    "Tune its strength on validation data.",
-    "Check both overall performance and important subgroups under shift."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Penalized objective",
-      "expression": "L_total = L_data + lambda R(theta)",
-      "meaning": "balance data fit with a structural preference"
+      "label": "Definition and assumptions",
+      "expression": "J(w)=training loss(w)+λw².",
+      "meaning": "Compare two fixed candidates, w=1 with loss 2 and w=2 with loss 0.5. Try λ=0,0.5,2. The lab compares candidate objectives, not a continuous optimizer."
     }
   ],
   "example": {
-    "title": "Add an L2 penalty",
-    "setup": "A classifier has cross-entropy loss 0.40 and squared-weight penalty 5 with lambda=0.01.",
+    "title": "A penalty reverses the ranking",
+    "setup": "Compare λ=0 and λ=2.",
     "steps": [
-      "Scale the penalty: 0.01*5=0.05.",
-      "Add it to data loss 0.40.",
-      "Backpropagate through both terms."
+      "Without a penalty, candidate 2 wins with 0.5.",
+      "At λ=2, objectives are 4 and 8.5."
     ],
-    "result": "The optimized objective is 0.45 and pushes weights toward smaller values."
+    "result": "The stronger penalty makes candidate 1 preferable among the two."
   },
   "pitfalls": [
-    "Too much regularization causes underfitting.",
-    "Tuning on the test set turns the test set into training information.",
-    "Always track tensor shapes and distinguish training-time behavior from inference-time behavior."
+    "Smaller weights or a smaller training objective do not by themselves guarantee better held-out performance.",
+    "The coefficient depends on whether the data term is a sum or mean."
   ],
-  "implementation": [],
+  "implementation": [
+    "Tune λ on validation data and log the fit and penalty terms separately."
+  ],
   "takeaways": [
-    "Regularization changes training so a model favors solutions expected to generalize beyond the training examples.",
-    "A regularizer modifies the objective or training process, trading some training fit for simpler, smoother, or more robust behavior.",
-    "Deep networks can memorize training data, so regularization helps align training with robustness, calibration, sparsity, or deployment constraints.",
-    "Too much regularization causes underfitting."
+    "The stronger penalty makes candidate 1 preferable among the two.",
+    "A penalty encodes a preference"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Regularization changes training so a model favors solutions expected to generalize beyond the training examples.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Regularization illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Regularization adds a preference that can trade fit for a simpler or more stable model. A penalty changes the training objective, and its strength should be selected using data outside the optimization set.","Reproduce the calculation in “A penalty reverses the ranking”.","A penalty encodes a preference","A penalty encodes a preference","J(w)=training loss(w)+λw².","Compare two fixed candidates, w=1 with loss 2 and w=2 with loss 0.5. Try λ=0,0.5,2. The lab compares candidate objectives, not a continuous optimizer.","The stronger penalty makes candidate 1 preferable among the two."]} />

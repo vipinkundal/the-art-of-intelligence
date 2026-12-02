@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Conditional flow matching trains a velocity field along conditional probability paths.",
+  "hook": "At a shared location the conditional targets can disagree",
+  "overview": "Conditional flow matching trains a marginal vector field by regression against velocities from easier conditional paths. At a position and time, the optimal squared-loss prediction is the conditional expectation of those velocities given that position and time.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "velocity regression"
+      "title": "At a shared location the conditional targets can disagree",
+      "explanation": "Here the two velocities are opposite and grow in magnitude as the conditional spread shrinks."
     },
     {
-      "title": "Concept",
-      "explanation": "conditional paths"
-    },
-    {
-      "title": "Concept",
-      "explanation": "simulation-free training"
-    },
-    {
-      "title": "Concept",
-      "explanation": "marginal vector fields"
+      "title": "Posterior weights determine the marginal field",
+      "explanation": "At zero the conditional densities coincide by symmetry. At a different x the weights generally differ."
     }
   ],
-  "process": [
-    "Training samples time values and conditional paths, then regresses the neural velocity field toward a target conditional velocity."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "v(t,x)=E[u_t(x|Y)|X_t=x].",
+      "meaning": "Targets Y=±1 are equally likely. Given Y, let X_t=(1−t)Z+tY with standard normal Z. Evaluate t=0,0.25,0.5 at x=0. At these times the paths have nonzero variance."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A flow-matching model learns a vector field that transports Gaussian samples into image latents.",
-    "steps": [],
-    "result": "A flow-matching model learns a vector field that transports Gaussian samples into image latents."
+    "title": "Cancel two equal-weight velocities",
+    "setup": "Set t=0.5 and x=0.",
+    "steps": [
+      "The conditional velocities are +2 and −2.",
+      "Equal conditional densities give posterior weights one half each."
+    ],
+    "result": "The marginal velocity at zero is 0."
   },
   "pitfalls": [
-    "The conditional path design changes the learned dynamics.",
-    "Pairing strategy can affect sample quality and stability."
+    "The posterior weights are not generally the prior mixture weights.",
+    "The clean endpoint t=1 collapses these specific conditional paths, so the displayed formula is evaluated before it."
   ],
-  "implementation": [],
+  "implementation": [
+    "Include time explicitly and verify target velocity formulas at sampled intermediate states."
+  ],
   "takeaways": [
-    "Conditional flow matching matters because it connects diffusion-style generation with continuous flows, ODE solvers, and fast deterministic sampling. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The marginal velocity at zero is 0.",
+    "Posterior weights determine the marginal field"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Conditional flow matching trains a velocity field along conditional probability paths.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Conditional flow matching illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Conditional flow matching trains a marginal vector field by regression against velocities from easier conditional paths. At a position and time, the optimal squared-loss prediction is the conditional expectation of those velocities given that position and time.","Work through “Cancel two equal-weight velocities”.","Posterior weights determine the marginal field","At a shared location the conditional targets can disagree","v(t,x)=E[u_t(x|Y)|X_t=x].","Targets Y=±1 are equally likely. Given Y, let X_t=(1−t)Z+tY with standard normal Z. Evaluate t=0,0.25,0.5 at x=0. At these times the paths have nonzero variance.","The marginal velocity at zero is 0."]} />

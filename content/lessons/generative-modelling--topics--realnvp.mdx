@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "RealNVP extends coupling layers with scaling and translation for expressive density modelling.",
+  "hook": "A positive exponential scale guarantees an algebraic inverse",
+  "overview": "Real NVP uses affine coupling. The kept split determines a scale and translation for the other split. Scaling adds the ability to change volume while retaining a straightforward inverse and a triangular Jacobian.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "affine coupling"
+      "title": "A positive exponential scale guarantees an algebraic inverse",
+      "explanation": "Implementations often predict a log scale s and use a=exp(s)."
     },
     {
-      "title": "Concept",
-      "explanation": "multi-scale flows"
-    },
-    {
-      "title": "Concept",
-      "explanation": "log determinant accumulation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "dequantization for images"
+      "title": "A log scale affects likelihood even when the inverse is exact",
+      "explanation": "Scoring a mapped sample subtracts the forward log determinant from its base log density."
     }
   ],
-  "process": [
-    "Affine coupling layers transform one partition using scale and translation predicted from another partition. Multi-scale architecture improves image modelling."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "y′=a y+b. y=(y′−b)/a. Forward log determinant=ln a for a>0.",
+      "meaning": "At one fixed conditioner context, let y=2 and b=1. Compare positive scales 0.5,1,2. The unchanged split contributes unit determinant."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "RealNVP can transform image pixels into a simple latent distribution and sample images by reversing the transform.",
-    "steps": [],
-    "result": "RealNVP can transform image pixels into a simple latent distribution and sample images by reversing the transform."
+    "title": "Double the second coordinate before shifting",
+    "setup": "Set a=2.",
+    "steps": [
+      "The output is 2·2+1=5.",
+      "Undo the translation and divide by two."
+    ],
+    "result": "The recovered second coordinate is 2 and the forward log determinant is ln 2."
   },
   "pitfalls": [
-    "Invertibility constrains architecture design.",
-    "Exact likelihood does not always align with visual sample quality."
+    "Very small or large scales can cause numerical instability.",
+    "Mixing data-to-base and base-to-data conventions flips the likelihood correction."
   ],
-  "implementation": [],
+  "implementation": [
+    "Log scale ranges and compare the computed triangular determinant with a small explicit Jacobian."
+  ],
   "takeaways": [
-    "RealNVP matters because it shows how exact likelihood, reversible computation, and tractable sampling trade off against architectural constraints. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The recovered second coordinate is 2 and the forward log determinant is ln 2.",
+    "A log scale affects likelihood even when the inverse is exact"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["RealNVP extends coupling layers with scaling and translation for expressive density modelling.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This RealNVP illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Real NVP uses affine coupling. The kept split determines a scale and translation for the other split. Scaling adds the ability to change volume while retaining a straightforward inverse and a triangular Jacobian.","Work through “Double the second coordinate before shifting”.","A log scale affects likelihood even when the inverse is exact","A positive exponential scale guarantees an algebraic inverse","y′=a y+b. y=(y′−b)/a. Forward log determinant=ln a for a>0.","At one fixed conditioner context, let y=2 and b=1. Compare positive scales 0.5,1,2. The unchanged split contributes unit determinant.","The recovered second coordinate is 2 and the forward log determinant is ln 2."]} />

@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Layer normalization standardizes features within each individual example or token.",
+  "hook": "Feature axes determine which values interact",
+  "overview": "Layer normalization centers and scales a chosen feature shape within each example. In a transformer the normalized shape commonly covers a token's feature vector independently of other tokens.",
   "concepts": [
     {
-      "title": "Per-example statistics",
-      "explanation": "Each token or sample supplies its own normalization statistics."
+      "title": "Feature axes determine which values interact",
+      "explanation": "A common shift cancels only when it is common across the normalized slice. Independent feature shifts alter the centered shape."
     },
     {
-      "title": "Feature axis",
-      "explanation": "The hidden dimension is commonly normalized while batch and sequence positions remain independent."
-    },
-    {
-      "title": "Residual placement",
-      "explanation": "Pre-norm and post-norm transformer blocks have different stability properties."
+      "title": "Examples remain separate",
+      "explanation": "Changing another example in the batch leaves this vector's normalization statistics unchanged."
     }
   ],
-  "process": [
-    "Select one feature vector h.",
-    "Compute its feature mean and variance.",
-    "Standardize all coordinates with those values.",
-    "Apply learned coordinatewise gain and bias."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "LayerNorm",
-      "expression": "LN(h) = gamma * (h - mean(h))/sqrt(var(h)+epsilon) + beta",
-      "meaning": "normalize one hidden vector across features"
+      "label": "Definition and assumptions",
+      "expression": "zᵢ=(xᵢ−μfeatures)/√(variancefeatures+ε).",
+      "meaning": "Start with [1,2,3], add 0, 3 or 6 to all elements, and normalize the three features. Use ε=10⁻⁵, scale one and offset zero."
     }
   ],
   "example": {
-    "title": "Normalize a token state",
-    "setup": "A token has hidden vector (1,2,3).",
+    "title": "A shared offset vanishes",
+    "setup": "Compare [1,2,3] with [4,5,6].",
     "steps": [
-      "The feature mean is 2.",
-      "Center to (-1,0,1) and divide by the feature standard deviation.",
-      "Apply learned gamma and beta per feature."
+      "The means are 2 and 5 respectively.",
+      "Both centered vectors are [−1,0,1] with variance 2/3."
     ],
-    "result": "The token is normalized independently of other tokens and batch items."
+    "result": "Both vectors have the same standardized features."
   },
   "pitfalls": [
-    "Normalizing over the wrong dimensions can mix tokens or examples unexpectedly.",
-    "LayerNorm controls feature statistics but does not prevent every activation or gradient instability.",
-    "Judge the method on held-out data; a lower training loss alone does not show better generalization."
+    "Normalizing across tokens or spatial positions can silently change the operation.",
+    "Learned gains and biases can change the output mean after the standardization step."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect normalized_shape and input dimension ordering when matching an implementation."
+  ],
   "takeaways": [
-    "Layer normalization standardizes features within each individual example or token.",
-    "For each normalized unit, compute mean and variance across its feature dimension, then apply learned gain and bias.",
-    "LayerNorm is a central stabilizer in transformers, recurrent models, and other architectures where batch statistics are inconvenient.",
-    "Normalizing over the wrong dimensions can mix tokens or examples unexpectedly."
+    "Both vectors have the same standardized features.",
+    "Feature axes determine which values interact"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Layer normalization standardizes features within each individual example or token.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Layer normalization illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Layer normalization centers and scales a chosen feature shape within each example. In a transformer the normalized shape commonly covers a token's feature vector independently of other tokens.","Reproduce the calculation in “A shared offset vanishes”.","Feature axes determine which values interact","Feature axes determine which values interact","zᵢ=(xᵢ−μfeatures)/√(variancefeatures+ε).","Start with [1,2,3], add 0, 3 or 6 to all elements, and normalize the three features. Use ε=10⁻⁵, scale one and offset zero.","Both vectors have the same standardized features."]} />

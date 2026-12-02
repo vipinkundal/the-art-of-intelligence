@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Analogical reasoning transfers relational structure from a familiar source case to a new target case.",
+  "hook": "Direction matters even when objects look similar",
+  "overview": "Analogical reasoning transfers relational structure from a base domain to a target. A proposed mapping can be judged by whether corresponding objects participate in matching relations. Additional inferred facts still need independent validation.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on observations or facts, a candidate rule or model, and a question."
+      "title": "Direction matters even when objects look similar",
+      "explanation": "The reversed assignment covers the same target objects but preserves neither directed edge."
     },
     {
-      "title": "Core rule",
-      "explanation": "Align corresponding entities and relations, project candidate inferences, and verify where the mapping breaks."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It can generate useful hypotheses with little data, but superficial similarity can support a false transfer."
+      "title": "One-to-one maps constrain candidate matches",
+      "explanation": "No two base objects may share a target object in this fixture. A stronger mapping system may include other consistency rules."
     }
   ],
-  "process": [
-    "Represent the task using observations or facts, a candidate rule or model, and a question.",
-    "Apply the central rule: Align corresponding entities and relations, project candidate inferences, and verify where the mapping breaks.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It can generate useful hypotheses with little data, but superficial similarity can support a false transfer."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Analogy rule",
-      "expression": "map relations(source) -> relations(target)",
-      "meaning": "It can generate useful hypotheses with little data, but superficial similarity can support a false transfer."
+      "label": "Definition and assumptions",
+      "expression": "Score=Σ 1[edge(a,b) maps to a target edge].",
+      "meaning": "Base chain A→B→C and target chain X→Y→Z. Compare three one-to-one assignments using directed edges with equal weight."
     }
   ],
   "example": {
-    "title": "Analogy in a small case",
-    "setup": "Use water-flow relationships to build intuition for current and resistance in a circuit.",
+    "title": "Preserve both links",
+    "setup": "Use A→X, B→Y, C→Z.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Align corresponding entities and relations, project candidate inferences, and verify where the mapping breaks.",
-      "Check the outcome against the goal and stated assumptions."
+      "A→B maps to X→Y.",
+      "B→C maps to Y→Z."
     ],
-    "result": "The analogy helps predict qualitative behavior while electrical equations validate the transfer."
+    "result": "The ordered mapping preserves both source relations."
   },
   "pitfalls": [
-    "Explicitly list disanalogies so the metaphor does not silently overreach.",
-    "Do not present a plausible or statistical conclusion as a deductive certainty.",
-    "Correlation, analogy, and counterfactual causation require different evidence."
+    "Edge count alone is a toy criterion. Real mappings may give connected higher-order structures special weight.",
+    "A relation with reversed arguments can look similar while reversing the implied dependency."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report the matched relationships and any inferred claims requiring verification."
+  ],
   "takeaways": [
-    "Analogical reasoning transfers relational structure from a familiar source case to a new target case.",
-    "Align corresponding entities and relations, project candidate inferences, and verify where the mapping breaks.",
-    "It can generate useful hypotheses with little data, but superficial similarity can support a false transfer.",
-    "The analogy helps predict qualitative behavior while electrical equations validate the transfer."
+    "The ordered mapping preserves both source relations.",
+    "Direction matters even when objects look similar"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Analogical reasoning transfers relational structure from a familiar source case to a new target case.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Analogy illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Analogical reasoning transfers relational structure from a base domain to a target. A proposed mapping can be judged by whether corresponding objects participate in matching relations. Additional inferred facts still need independent validation.","Reproduce the calculation in “Preserve both links”.","Direction matters even when objects look similar","Direction matters even when objects look similar","Score=Σ 1[edge(a,b) maps to a target edge].","Base chain A→B→C and target chain X→Y→Z. Compare three one-to-one assignments using directed edges with equal weight.","The ordered mapping preserves both source relations."]} />

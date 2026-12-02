@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Diffusion language models adapt denoising generation ideas to discrete or continuous text representations.",
+  "hook": "Absorption accumulates corruption",
+  "overview": "Discrete diffusion language models can corrupt text using transitions over vocabulary symbols, then learn a reverse reconstruction process. An absorbing mask is one choice of forward process. It differs from adding Gaussian noise directly to token IDs.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "discrete diffusion"
+      "title": "Absorption accumulates corruption",
+      "explanation": "After masking, further forward transitions cannot restore the token."
     },
     {
-      "title": "Concept",
-      "explanation": "embedding diffusion"
-    },
-    {
-      "title": "Concept",
-      "explanation": "mask refinement"
-    },
-    {
-      "title": "Concept",
-      "explanation": "non-autoregressive text generation"
+      "title": "A reverse model receives a corrupted context",
+      "explanation": "It needs to predict or reveal content according to a schedule. This forward toy does not choose a reverse sampling order."
     }
   ],
-  "process": [
-    "Some approaches diffuse continuous embeddings, while others use discrete masking or corruption. Generation refines noisy or masked text over multiple steps."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "P(unmasked after k)=0.8ᵏ.",
+      "meaning": "One token is initially visible. At each step it becomes MASK with probability 0.2 if still visible. MASK remains MASK thereafter."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A diffusion-LM model can start from noisy embeddings and iteratively refine them into a sentence.",
-    "steps": [],
-    "result": "A diffusion-LM model can start from noisy embeddings and iteratively refine them into a sentence."
+    "title": "Apply two transitions",
+    "setup": "Start with a visible token.",
+    "steps": [
+      "Survival is 0.8 in each step conditional on being visible.",
+      "Multiply to obtain 0.64."
+    ],
+    "result": "The probability of MASK is 0.36."
   },
   "pitfalls": [
-    "Discrete tokens make noising and denoising less straightforward than images.",
-    "Evaluation must consider coherence, likelihood, and controllability."
+    "A categorical transition matrix must normalize for each source state.",
+    "Masking-based and embedding-based diffusion use different likelihood and sampling conventions."
   ],
-  "implementation": [],
+  "implementation": [
+    "Verify transition probabilities, absorbing states and special-token handling."
+  ],
   "takeaways": [
-    "Diffusion language models matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The probability of MASK is 0.36.",
+    "A reverse model receives a corrupted context"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Diffusion language models adapt denoising generation ideas to discrete or continuous text representations.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Diffusion language models illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Discrete diffusion language models can corrupt text using transitions over vocabulary symbols, then learn a reverse reconstruction process. An absorbing mask is one choice of forward process. It differs from adding Gaussian noise directly to token IDs.","Work through “Apply two transitions”.","A reverse model receives a corrupted context","Absorption accumulates corruption","P(unmasked after k)=0.8ᵏ.","One token is initially visible. At each step it becomes MASK with probability 0.2 if still visible. MASK remains MASK thereafter.","The probability of MASK is 0.36."]} />

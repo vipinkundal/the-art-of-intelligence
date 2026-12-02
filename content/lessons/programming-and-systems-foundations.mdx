@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Before advanced AI, become comfortable with the programming, systems, and implementation details that make model code reliable, efficient, and debuggable.",
+  "hook": "Repeated access produces a benefit only while the item is resident",
+  "overview": "Systems performance depends on concrete access patterns and resource limits. A least-recently-used cache keeps recently accessed items and evicts the one used least recently when the capacity is full.",
   "concepts": [
     {
-      "title": "Core skills",
-      "explanation": "Python : The default language for AI experimentation, data processing, training scripts, and glue code."
+      "title": "Repeated access produces a benefit only while the item is resident",
+      "explanation": "With capacity one, each request replaces the previous item in this trace."
     },
     {
-      "title": "Core skills",
-      "explanation": "NumPy-style vectorization : Replaces slow loops with array operations that libraries can execute efficiently."
-    },
-    {
-      "title": "Core skills",
-      "explanation": "PyTorch or JAX : Tensor frameworks that provide automatic differentiation, GPU execution, and neural network building blocks."
-    },
-    {
-      "title": "Core skills",
-      "explanation": "Data structures and algorithms: Help you choose representations and procedures that stay fast as data grows."
-    },
-    {
-      "title": "Core skills",
-      "explanation": "Computational complexity : Estimates how runtime and memory scale with input size, model size, or sequence length."
-    },
-    {
-      "title": "Important implementation topics",
-      "explanation": "Broadcasting : Automatically expands compatible tensor dimensions so operations can combine arrays of different shapes."
-    },
-    {
-      "title": "Important implementation topics",
-      "explanation": "Tensor shapes and strides: Shapes describe dimensions; strides describe how memory is stepped through to read elements."
-    },
-    {
-      "title": "Important implementation topics",
-      "explanation": "Contiguous versus non-contiguous memory: Contiguous tensors are laid out compactly, while views can require slower access or copies."
+      "title": "A hit changes eviction order",
+      "explanation": "Using A again makes it recent, so B is the next eviction when C arrives under capacity two."
     }
   ],
-  "process": [
-    "Python : The default language for AI experimentation, data processing, training scripts, and glue code.",
-    "NumPy-style vectorization : Replaces slow loops with array operations that libraries can execute efficiently.",
-    "PyTorch or JAX : Tensor frameworks that provide automatic differentiation, GPU execution, and neural network building blocks.",
-    "Data structures and algorithms: Help you choose representations and procedures that stay fast as data grows.",
-    "Computational complexity : Estimates how runtime and memory scale with input size, model size, or sequence length."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Hit if key already cached. Otherwise load it and evict LRU when full.",
+      "meaning": "Replay A,B,A,C,A,B starting from an empty cache, with capacities 1,2,3. A hit refreshes recency. All items have equal size."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Programming And Systems Foundations example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Replay capacity two",
+    "setup": "Start empty.",
+    "steps": [
+      "The third request hits A, and loading C evicts B.",
+      "The fifth request hits A, and the final B misses."
+    ],
+    "result": "The trace records two hits and four misses."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "A hit rate does not include the full cost of invalidation or loading.",
+    "Equal-size capacity is a simplification for real caches."
+  ],
+  "implementation": [
+    "Record request traces, item sizes, invalidations and latency before choosing a cache policy."
+  ],
   "takeaways": [
-    "Before advanced AI, become comfortable with the programming, systems, and implementation details that make model code reliable, efficient, and debuggable.",
-    "You should be able to read model code, reason about tensor shape and memory behavior, profile slow paths, and explain how precision choices affect correctness, speed, and cost."
+    "The trace records two hits and four misses.",
+    "A hit changes eviction order"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Before advanced AI, become comfortable with the programming, systems, and implementation details that make model code reliable, efficient, and debuggable.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Programming And Systems Foundations illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Systems performance depends on concrete access patterns and resource limits. A least-recently-used cache keeps recently accessed items and evicts the one used least recently when the capacity is full.","Work through “Replay capacity two”.","A hit changes eviction order","Repeated access produces a benefit only while the item is resident","Hit if key already cached. Otherwise load it and evict LRU when full.","Replay A,B,A,C,A,B starting from an empty cache, with capacities 1,2,3. A hit refreshes recency. All items have equal size.","The trace records two hits and four misses."]} />

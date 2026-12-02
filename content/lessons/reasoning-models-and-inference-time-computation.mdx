@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "This is another major 2026 addition. Current curricula explicitly include reasoning models, test-time computation, and verifier-guided methods.",
+  "hook": "Candidate generation and selection are different problems",
+  "overview": "Inference-time computation can generate alternative candidates, verify interim steps, or search for a stronger answer. More candidates increase coverage under some assumptions. A selector still has to recognize which answer is useful.",
   "concepts": [
     {
-      "title": "Learn",
-      "explanation": "Chain-of-thought prompting : Encourages intermediate reasoning text before the final answer."
+      "title": "Candidate generation and selection are different problems",
+      "explanation": "A higher chance of including a correct answer helps only if the system can distinguish it."
     },
     {
-      "title": "Learn",
-      "explanation": "Scratchpad computation : Gives the model working space for calculations, notes, or intermediate state."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Self-consistency : Samples multiple reasoning paths and chooses the answer that appears most consistently."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Least-to-most prompting : Solves simpler subproblems first, then combines them into the full solution."
-    },
-    {
-      "title": "Learn",
-      "explanation": "Decomposition : Breaks a hard task into smaller questions that can be solved and checked independently."
-    },
-    {
-      "title": "Reference model",
-      "explanation": "DeepSeek-R1 is an important reference for reinforcement-learning-driven reasoning behaviour and for studying the role of verification, reflection, and post-training."
-    },
-    {
-      "title": "Important distinction",
-      "explanation": "Fluency is not reasoning."
-    },
-    {
-      "title": "Important distinction",
-      "explanation": "Long output is not necessarily better reasoning."
+      "title": "Independence is an explicit assumption",
+      "explanation": "Models often repeat the same error, which can reduce the benefit of additional draws."
     }
   ],
-  "process": [
-    "Chain-of-thought prompting : Encourages intermediate reasoning text before the final answer.",
-    "Scratchpad computation : Gives the model working space for calculations, notes, or intermediate state.",
-    "Self-consistency : Samples multiple reasoning paths and chooses the answer that appears most consistently.",
-    "Least-to-most prompting : Solves simpler subproblems first, then combines them into the full solution.",
-    "Decomposition : Breaks a hard task into smaller questions that can be solved and checked independently."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "P(at least one correct)=1−(1−p)^n.",
+      "meaning": "Assume each independent draw has success probability 0.4. Compare one, two and four candidates. The lab measures presence of a correct candidate before selection."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Reasoning Models And Inference-Time Computation example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Generate four candidates",
+    "setup": "Each draw fails with probability 0.6.",
+    "steps": [
+      "All four fail with probability 0.6⁴=0.1296.",
+      "Take the complement."
+    ],
+    "result": "At least one succeeds with probability 0.8704 under independence."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Coverage is an upper bound on success for a selector restricted to the candidates.",
+    "Compute budgets should account for verification as well as generation."
+  ],
+  "implementation": [
+    "Report candidate coverage, final selected accuracy and compute cost at each budget."
+  ],
   "takeaways": [
-    "This is another major 2026 addition. Current curricula explicitly include reasoning models, test-time computation, and verifier-guided methods.",
-    "You should be able to compare prompting, search, verification, tool-use, and test-time computation strategies, and explain why stronger reasoning claims require checks beyond fluent explanations."
+    "At least one succeeds with probability 0.8704 under independence.",
+    "Independence is an explicit assumption"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["This is another major 2026 addition. Current curricula explicitly include reasoning models, test-time computation, and verifier-guided methods.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Reasoning Models And Inference-Time Computation illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Inference-time computation can generate alternative candidates, verify interim steps, or search for a stronger answer. More candidates increase coverage under some assumptions. A selector still has to recognize which answer is useful.","Work through “Generate four candidates”.","Independence is an explicit assumption","Candidate generation and selection are different problems","P(at least one correct)=1−(1−p)^n.","Assume each independent draw has success probability 0.4. Compare one, two and four candidates. The lab measures presence of a correct candidate before selection.","At least one succeeds with probability 0.8704 under independence."]} />

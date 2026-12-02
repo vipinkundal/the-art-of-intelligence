@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "WalkSAT uses stochastic local search over complete truth assignments for CNF formulas.",
+  "hook": "Local search can return a witness",
+  "overview": "WalkSAT searches complete Boolean assignments by selecting an unsatisfied clause and flipping a variable from it. Variants combine random choices with a score that favors breaking fewer currently true clauses.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on variables, domains, constraints, and sometimes an objective."
+      "title": "Local search can return a witness",
+      "explanation": "At a zero-violation state, verify the full assignment against every clause and stop."
     },
     {
-      "title": "Core rule",
-      "explanation": "Choose an unsatisfied clause and either flip a random variable or the variable that best reduces broken clauses."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "It can find satisfying assignments rapidly but is incomplete and normally cannot prove unsatisfiability."
+      "title": "The clause limits eligible variables",
+      "explanation": "The scoring display only has two variables because both appear in the violated clause. An arbitrary global flip is a different policy."
     }
   ],
-  "process": [
-    "Represent the task using variables, domains, constraints, and sometimes an objective.",
-    "Apply the central rule: Choose an unsatisfied clause and either flip a random variable or the variable that best reduces broken clauses.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: It can find satisfying assignments rapidly but is incomplete and normally cannot prove unsatisfiability."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "WalkSAT rule",
-      "expression": "flip x in random_unsatisfied_clause using noise p",
-      "meaning": "It can find satisfying assignments rapidly but is incomplete and normally cannot prove unsatisfiability."
+      "label": "Definition and assumptions",
+      "expression": "Compare the unsatisfied clause count after flipping A or B.",
+      "meaning": "Use (A∨B)∧(A∨¬B), and inspect assignments 00, 01 and 10. The browser scores one-step candidates. It does not run repeated randomized search."
     }
   ],
   "example": {
-    "title": "WalkSAT in a small case",
-    "setup": "Start from random truth values for a satisfiable scheduling formula.",
+    "title": "Escape assignment 00",
+    "setup": "The first clause is unsatisfied.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Choose an unsatisfied clause and either flip a random variable or the variable that best reduces broken clauses.",
-      "Check the outcome against the goal and stated assumptions."
+      "Flipping A satisfies both clauses.",
+      "Flipping B satisfies the first clause but breaks the second."
     ],
-    "result": "Focused flips reduce violated clauses until every clause is true."
+    "result": "A is the zero-break choice, while B moves the violation."
   },
   "pitfalls": [
-    "Noise must balance escaping local minima with preserving useful structure.",
-    "A weak model can make an easy real problem hard for the solver.",
-    "Feasibility, optimality, and proof of infeasibility are distinct outcomes."
+    "Running out of flips does not certify unsatisfiability.",
+    "A total-violation score only matches a break score when changes in satisfied and unsatisfied clauses are accounted for."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report seed, restart and flip budgets when comparing stochastic runs."
+  ],
   "takeaways": [
-    "WalkSAT uses stochastic local search over complete truth assignments for CNF formulas.",
-    "Choose an unsatisfied clause and either flip a random variable or the variable that best reduces broken clauses.",
-    "It can find satisfying assignments rapidly but is incomplete and normally cannot prove unsatisfiability.",
-    "Focused flips reduce violated clauses until every clause is true."
+    "A is the zero-break choice, while B moves the violation.",
+    "Local search can return a witness"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["WalkSAT uses stochastic local search over complete truth assignments for CNF formulas.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This WalkSAT illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["WalkSAT searches complete Boolean assignments by selecting an unsatisfied clause and flipping a variable from it. Variants combine random choices with a score that favors breaking fewer currently true clauses.","Reproduce the calculation in “Escape assignment 00”.","Local search can return a witness","Local search can return a witness","Compare the unsatisfied clause count after flipping A or B.","Use (A∨B)∧(A∨¬B), and inspect assignments 00, 01 and 10. The browser scores one-step candidates. It does not run repeated randomized search.","A is the zero-break choice, while B moves the violation."]} />

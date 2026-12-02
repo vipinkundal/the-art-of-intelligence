@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "U-Net architectures pair a contracting encoder with a symmetric decoder and same-scale skip connections.",
+  "hook": "Fusion trades capacity for cost",
+  "overview": "U-shaped encoder–decoder variants differ in their upsampling, skip fusion, and spatial alignment. A concatenation preserves separate encoder and decoder features at each aligned location and increases channel width.",
   "concepts": [
     {
-      "title": "Contracting path",
-      "explanation": "Downsamples while increasing semantic abstraction and receptive field."
+      "title": "Fusion trades capacity for cost",
+      "explanation": "A channel concatenation can increase the following layer's input weight count and activation traffic."
     },
     {
-      "title": "Expanding path",
-      "explanation": "Upsamples toward the original spatial resolution."
-    },
-    {
-      "title": "Lateral skip",
-      "explanation": "Transfers encoder features directly to a decoder stage at the same scale."
+      "title": "Fusion determines the next layer's input shape",
+      "explanation": "The following convolution must allocate weights for every concatenated channel."
     }
   ],
-  "process": [
-    "Encode the input through multiple resolution levels.",
-    "Save the feature map at each level.",
-    "Upsample one decoder level and combine its feature with the matching saved encoder feature.",
-    "Refine and repeat until producing a full-resolution output."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Skip fusion",
-      "expression": "d_l = Conv(concat(upsample(d_(l+1)), e_l))",
-      "meaning": "combine decoder context with same-scale encoder detail"
+      "label": "Definition and assumptions",
+      "expression": "Cout=Cskip+Cdecoder when concatenating channels.",
+      "meaning": "Spatial grids are already aligned. Hold decoder width at 32 channels and choose skip widths 16,32,64."
     }
   ],
   "example": {
-    "title": "Segment a small structure",
-    "setup": "A medical image contains a thin boundary that disappears in the bottleneck.",
+    "title": "Fuse two 32-channel tensors",
+    "setup": "Use the middle case.",
     "steps": [
-      "Early encoder features retain the boundary location.",
-      "Deep features identify the surrounding object semantically.",
-      "The decoder concatenates both sources at matching resolution."
+      "Concatenation places the channels side by side.",
+      "The following layer receives 32+32=64 channels."
     ],
-    "result": "The output can preserve the thin boundary while using global context."
+    "result": "An additive fusion of compatible shapes would instead retain width 32."
   },
   "pitfalls": [
-    "Skip connections can pass noise or shortcuts as well as useful detail.",
-    "Cropping, padding, and odd spatial sizes can misalign encoder and decoder features.",
-    "Verify spatial sizes, channel counts, and boundary behavior at every stage of the network."
+    "Equal height and width do not guarantee correct pixel alignment.",
+    "Concatenating along the batch axis changes examples instead of fusing features."
   ],
-  "implementation": [],
+  "implementation": [
+    "Document whether each skip is concatenated or added, along with the padding and alignment policy."
+  ],
   "takeaways": [
-    "U-Net architectures pair a contracting encoder with a symmetric decoder and same-scale skip connections.",
-    "Features from each encoder resolution are copied or projected into the corresponding decoder stage before refinement.",
-    "U-Net variants are standard for biomedical segmentation, remote sensing, image restoration, diffusion denoisers, and many scientific imaging tasks.",
-    "Skip connections can pass noise or shortcuts as well as useful detail."
+    "An additive fusion of compatible shapes would instead retain width 32.",
+    "Fusion trades capacity for cost"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["U-Net architectures pair a contracting encoder with a symmetric decoder and same-scale skip connections.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This U-Net architectures illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["U-shaped encoder–decoder variants differ in their upsampling, skip fusion, and spatial alignment. A concatenation preserves separate encoder and decoder features at each aligned location and increases channel width.","Reproduce the calculation in “Fuse two 32-channel tensors”.","Fusion trades capacity for cost","Fusion trades capacity for cost","Cout=Cskip+Cdecoder when concatenating channels.","Spatial grids are already aligned. Hold decoder width at 32 channels and choose skip widths 16,32,64.","An additive fusion of compatible shapes would instead retain width 32."]} />

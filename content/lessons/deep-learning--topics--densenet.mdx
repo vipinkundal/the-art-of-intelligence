@@ -1,57 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "DenseNet connects each layer to every later layer within a block by concatenating their feature maps.",
+  "hook": "Concatenation differs from residual addition",
+  "overview": "A dense block concatenates features from earlier layers with newly produced channels. Each layer can directly use earlier feature maps. The growth rate controls how many new channels each layer contributes.",
   "concepts": [
     {
-      "title": "Dense connectivity",
-      "explanation": "All preceding features remain directly available to later layers."
+      "title": "Concatenation differs from residual addition",
+      "explanation": "Earlier features retain separate channel slots. Elementwise addition would require compatible shapes and would not grow width."
     },
     {
-      "title": "Growth rate",
-      "explanation": "The number of new channels each layer adds."
-    },
-    {
-      "title": "Transition layer",
-      "explanation": "A compression and pooling stage between dense blocks controls width and resolution."
+      "title": "Growth is additive within a block",
+      "explanation": "At constant growth rate the width increases by the same increment each layer."
     }
   ],
-  "process": [
-    "Start a dense block with initial features.",
-    "Concatenate all available earlier features as the next layer input.",
-    "Compute a small set of new feature maps and append them.",
-    "Use a transition layer before the next resolution stage."
-  ],
+  "process": [],
   "formulas": [
     {
-      "label": "Dense layer",
-      "expression": "x_l = H_l([x_0, x_1, ..., x_(l-1)])",
-      "meaning": "transform the concatenation of every earlier feature"
+      "label": "Definition and assumptions",
+      "expression": "C_after = C₀ + kL.",
+      "meaning": "Start with 16 channels and add 8 per layer for three layers. Ignore transitions, bottlenecks and compression."
     }
   ],
   "example": {
-    "title": "Track channel growth",
-    "setup": "A block starts with 64 channels, growth rate 32, and has four layers.",
+    "title": "Inspect the third layer",
+    "setup": "Select layer three.",
     "steps": [
-      "Each layer appends 32 channels.",
-      "Four layers add 128 channels total.",
-      "Earlier 64 channels remain available throughout."
+      "The first two layers have grown the input to 32 channels.",
+      "Adding eight gives 40 output channels."
     ],
-    "result": "The block ends with 192 channels before any transition compression."
+    "result": "Concatenation grows width inside the block."
   },
   "pitfalls": [
-    "Concatenating many feature maps can consume substantial activation memory.",
-    "Dense connectivity requires careful channel bookkeeping and efficient implementation.",
-    "Compare an architecture in the context of its training recipe, compute budget, and target task—not by name alone."
+    "Feature reuse via concatenation can raise memory costs.",
+    "A transition layer can reset the channel count used by the growth formula."
   ],
-  "implementation": [],
+  "implementation": [
+    "Measure saved activations and concatenation overhead in addition to weights."
+  ],
   "takeaways": [
-    "DenseNet connects each layer to every later layer within a block by concatenating their feature maps.",
-    "Layer l receives the concatenation of all earlier block outputs and appends its own growth-rate channels.",
-    "DenseNet promotes feature reuse and strong gradient access with relatively parameter-efficient layers.",
-    "Concatenating many feature maps can consume substantial activation memory."
+    "Concatenation grows width inside the block.",
+    "Concatenation differs from residual addition"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["DenseNet connects each layer to every later layer within a block by concatenating their feature maps.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This DenseNet illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A dense block concatenates features from earlier layers with newly produced channels. Each layer can directly use earlier feature maps. The growth rate controls how many new channels each layer contributes.","Reproduce the calculation in “Inspect the third layer”.","Concatenation differs from residual addition","Concatenation differs from residual addition","C_after = C₀ + kL.","Start with 16 channels and add 8 per layer for three layers. Ignore transitions, bottlenecks and compression.","Concatenation grows width inside the block."]} />

@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Research methodology teaches you how to understand AI research rather than merely consume it: read papers critically, reconstruct assumptions, reproduce baselines, and design experiments that can actually test a claim.",
+  "hook": "A fixed mean can come with different precision",
+  "overview": "Research methodology turns a question into a comparison under documented assumptions. Pairing results on the same examples can isolate the change from example difficulty. Quantify uncertainty in those paired differences.",
   "concepts": [
     {
-      "title": "To understand AI research",
-      "explanation": "Strong research reading is not passive. You should be able to turn a paper into a set of testable assumptions, experimental controls, reproduction steps, and possible falsification tests."
+      "title": "A fixed mean can come with different precision",
+      "explanation": "At constant spread, larger n reduces the standard error by the square root of the sample-size ratio."
     },
     {
-      "title": "To understand AI research",
-      "explanation": "How to search the literature : Track related work through citations, surveys, benchmark leaderboards, authors, labs, and recurring problem settings."
-    },
-    {
-      "title": "To understand AI research",
-      "explanation": "How to read equations : Translate symbols into data, parameters, objectives, distributions, estimators, and algorithmic steps."
-    },
-    {
-      "title": "To understand AI research",
-      "explanation": "How to reconstruct missing assumptions : Identify what must be true about data, labels, compute, optimization, and evaluation for the claim to hold."
-    },
-    {
-      "title": "To understand AI research",
-      "explanation": "How to identify the actual contribution : Separate a new objective, architecture, dataset, training recipe, evaluation protocol, system trick, or analysis result."
-    },
-    {
-      "title": "A paper-reading template",
-      "explanation": "What problem is being solved? Name the task, setting, constraint, and practical motivation."
-    },
-    {
-      "title": "A paper-reading template",
-      "explanation": "Why do existing methods fail? Identify the stated gap and whether the evidence actually supports it."
-    },
-    {
-      "title": "A paper-reading template",
-      "explanation": "What exactly is new? Locate the contribution in the method, data, objective, system, analysis, or benchmark."
+      "title": "Pairing changes the unit of analysis",
+      "explanation": "Take one difference per example. Treat repeated measurements from one example as dependent unless a design justifies otherwise."
     }
   ],
-  "process": [
-    "Strong research reading is not passive. You should be able to turn a paper into a set of testable assumptions, experimental controls, reproduction steps, and possible falsification tests.",
-    "How to search the literature : Track related work through citations, surveys, benchmark leaderboards, authors, labs, and recurring problem settings.",
-    "How to read equations : Translate symbols into data, parameters, objectives, distributions, estimators, and algorithmic steps.",
-    "How to reconstruct missing assumptions : Identify what must be true about data, labels, compute, optimization, and evaluation for the claim to hold.",
-    "How to identify the actual contribution : Separate a new objective, architecture, dataset, training recipe, evaluation protocol, system trick, or analysis result."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "SE of mean paired difference = SD of differences / √n for independent pairs.",
+      "meaning": "Hold the observed mean difference at 0.1 and its SD at 0.2 while varying n=4,8,16. This illustrates a standard-error calculation rather than repeated samples."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Research Methodology example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Move from four pairs to sixteen",
+    "setup": "Keep SD at 0.2.",
+    "steps": [
+      "At four pairs, SE is 0.1.",
+      "At sixteen pairs, SE is 0.05."
+    ],
+    "result": "Quadrupling sample size halves the standard error under these assumptions."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "A smaller standard error does not resolve systematic bias.",
+    "A selected comparison can look favorable through repeated testing."
+  ],
+  "implementation": [
+    "Declare the analysis, control condition and sampling unit before examining results."
+  ],
   "takeaways": [
-    "Research methodology teaches you how to understand AI research rather than merely consume it: read papers critically, reconstruct assumptions, reproduce baselines, and design experiments that can actually test a claim.",
-    "You should be able to read an AI paper, identify its real contribution, reconstruct assumptions, evaluate baselines and compute controls, design ablations, report uncertainty, detect contamination risks, document negative results, and propose an experiment that could falsify the main claim."
+    "Quadrupling sample size halves the standard error under these assumptions.",
+    "Pairing changes the unit of analysis"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Research methodology teaches you how to understand AI research rather than merely consume it: read papers critically, reconstruct assumptions, reproduce baselines, and design experiments that can actually test a claim.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Research Methodology illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Research methodology turns a question into a comparison under documented assumptions. Pairing results on the same examples can isolate the change from example difficulty. Quantify uncertainty in those paired differences.","Work through “Move from four pairs to sixteen”.","Pairing changes the unit of analysis","A fixed mean can come with different precision","SE of mean paired difference = SD of differences / √n for independent pairs.","Hold the observed mean difference at 0.1 and its SD at 0.2 while varying n=4,8,16. This illustrates a standard-error calculation rather than repeated samples.","Quadrupling sample size halves the standard error under these assumptions."]} />

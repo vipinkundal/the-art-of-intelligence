@@ -1,18 +1,64 @@
-# Content review — ongoing
+# Content review
 
-The review covers every topic reachable from `/lessons/`, duplicate concepts, curriculum gaps, factual explanations, examples, source relevance, and explanatory visuals. It is not complete.
+The lesson-by-lesson editorial pass is complete. The review covers the topics reachable from `/lessons/`, duplicate concepts, curriculum gaps, explanations, examples, source relevance, and explanatory visuals.
 
-## Current evidence (2026-10-01)
+## Current evidence (2026-12-02)
 
 - 389 addressable lesson documents; 386 canonical lessons after consolidating three duplicate pairs.
-- 232 canonical lessons now have authored explanations, assumptions, worked arithmetic, failure modes, implementation notes, primary/canonical sources, and calculated interactive diagrams.
-- 154 canonical lessons still require factual and source review. They are marked pending in the library and lesson view.
-- The source-derived corpus still contains 22 repeated passages appearing on more than two pages. These are editorial candidates, not automatically proven duplicate concepts.
+- All 386 canonical lessons now have authored explanations, assumptions, worked examples, failure modes, implementation notes, references, and calculated interactive labs. The editorial audit reports zero pending lessons.
+- The editorial audit found zero identical long passages appearing on more than two pages under its comparison rule.
 - Six new concepts: Brier score, split conformal prediction, geometric distribution, conditional expectation, law of total variance, and standard error. Early stopping and Markov chains each have one canonical lesson. The new Multiple testing treatment also consolidates the overlapping Multiple-testing correction entry, preserving its old address as an alias rather than claiming another new concept.
 
 Earlier build and screenshot reports did not establish content accuracy. In particular, the old generator assigned labs and equations from keywords, invented alphabetical prerequisites, and generated repeated generic prose. This pass removes generated pseudo-equations, filler hooks and implementation advice; marks remaining generic illustrations as schematics; and reserves reviewed status for authored content. Missing sections are reported as missing rather than filled with invented instruction.
 
 ## Reviewed topics
+
+### Final generative modelling and survey lessons (2026-12-02)
+
+- Reviewed 24 Generative Modelling lessons, including diffusion, score matching, guidance, and GAN training. The hub now offers paths through diffusion training and guidance and through generator–critic training.
+- Reviewed 27 broad curriculum pages, including vision, retrieval, causal inference, audio, systems, and research methods. The new labs include a pixel overlap grid, retrieval and latency calculations, and a paired evaluation example. The research survey now connects six representative papers to the methods they introduced.
+- Browser checks exercised all 153 keyboard settings and all 51 resets at 320px. No document-level horizontal overflow or offscreen chart labels or tables were found in the checked labs. Lint, TypeScript, structural validation, production export, and the complete editorial audit passed. The export verifier checked 392 content pages, 340 legacy addresses, and rendered local links and anchors. No unit tests were added or run. The local preview was left on the computer vision lab. Screenshot: `design-qa/vision-overlap-local.png`.
+- A localhost sweep of the export returned 343 valid HTML responses, including all 340 legacy addresses, the homepage, the library, and a Diffusion glossary query.
+
+### Invertible maps and continuous transport (2026-12-02)
+
+- Six lessons cover change of variables, coupling layers, NICE, Real NVP, Glow and autoregressive flows. The examples compute density, exact inverses, and determinant corrections with explicit map directions.
+- Seven lessons cover neural ODEs, ODE solvers, continuous normalizing flows, probability paths, optimal transport paths, conditional flow matching and rectified flow. The examples distinguish analytic transport, Euler error, and the effects of changing the pairing or the intermediate law.
+- Two learning paths are visible on the Generative Modelling hub. Keyboard checks covered all 39 control settings and 13 resets at 320px, with no page overflow or SVG labels extending offscreen. Lint, production build and export verification passed for 392 content pages and all 340 legacy addresses. Screenshot: `design-qa/flow-change-of-variables-local.png`.
+
+### Latent codes and sequence generation (2026-12-02)
+
+- Eight lessons cover Autoencoders, Latent-variable models, Variational autoencoders, β-VAE, Vector-quantized VAE, Sparse autoencoders, Contractive autoencoders and Denoising autoencoders. The calculated examples cover orthogonal projection, marginalization, Gaussian KL, weighted objectives, nearest-code assignment, activity penalties, Jacobian sensitivity and conditional-mean denoising.
+- Seven lessons cover Autoregressive language models, Sequence likelihood, Causal masking, Teacher forcing, Exposure bias, PixelRNN and PixelCNN, and WaveNet. The grids distinguish inclusive attention over shifted inputs from strict visibility of earlier raster positions.
+- Two learning paths are visible on the Generative Modelling hub. Browser checks traversed all 45 states and verified all 15 resets at 320px. There was no document overflow or offscreen SVG text. Lint, the production build and export checks passed. The export verifier checked 392 content pages and all 340 legacy URLs. Screenshot: `design-qa/causal-masking-local.png`.
+
+### Fifty lessons in Deep Learning, Classical AI and Foundations (2026-12-02)
+
+- Reviewed all 43 pending Deep Learning pages, covering neural-network basics, training, convolution geometry, and vision architectures. Distinct lessons cover residual addition, the behavior of a stack of residual blocks, and the weight budget of a ResNet bottleneck. The two U-Net lessons address spatial alignment and channel fusion separately.
+- Reviewed the five remaining Classical AI pages: Analogy, Conflict-driven clause learning, Fuzzy logic, Multi-agent planning, and WalkSAT. The new labs include a SAT implication trace and a two-agent collision example. The Classical AI hub now includes CDCL and WalkSAT in its Boolean reasoning path.
+- Reviewed Foundations and What is AI? using small evaluation fixtures to explain baselines, sample size, and different error profiles under the same accuracy score. Four new Deep Learning paths connect neural operations, scale, convolution geometry, and architectural choices.
+- Browser checks exercised all 150 settings and all 50 resets at 320px. No document overflow or offscreen SVG text was found. The four new Deep Learning paths were visible on the hub. Structural validation, TypeScript compilation, lint and the production export passed. The export preserved all 340 legacy addresses across 392 content pages. No unit tests were added or run. The active preview was left on Activation functions. Screenshot: `design-qa/activation-functions-local.png`.
+
+### Twenty lessons on reasoning and planning (2026-12-02)
+
+- Proofs and explanations: Deduction, Automated theorem proving, Abduction, Counterfactual reasoning, and Induction.
+- Knowledge and exceptions: Unification, Knowledge bases, Logic programming, Non-monotonic reasoning, Default logic, Description logic, Ontologies, Modal logic, and Temporal logic.
+- Planning and feedback: Graphplan, Hierarchical task networks, Temporal planning, Contingent planning, Planning under uncertainty, and Receding-horizon planning.
+- Each lesson includes a three-case calculated lab, a worked example, assumptions, caveats and curated references. Examples include an abduction dependency graph, a contingent observation tree, a temporal schedule, and tables with proof clauses, rule provenance and compatible goal support.
+- Browser checks traversed all 60 control states, verified reset behavior, and measured all 20 lessons at 320px. Five distinct cases initially shared a readout. The revised summaries distinguish the examples, and the knowledge-base case was rechecked after the browser settled. The three new learning paths were visible on the Classical AI hub. The production build, lint, and static export verification passed for 392 content pages and all 340 legacy addresses. Five Classical AI topics remain pending. Screenshot: `design-qa/abduction-local.png`.
+
+### Integer and mixed-integer resource decisions (2026-12-02)
+
+- Both lessons use the same capacity and profit data. The integer lab plots feasible lattice points and shows that rounding the relaxed batch count can violate capacity or leave profit unused. The mixed-integer lab plots continuous slices for each legal batch count and compares their best endpoints.
+- At capacity six, the integer optimum is 10, the mixed optimum is 31/3, and the full LP upper bound is 21/2. The mixed lesson also explains how branching at a fractional batch count covers every legal choice.
+- Browser checks exercised all 18 capacity settings and both resets. At 320px neither plot overflowed the page or clipped its axis labels. Twenty-five Classical AI lessons remain pending. Evidence: `design-qa/mixed-integer-local.png`.
+
+### Search memory, opponent selection and local regret (2026-12-02)
+
+- Transposition tables compares a compatible exact score, a shallow result, and a lower bound under two beta thresholds. The fallback computes the exact minimax value across four terminals. The graph shows both histories reaching the same state.
+- Self-play follows exact successive best responses in rock–paper–scissors and compares the latest deterministic policy with the uniform mixture of saved checkpoints. At round two the mixture guarantees expected payoff zero and the latest policy can still be countered for a loss.
+- Counterfactual regret minimization compares two payoff differences at a shared hidden decision. Changing the player's earlier entry probability scales actual-reach differences. Counterfactual action values instead keep the chance weights and omit the player's own entry probability. The shared chart now renders signed bars on either side of zero.
+- The browser verified keyboard endpoints and resets for all three labs, all four cache cases, and the signed chart layout. Lint, structural validation, the production build and export verification passed. The export checker verified 392 content pages, 340 legacy addresses and rendered local links and anchors. Twenty-seven Classical AI topics remain pending. Screenshot: `design-qa/counterfactual-regret-local.png`.
 
 ### Sampled lookahead and exploration allocation (2026-10-01)
 

@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Distillation and fast sampling compress slow generative procedures into fewer denoising steps.",
+  "hook": "Count field evaluations explicitly",
+  "overview": "Fast sampling can come from a better numerical solver, fewer learned denoising evaluations, distillation, or cheaper evaluations. Step count alone can hide multiple model calls per step and downstream decoding.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "progressive distillation"
+      "title": "Count field evaluations explicitly",
+      "explanation": "Two guidance passes can make the same number of time steps more expensive."
     },
     {
-      "title": "Concept",
-      "explanation": "student-teacher samplers"
-    },
-    {
-      "title": "Concept",
-      "explanation": "few-step generation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "quality-latency tradeoff"
+      "title": "Fixed work limits end-to-end speedup",
+      "explanation": "Even a zero-step sampler in this additive model would still incur the decode cost."
     }
   ],
-  "process": [
-    "Progressive distillation, consistency distillation, or specialized samplers reduce the number of model evaluations needed while trying to preserve sample quality."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Time = steps × evaluations per step × evaluation cost + fixed cost.",
+      "meaning": "Assume 20 ms per model call and 35 ms for decoding. Compare 4×1, 4×2 and 16×1. Ignore batching and memory overlap."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A text-to-image pipeline can be distilled from dozens of denoising steps to a small number of steps for interactive use.",
-    "steps": [],
-    "result": "A text-to-image pipeline can be distilled from dozens of denoising steps to a small number of steps for interactive use."
+    "title": "Compare four-step configurations",
+    "setup": "Hold the step count fixed.",
+    "steps": [
+      "One pass per step costs 80 ms before decoding.",
+      "Two passes cost 160 ms before decoding."
+    ],
+    "result": "Total latency grows from 115 ms to 195 ms in the toy."
   },
   "pitfalls": [
-    "Speedups can reduce diversity or prompt fidelity.",
-    "Distilled models may inherit teacher biases and failure modes."
+    "A faster model can change sample quality or conditioning strength.",
+    "Batching conditional and unconditional calls changes the simple serial cost model."
   ],
-  "implementation": [],
+  "implementation": [
+    "Report quality, model evaluations and end-to-end latency under matched conditions."
+  ],
   "takeaways": [
-    "Distillation and fast sampling matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "Total latency grows from 115 ms to 195 ms in the toy.",
+    "Fixed work limits end-to-end speedup"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Distillation and fast sampling compress slow generative procedures into fewer denoising steps.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Distillation and fast sampling illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Fast sampling can come from a better numerical solver, fewer learned denoising evaluations, distillation, or cheaper evaluations. Step count alone can hide multiple model calls per step and downstream decoding.","Work through “Compare four-step configurations”.","Fixed work limits end-to-end speedup","Count field evaluations explicitly","Time = steps × evaluations per step × evaluation cost + fixed cost.","Assume 20 ms per model call and 35 ms for decoding. Compare 4×1, 4×2 and 16×1. Ignore batching and memory overlap.","Total latency grows from 115 ms to 195 ms in the toy."]} />

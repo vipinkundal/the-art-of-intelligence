@@ -1,62 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Interpretability studies how to explain model behavior, inspect neural representations, and identify internal mechanisms instead of treating an AI system as a black box.",
+  "hook": "Ablation measures the effect of the specified change",
+  "overview": "Mechanistic interpretability studies which internal components implement a behavior. Intervening on activations can test a causal hypothesis about a model under a controlled input and a specified intervention.",
   "concepts": [
     {
-      "title": "Model-agnostic interpretation",
-      "explanation": "These methods can be applied to many model families because they mostly treat the model as a prediction function and examine how outputs change when inputs change."
+      "title": "Ablation measures the effect of the specified change",
+      "explanation": "Removing A alters its direct contribution and the interaction term."
     },
     {
-      "title": "Model-agnostic interpretation",
-      "explanation": "Permutation importance : Measures performance drop after shuffling a feature, estimating how much the model relies on that feature."
-    },
-    {
-      "title": "Model-agnostic interpretation",
-      "explanation": "Partial dependence plots : Show average model predictions as one or two features vary across a chosen range."
-    },
-    {
-      "title": "Model-agnostic interpretation",
-      "explanation": "Individual conditional expectation : Shows feature-response curves for individual examples instead of only the population average."
-    },
-    {
-      "title": "Model-agnostic interpretation",
-      "explanation": "LIME : Fits a simple local surrogate model around one prediction to approximate nearby model behavior."
-    },
-    {
-      "title": "Neural-network interpretation",
-      "explanation": "These methods inspect gradients, internal activations, spatial regions, learned directions, and representation spaces in neural networks."
-    },
-    {
-      "title": "Neural-network interpretation",
-      "explanation": "Saliency maps : Highlight input dimensions that most affect a prediction according to gradients or related scores."
-    },
-    {
-      "title": "Neural-network interpretation",
-      "explanation": "Integrated gradients : Attribute prediction change to features by accumulating gradients from a baseline to the input."
+      "title": "The combined effect need not be additive",
+      "explanation": "Each single ablation removes the shared interaction. Summing their drops counts it twice."
     }
   ],
-  "process": [
-    "These methods inspect gradients, internal activations, spatial regions, learned directions, and representation spaces in neural networks.",
-    "Saliency maps : Highlight input dimensions that most affect a prediction according to gradients or related scores.",
-    "Integrated gradients : Attribute prediction change to features by accumulating gradients from a baseline to the input.",
-    "Grad-CAM : Uses gradients flowing into convolutional feature maps to localize image regions relevant to a class.",
-    "Occlusion analysis : Masks or removes input regions to see which parts cause prediction changes."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "logit=1+A+B+2AB.",
+      "meaning": "The baseline uses A=B=1. Set A, B or both to zero. No other model state changes."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Interpretability And Mechanistic Understanding example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Compare single with joint removal",
+    "setup": "Start from logit five.",
+    "steps": [
+      "Each single ablation gives logit two, a drop of three.",
+      "Both removed gives logit one, a drop of four."
+    ],
+    "result": "Two separate drops of three do not predict a joint drop of six."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "Zeroing activations can move the computation outside its normal regime.",
+    "An intervention on a few examples does not establish a universal circuit."
+  ],
+  "implementation": [
+    "Use matched controls, test multiple interventions and document the measured behavior."
+  ],
   "takeaways": [
-    "Interpretability studies how to explain model behavior, inspect neural representations, and identify internal mechanisms instead of treating an AI system as a black box.",
-    "You should be able to compare model-agnostic explanations, neural-network attribution methods, probes, feature visualization, activation patching, causal tracing, logit attribution, circuit analysis, superposition, sparse autoencoders, automated circuit discovery, and model editing, while explaining what each method can and cannot prove."
+    "Two separate drops of three do not predict a joint drop of six.",
+    "The combined effect need not be additive"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Interpretability studies how to explain model behavior, inspect neural representations, and identify internal mechanisms instead of treating an AI system as a black box.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Interpretability And Mechanistic Understanding illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Mechanistic interpretability studies which internal components implement a behavior. Intervening on activations can test a causal hypothesis about a model under a controlled input and a specified intervention.","Work through “Compare single with joint removal”.","The combined effect need not be additive","Ablation measures the effect of the specified change","logit=1+A+B+2AB.","The baseline uses A=B=1. Set A, B or both to zero. No other model state changes.","Two separate drops of three do not predict a joint drop of six."]} />

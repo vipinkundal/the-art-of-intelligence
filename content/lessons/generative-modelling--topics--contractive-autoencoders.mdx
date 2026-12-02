@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Contractive autoencoders penalize sensitivity so nearby inputs map to stable latent codes.",
+  "hook": "The Jacobian captures local changes",
+  "overview": "A contractive autoencoder penalizes the encoder Jacobian alongside reconstruction loss. The penalty discourages a small input perturbation from making a large change to the code where the Jacobian is evaluated.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "Jacobian penalty"
+      "title": "The Jacobian captures local changes",
+      "explanation": "The tanh curve is steepest near zero and saturates toward the ends."
     },
     {
-      "title": "Concept",
-      "explanation": "local invariance"
-    },
-    {
-      "title": "Concept",
-      "explanation": "robust representations"
-    },
-    {
-      "title": "Concept",
-      "explanation": "manifold intuition"
+      "title": "The squared Frobenius norm extends this to vectors",
+      "explanation": "It sums squared entries of the encoder Jacobian. Reconstruction can still reward sensitivity in directions useful to represent."
     }
   ],
-  "process": [
-    "The loss includes a penalty on the encoder Jacobian. This encourages local invariance and pushes the encoder to capture robust factors of variation."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "For h=tanh(x), J_h=1−tanh²(x). Penalty=J_h².",
+      "meaning": "Use a scalar encoder h=tanh(x) and evaluate x=−2,0,2. The lab isolates the unweighted Jacobian penalty and leaves the reconstruction term unspecified."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A contractive autoencoder can learn digit representations that are less sensitive to tiny pixel noise.",
-    "steps": [],
-    "result": "A contractive autoencoder can learn digit representations that are less sensitive to tiny pixel noise."
+    "title": "Compare zero and two",
+    "setup": "Evaluate both inputs.",
+    "steps": [
+      "At zero the derivative and squared penalty are both 1.",
+      "At two the derivative is about 0.071 and the penalty about 0.005."
+    ],
+    "result": "The saturated region is less sensitive to small changes."
   },
   "pitfalls": [
-    "Computing or approximating Jacobian penalties can be expensive.",
-    "Over-contraction can erase meaningful variation."
+    "Local insensitivity need not persist under large perturbations.",
+    "A constant encoder minimizes sensitivity but can fail reconstruction."
   ],
-  "implementation": [],
+  "implementation": [
+    "Track the reconstruction loss and Jacobian estimate with the same data normalization."
+  ],
   "takeaways": [
-    "Contractive autoencoders matters because it connects representation learning, compression, latent-space editing, and sample generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The saturated region is less sensitive to small changes.",
+    "The squared Frobenius norm extends this to vectors"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Contractive autoencoders penalize sensitivity so nearby inputs map to stable latent codes.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Contractive autoencoders illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A contractive autoencoder penalizes the encoder Jacobian alongside reconstruction loss. The penalty discourages a small input perturbation from making a large change to the code where the Jacobian is evaluated.","Reproduce the calculation in “Compare zero and two”.","The squared Frobenius norm extends this to vectors","The Jacobian captures local changes","For h=tanh(x), J_h=1−tanh²(x). Penalty=J_h².","Use a scalar encoder h=tanh(x) and evaluate x=−2,0,2. The lab isolates the unweighted Jacobian penalty and leaves the reconstruction term unspecified.","The saturated region is less sensitive to small changes."]} />

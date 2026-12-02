@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Classifier guidance uses an external classifier to steer diffusion samples toward a class.",
+  "hook": "Bayes' rule explains the sum at scale one",
+  "overview": "Classifier guidance adds the gradient of log class probability to an unconditional diffusion score. A separate classifier evaluates the noisy state at its current noise level.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "class-conditional sampling"
+      "title": "Bayes' rule explains the sum at scale one",
+      "explanation": "Taking the gradient of the logarithm of the conditional density adds the likelihood score to the prior score."
     },
     {
-      "title": "Concept",
-      "explanation": "classifier gradients"
-    },
-    {
-      "title": "Concept",
-      "explanation": "guidance scale"
-    },
-    {
-      "title": "Concept",
-      "explanation": "quality-diversity tradeoff"
+      "title": "Larger scales can reverse the direction",
+      "explanation": "The added component can outweigh the base direction when the two oppose each other."
     }
   ],
-  "process": [
-    "During sampling, gradients from a noise-aware classifier are added to the diffusion model's score or denoising direction. The guidance scale controls strength."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "s_guided(x,t)=s(x,t)+w∇ₓ log p(c|x,t).",
+      "meaning": "At one state the base score is −0.8 and the classifier gradient is +0.4. Test scales 0,1,3."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A diffusion sampler can be guided toward the class 'golden retriever' by classifier gradients at each noise level.",
-    "steps": [],
-    "result": "A diffusion sampler can be guided toward the class 'golden retriever' by classifier gradients at each noise level."
+    "title": "Reverse the direction",
+    "setup": "Set w=3.",
+    "steps": [
+      "The classifier contributes 1.2.",
+      "Adding −0.8 gives +0.4."
+    ],
+    "result": "The guided score points in the opposite direction from the base score."
   },
   "pitfalls": [
-    "Requires a classifier trained on noisy samples.",
-    "Strong guidance can reduce diversity or create artifacts."
+    "A clean-input classifier can give misleading gradients on noise.",
+    "A scale above one changes the conditional sampling target."
   ],
-  "implementation": [],
+  "implementation": [
+    "Check classifier quality across time and keep gradients in the sampler's parameterization."
+  ],
   "takeaways": [
-    "Classifier guidance matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The guided score points in the opposite direction from the base score.",
+    "Larger scales can reverse the direction"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Classifier guidance uses an external classifier to steer diffusion samples toward a class.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Classifier guidance illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Classifier guidance adds the gradient of log class probability to an unconditional diffusion score. A separate classifier evaluates the noisy state at its current noise level.","Work through “Reverse the direction”.","Larger scales can reverse the direction","Bayes' rule explains the sum at scale one","s_guided(x,t)=s(x,t)+w∇ₓ log p(c|x,t).","At one state the base score is −0.8 and the classifier gradient is +0.4. Test scales 0,1,3.","The guided score points in the opposite direction from the base score."]} />

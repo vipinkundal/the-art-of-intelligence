@@ -1,57 +1,51 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Graphplan builds alternating proposition and action layers and tracks mutually exclusive choices.",
+  "hook": "Reachable individually differs from jointly supported",
+  "overview": "Graphplan expands alternating proposition and action layers and tracks mutual exclusions. A proposition can appear in a layer even when it cannot hold jointly with another available proposition. When goals appear without pairwise exclusions, backward extraction still needs to find compatible action support.",
   "concepts": [
     {
-      "title": "Problem model",
-      "explanation": "It operates on an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time."
+      "title": "Reachable individually differs from jointly supported",
+      "explanation": "At the first action layer, MakeA and MakeB assign opposite values to Flag. Their only producers are mutex, so A and B have inconsistent support at the next proposition layer."
     },
     {
-      "title": "Core rule",
-      "explanation": "Expand a planning graph until goals appear without mutex conflict, then search backward for a compatible action set."
-    },
-    {
-      "title": "Guarantee or tradeoff",
-      "explanation": "The graph provides reachability and heuristic information; extraction can still require combinatorial search."
+      "title": "A persistence action can remove the conflict",
+      "explanation": "After MakeA, MakeB can support B alongside the persistence action for A. MakeB touches Flag but leaves A true."
     }
   ],
   "process": [
-    "Represent the task using an initial state, goals, actions, preconditions, effects, and possibly uncertainty or time.",
-    "Apply the central rule: Expand a planning graph until goals appear without mutex conflict, then search backward for a compatible action set.",
-    "Track intermediate choices so repeated work, conflicts, or invalid inferences are visible.",
-    "Stop and interpret the result using this criterion: The graph provides reachability and heuristic information; extraction can still require combinatorial search."
+    "Expand the action layer from available preconditions.",
+    "Track action mutex and inconsistent proposition support.",
+    "Try backward extraction when all goals are present without pairwise mutex."
   ],
   "formulas": [
     {
-      "label": "Graphplan rule",
-      "expression": "P0,A0,P1,A1,... with mutex relations",
-      "meaning": "The graph provides reachability and heuristic information; extraction can still require combinatorial search."
+      "label": "Definition and assumptions",
+      "expression": "Two goals have inconsistent support when every action pair supporting them is mutex.",
+      "meaning": "Start with neither goal A nor goal B and Flag false. MakeA adds A and sets Flag. MakeB adds B and clears Flag. Both have no preconditions and preserve the other goal. Their conflicting effects prevent simultaneous execution. Persistence can carry a reached goal to the next layer. The lab enumerates distinct projected goal sets as an exact oracle for this tiny fixture."
     }
   ],
   "example": {
-    "title": "Graphplan in a small case",
-    "setup": "Build layers for a small logistics problem until all destination facts appear together.",
+    "title": "One parallel layer is too short",
+    "setup": "Ask for A and B.",
     "steps": [
-      "Write the relevant states, variables, facts, or actions explicitly.",
-      "Apply the rule: Expand a planning graph until goals appear without mutex conflict, then search backward for a compatible action set.",
-      "Check the outcome against the goal and stated assumptions."
+      "Each maker can execute alone at layer one.",
+      "The two makers have inconsistent effects on Flag.",
+      "At layer two MakeB can run while A persists."
     ],
-    "result": "Backward extraction selects non-mutex actions whose preconditions are supported by earlier layers."
+    "result": "MakeA then MakeB is a two-layer witness."
   },
   "pitfalls": [
-    "Presence of each goal separately is insufficient; they must also be pairwise non-mutex.",
-    "A plan is only as reliable as its action model and observations.",
-    "Execution monitoring and replanning are essential when the world can change."
+    "Pairwise compatibility does not generally guarantee a full plan.",
+    "Persistence actions must participate in support and mutex checks."
   ],
-  "implementation": [],
+  "implementation": [
+    "Retain supporting actions and mutex causes so a failed extraction can be explained."
+  ],
   "takeaways": [
-    "Graphplan builds alternating proposition and action layers and tracks mutually exclusive choices.",
-    "Expand a planning graph until goals appear without mutex conflict, then search backward for a compatible action set.",
-    "The graph provides reachability and heuristic information; extraction can still require combinatorial search.",
-    "Backward extraction selects non-mutex actions whose preconditions are supported by earlier layers."
+    "Both goals appear at layer one with mutex support. Two successive layers can support both.",
+    "Explain why persistence can enable extraction at a later layer."
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Graphplan builds alternating proposition and action layers and tracks mutually exclusive choices.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Graphplan illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Graphplan expands alternating proposition and action layers and tracks mutual exclusions. A proposition can appear in a layer even when it cannot hold jointly with another available proposition. When goals appear without pairwise exclusions, backward extraction still needs to find compatible action support.","Read proposition availability and mutex separately.","Explain why persistence can enable extraction at a later layer.","Reachable individually differs from jointly supported","Two goals have inconsistent support when every action pair supporting them is mutex.","Start with neither goal A nor goal B and Flag false. MakeA adds A and sets Flag. MakeB adds B and clears Flag. Both have no preconditions and preserve the other goal. Their conflicting effects prevent simultaneous execution. Persistence can carry a reached goal to the next layer. The lab enumerates distinct projected goal sets as an exact oracle for this tiny fixture.","Both goals appear at layer one with mutex support. Two successive layers can support both."]} />

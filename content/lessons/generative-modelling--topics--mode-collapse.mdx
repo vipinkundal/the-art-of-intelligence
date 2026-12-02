@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Mode collapse happens when a generator produces limited variety despite diverse training data.",
+  "hook": "Sample quality can hide missing modes",
+  "overview": "Mode collapse occurs when a generator produces a narrow subset of data outcomes despite plausible individual samples. Coverage metrics ask whether the generator reaches the different data modes at appropriate frequencies.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "distribution coverage"
+      "title": "Sample quality can hide missing modes",
+      "explanation": "Any generated A sample can look correct even if the model never generates B."
     },
     {
-      "title": "Concept",
-      "explanation": "sample diversity"
-    },
-    {
-      "title": "Concept",
-      "explanation": "minibatch discrimination"
-    },
-    {
-      "title": "Concept",
-      "explanation": "precision-recall tradeoffs"
+      "title": "Frequency matters even before a mode disappears",
+      "explanation": "The 90/10 case retains both modes but distorts their weights."
     }
   ],
-  "process": [
-    "Because the discriminator provides indirect feedback, the generator can overfit to a small set of high-reward outputs instead of covering the full data distribution."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Binary total variation=|q(A)−p(A)|.",
+      "meaning": "The data splits equally between A and B. Compare generated A probabilities 0.5,0.9,1."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A face generator may produce many realistic faces but almost all with similar pose, lighting, or demographics.",
-    "steps": [],
-    "result": "A face generator may produce many realistic faces but almost all with similar pose, lighting, or demographics."
+    "title": "Remove mode B",
+    "setup": "Set q(A)=1.",
+    "steps": [
+      "Generated B mass is zero.",
+      "The A mass differs from the data by 0.5."
+    ],
+    "result": "The total variation distance is 0.5."
   },
   "pitfalls": [
-    "Visual inspection can miss missing modes.",
-    "A generator can look sharp while being statistically narrow."
+    "A finite sample can miss rare modes by chance.",
+    "Coverage estimates depend on how modes are defined or detected."
   ],
-  "implementation": [],
+  "implementation": [
+    "Inspect per-mode samples and repeat coverage measurements across seeds."
+  ],
   "takeaways": [
-    "Mode collapse matters because it sharpens intuition about sample quality, adversarial objectives, and generator failure modes. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The total variation distance is 0.5.",
+    "Frequency matters even before a mode disappears"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Mode collapse happens when a generator produces limited variety despite diverse training data.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Mode collapse illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["Mode collapse occurs when a generator produces a narrow subset of data outcomes despite plausible individual samples. Coverage metrics ask whether the generator reaches the different data modes at appropriate frequencies.","Work through “Remove mode B”.","Frequency matters even before a mode disappears","Sample quality can hide missing modes","Binary total variation=|q(A)−p(A)|.","The data splits equally between A and B. Compare generated A probabilities 0.5,0.9,1.","The total variation distance is 0.5."]} />

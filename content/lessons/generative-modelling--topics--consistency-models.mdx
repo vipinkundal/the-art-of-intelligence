@@ -1,44 +1,46 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "Consistency models learn direct mappings that can generate high-quality samples in fewer steps.",
+  "hook": "Consistency is across time on the same path",
+  "overview": "A consistency model maps points along a probability-flow trajectory to a common near-clean endpoint. It can produce a sample in one evaluation or use extra evaluations in a multistep scheme.",
   "concepts": [
     {
-      "title": "Concept",
-      "explanation": "trajectory consistency"
+      "title": "Consistency is across time on the same path",
+      "explanation": "Inputs at two noise levels can differ substantially while their predicted endpoint agrees."
     },
     {
-      "title": "Concept",
-      "explanation": "one-step or few-step generation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "distillation"
-    },
-    {
-      "title": "Concept",
-      "explanation": "consistency training"
+      "title": "The boundary condition anchors the endpoint",
+      "explanation": "An invariant predictor alone could be constant. A boundary requirement ties it to the state near the clean end."
     }
   ],
-  "process": [
-    "Training enforces consistency between different noise levels on the same trajectory. This can be learned from a pretrained diffusion model or directly from data."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "For x_t=2+3t, f(x_t,t)=x_t−3t=2.",
+      "meaning": "Use a fixed illustrative straight trajectory and a predictor that subtracts the true slope or 90% of it. This lab does not train a model."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Worked example",
-    "setup": "A consistency model can turn noisy image latents into clean samples with far fewer evaluations than a DDPM sampler.",
-    "steps": [],
-    "result": "A consistency model can turn noisy image latents into clean samples with far fewer evaluations than a DDPM sampler."
+    "title": "Test the slope error at time one",
+    "setup": "The trajectory reaches x=5.",
+    "steps": [
+      "The exact predictor subtracts 3.",
+      "The inaccurate one subtracts 2.7."
+    ],
+    "result": "The outputs are 2 and 2.3; the latter drifts farther at larger times."
   },
   "pitfalls": [
-    "One-step quality can lag strong multi-step samplers.",
-    "Training targets and boundary conditions need careful design."
+    "A constant output is consistent but cannot recover varied endpoints.",
+    "A trajectory obtained from an approximate teacher adds noise to consistency targets."
   ],
-  "implementation": [],
+  "implementation": [
+    "Compare endpoint disagreement across matched trajectory pairs and evaluate quality across step budgets."
+  ],
   "takeaways": [
-    "Consistency models matters because it explains the dominant modern recipe for high-quality image, audio, video, and latent generation. It also gives you vocabulary for comparing generative model families by objective, sample quality, speed, and controllability."
+    "The outputs are 2 and 2.3; the latter drifts farther at larger times.",
+    "The boundary condition anchors the endpoint"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["Consistency models learn direct mappings that can generate high-quality samples in fewer steps.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Consistency models illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A consistency model maps points along a probability-flow trajectory to a common near-clean endpoint. It can produce a sample in one evaluation or use extra evaluations in a multistep scheme.","Work through “Test the slope error at time one”.","The boundary condition anchors the endpoint","Consistency is across time on the same path","For x_t=2+3t, f(x_t,t)=x_t−3t=2.","Use a fixed illustrative straight trajectory and a predictor that subtracts the true slope or 90% of it. This lab does not train a model.","The outputs are 2 and 2.3; the latter drifts farther at larger times."]} />

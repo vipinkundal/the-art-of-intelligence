@@ -1,62 +1,58 @@
 import { LessonBody } from "@/components/lesson/LessonBody";
 
 export const narrative = {
-  "hook": "",
-  "overview": "This is a curated backbone, not a claim that these are the only important papers. Use it to connect the methods in the roadmap to representative research artifacts, historical turning points, and modern systems work.",
+  "hook": "Read the baseline with the headline",
+  "overview": "A reading sequence is useful when it connects a research claim to the assumptions and evidence behind it. Compare papers on the same task, data and metric before treating scores as improvements.",
   "concepts": [
     {
-      "title": "Foundations",
-      "explanation": "The Perceptron : Establishes the early linear-threshold view of machine learning."
+      "title": "Read the baseline with the headline",
+      "explanation": "Two percentages can describe different splits or task settings even when both say accuracy."
     },
     {
-      "title": "Foundations",
-      "explanation": "Learning Representations by Back-Propagating Errors : Makes gradient-based multilayer neural-network training practical."
+      "title": "Protocol changes can affect both systems",
+      "explanation": "On the harder test both scores fall. The within-test comparison still favors the candidate by two points."
     },
     {
-      "title": "Foundations",
-      "explanation": "Support-Vector Networks : Shows large-margin kernel methods as a powerful supervised-learning paradigm."
+      "title": "1–2 · From linear decisions to learned features",
+      "explanation": "Read Rosenblatt's perceptron, then Rumelhart, Hinton and Williams on backpropagation. Identify the decision surface in the first paper and the learned hidden transformations in the second."
     },
     {
-      "title": "Foundations",
-      "explanation": "Random Forests : Demonstrates the strength of averaging randomized decision trees."
+      "title": "3–4 · Separate the architecture from the pretraining task",
+      "explanation": "Read Attention Is All You Need for the attention mechanism, then BERT for bidirectional pretraining with masked inputs. Trace how each experiment changes the training task or architecture."
     },
     {
-      "title": "Foundations",
-      "explanation": "Gradient Boosting Machine : Frames boosting as stage-wise function optimization."
-    },
-    {
-      "title": "Transformers and language models",
-      "explanation": "RAG, DPO, ReAct, Toolformer, reasoning-time computation, and DeepSeek-R1 are representative of topics now appearing in current language-model curricula."
-    },
-    {
-      "title": "Transformers and language models",
-      "explanation": "Attention Is All You Need : Replaces recurrence with transformer attention as the central sequence-modeling architecture."
-    },
-    {
-      "title": "Transformers and language models",
-      "explanation": "BERT : Shows the power of bidirectional masked-language-model pretraining for language understanding."
+      "title": "5–6 · Add evidence and measure serving",
+      "explanation": "Read Retrieval-Augmented Generation to see how retrieved passages enter the prediction, then PagedAttention for the memory-management side of serving. Keep retrieval quality, model quality and throughput as separate measurements."
     }
   ],
-  "process": [
-    "The Perceptron : Establishes the early linear-threshold view of machine learning.",
-    "Learning Representations by Back-Propagating Errors : Makes gradient-based multilayer neural-network training practical.",
-    "Support-Vector Networks : Shows large-margin kernel methods as a powerful supervised-learning paradigm.",
-    "Random Forests : Demonstrates the strength of averaging randomized decision trees.",
-    "Gradient Boosting Machine : Frames boosting as stage-wise function optimization."
+  "process": [],
+  "formulas": [
+    {
+      "label": "Definition and assumptions",
+      "expression": "Comparable difference = candidate − baseline on the same protocol.",
+      "meaning": "Use hypothetical accuracy values 72/76 on set A and 62/64 on harder set B. The third case pairs a baseline from A with a candidate from B."
+    }
   ],
-  "formulas": [],
   "example": {
-    "title": "Representative Research-Paper Sequence example",
-    "setup": "",
-    "steps": [],
-    "result": ""
+    "title": "Compare the harder shared test",
+    "setup": "Use the second case.",
+    "steps": [
+      "The baseline is 62 and candidate is 64.",
+      "Subtract them to get two percentage points."
+    ],
+    "result": "Comparing 72 on A with 64 on B would answer a different question."
   },
-  "pitfalls": [],
-  "implementation": [],
+  "pitfalls": [
+    "A later paper can change data, compute or preprocessing alongside its method.",
+    "A single metric may omit differences that matter for use."
+  ],
+  "implementation": [
+    "For each paper, record its task, baseline, controlled change, metric and main limitation."
+  ],
   "takeaways": [
-    "This is a curated backbone, not a claim that these are the only important papers. Use it to connect the methods in the roadmap to representative research artifacts, historical turning points, and modern systems work.",
-    "You should be able to place representative AI papers into a rough sequence, explain the main contribution of each cluster, connect papers to roadmap topics, and use the sequence to choose what to read next."
+    "Comparing 72 on A with 64 on B would answer a different question.",
+    "Protocol changes can affect both systems"
   ]
 };
 
-<LessonBody narrative={narrative} presentedText={["This is a curated backbone, not a claim that these are the only important papers. Use it to connect the methods in the roadmap to representative research artifacts, historical turning points, and modern systems work.","Illustrative diagram. Its control changes the drawing, not a calculated result for this topic.","This Representative Research-Paper Sequence illustration is awaiting a topic-specific mathematical review; use the written sources for its assumptions."]} />
+<LessonBody narrative={narrative} presentedText={["A reading sequence is useful when it connects a research claim to the assumptions and evidence behind it. Compare papers on the same task, data and metric before treating scores as improvements.","Work through “Compare the harder shared test”.","Protocol changes can affect both systems","Read the baseline with the headline","Comparable difference = candidate − baseline on the same protocol.","Use hypothetical accuracy values 72/76 on set A and 62/64 on harder set B. The third case pairs a baseline from A with a candidate from B.","Comparing 72 on A with 64 on B would answer a different question."]} />
